@@ -214,6 +214,7 @@
   function check(){
     if (apronLifted && sixthFollowed){
       unlock.classList.add('show');
+      try { localStorage.setItem('piggie-clue-02-found', '1'); } catch (e) { /* remembered or not, you were here */ }
       note.innerHTML = 'Apron lifted, print followed — <b>the clue is complete.</b> The market goes on, one print wider than before.';
     } else {
       unlock.classList.remove('show');

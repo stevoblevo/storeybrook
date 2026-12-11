@@ -170,6 +170,7 @@
   function check(){
     if (hemLifted && chairOut){
       unlock.classList.add('show');
+      try { localStorage.setItem('piggie-clue-04-found', '1'); } catch (e) { /* remembered or not, you were here */ }
       note.innerHTML = 'Hem lifted, chair drawn out — <b>the clue is complete.</b> The tea stays warm, and the chair stays kept.';
     } else {
       unlock.classList.remove('show');

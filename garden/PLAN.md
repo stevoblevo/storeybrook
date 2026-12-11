@@ -203,6 +203,186 @@ Design seeds:
   Static validation clean (tags balanced, JS `node --check` OK, all
   `getElementById` refs resolve, zero external refs); staged only,
   unpublished.
+- **The quiet hunt index — built as a staged prototype (2026-12-06
+  heartbeat):** `sixth-piggie-hunt-index.html` — the home the two veil
+  notes designed but never built, now built staged, not published. It
+  implements the corrected discovery story from the homes note's flags:
+  the index *remembers*, it does not reveal — the clues live in the
+  book's chapters, the hub letters are only a breadcrumb, and the page's
+  first screen promises no door it cannot open. Fresh, it shows only the
+  lede *"Some threads are meant to stay between the pages."* and the
+  line *"What has been noticed is kept here — nothing more, nothing
+  less."* — no name, no count, no door (proven in the render, not just
+  the source: the fresh visible text contains neither "Mallow" nor
+  "five"). **The five one-line flag additions** the homes note listed as
+  prerequisite are in: each staged clue page now sets its own flag at
+  the exact tap that lights its unlock — the moon + hem (01), the
+  turning print (02), the settling cushion (03), the drawn-out chair
+  (04), the touched handwritten line (05) — `piggie-clue-01-found` …
+  `piggie-clue-05-found`, try/catch-guarded in the hidden chapter's
+  idiom, never cleared by the page's own reset (found stays found; the
+  index remembers). **The index itself:** found clues list in order,
+  each with its own echo words and a revisit link; progress lines in the
+  lane's voice (1 "A thread has been noticed." … 5 "Five places keep a
+  thread."); at 5/5 the door opens on the hidden chapter ("There was
+  room beside the rhyme." → the willow room); the bonus cloth appears
+  only once `piggie-sixth-mallow-found` lands; a Mallow flag alone (an
+  older save, from before the per-clue flags) opens the door and the
+  cloth with an empty found list — graceful, not broken. **The
+  gardener's route:** `?gardener=1` lists all seven hunt pages plainly
+  with their flag states (kept ✓ / not yet) — no link on the page leads
+  there; the route lives in the gardener's notes (this plan). **The
+  unfound decision** (homes note item 5, Sven's call): the prototype
+  shows nothing for the unfound — no unnamed threads, no count — the
+  index remembers, it does not reveal; he can ask for unnamed threads
+  instead. A quiet "Begin the hunt again" button forgets all six flags.
+  **Proof: static validation 59/59**
+  (`hidden_files/validate-hunt-index.js` — tags, one script,
+  `node --check` on all six scripts, ids unique, refs resolve, zero
+  external refs, keys matching index↔clues, the veil in always-visible
+  text); **headless Chromium CDP 80/80, zero JS errors** at phone
+  412×915 and desktop 1280×900 (harness
+  `hidden_files/cdp-harness-hunt-index.js`, log
+  `hidden_files/hunt-index-proof-run-2026-12-06.log`) — fresh veil,
+  1/3/5 found states with their progress lines, Mallow-alone grace
+  case, gardener table fresh and kept, reset forgets, and a real
+  click-through of all five clue pages proving each unlock lights and
+  sets its flag. (First run 72/80: all 8 fails were harness artefacts —
+  off-viewport clicks on the reset button and the brook's handwritten
+  line; the harness now scrolls targets into view first, as a reader
+  would. One eye-check fix from the proof: the revisit links first read
+  "Revisit the the feast" — the doubling is gone.) Screenshots read by
+  eye in `files/sixth-piggie-hunt-index-shots/` (shot-fresh-phone/desktop
+  — the lede and nothing more; shot-found-phone — five places, "Five
+  places keep a thread."; shot-gardener-phone — the plain seven-row
+  table). **What this does NOT do:** the live shelf is untouched — no
+  lede swap, no card retarget, no publish — those still wait on Sven's
+  veil ruling, which this prototype now gives him something concrete to
+  rule on. The hand-rolled grammar matches the clue pages (kit adoption
+  is a later pass, as with the letters). Staged only, unpublished. Next
+  step: Sven reads the index and rules on the veil — and on the unfound
+  (nothing, as built, or unnamed threads). **The unfound, lane-backed
+  (2026-12-07 heartbeat):** the Grok lane was consulted on the unfound
+  question alone (dispatch `dsp_b1ad46b46d65418c`, result_ref `114aa18f…`,
+  brief in `hidden_files/grok-brief-hunt-unfound-2026-12-07.md`); its
+  answer and Sae's flags are filed as
+  `garden-shelf-public-veil-unfound-note.md`. The lane recommends **(a)
+  nothing, as built** — any placeholder, even unnamed, becomes a count
+  once two or more are present, turning the quiet record into a partial
+  map of what hasn't been found; the built page already proves the
+  alternative works, leaking nothing at any state. **Sae's flags, not
+  relayed raw:** (1) the lane misquotes the 3-found line as "Three
+  threads have been noticed." — the built index says "Three places have
+  been remembered." (lines 165–169, adopted verbatim from the homes
+  note); (2) its "watch in practice" risk trigger can never fire — the
+  index is a static file with no analytics, so the risk is judged by
+  Sven's eye, and the mitigation is already half-built in the fresh
+  state's second line ("What has been noticed is kept here…"); (3) its
+  "meaningful at every state" is a judgment, not a fact — at 0 found the
+  page is two lines and a quiet button, which is the design. The
+  recommendation costs nothing: the prototype already implements (a), so
+  no rebuild and no clue-page change follow. The ruling is still Sven's —
+  if he asks for unnamed threads, the build is small but waits on his
+  word.
+- **Clue 01 rebuilt on the real kit (2026-12-09 heartbeat — the hunt
+  pages' kit pass, first page):** `sixth-piggie-01-feast-kit.html`
+  (47,165 B; the hand-rolled original untouched) — built by the
+  reproducible `hidden_files/build-sixth-piggie-01-kit.py` on the pinned
+  **Storeybrook v1.1.0** snapshot (snapshot bytes verified identical to
+  the Nov 23 pin, so the snapshot date stays 2026-11-23; tokens whole;
+  bundle.css sections: look hooks/base, washes + sun, sheets, buttons +
+  seal, chip, reduced-motion tail; bundle.js NOT inlined — no kit JS
+  component is used — but its `ensureDefs()` filter defs ride
+  statically). The shared layer is the kit's: Meta Daylight on the kit
+  root, the kicker a sky Chip (the blue napkin's thread), the card a
+  Sheet, the title in display type, the hem line in the kit's hand font
+  (font only — the Note component's 1.6rem is not the hem's size), "Lay
+  the table again" a quiet Button, the ground real kit sun/rose Washes.
+  The feast-cream paper is a named page-layer tint of Daylight's
+  `--page`; the scene — table, plates, basket, five moons, napkin —
+  stays hand-made with its canon pigments, and the script is
+  byte-identical to the original's (asserted by the build), including
+  the Dec 6 hunt flag. **Proof: static validation 43/43**
+  (`hidden_files/validate-sixth-piggie-01-kit.js`); **headless Chromium
+  CDP click-through 76/76, zero JS errors** at phone 412×915 and desktop
+  1280×900 (harness `hidden_files/cdp-harness-sixth-piggie-01-kit.js`,
+  log `hidden_files/sixth-piggie-01-kit-proof-run-2026-12-09.log`) —
+  fresh state, moon tap, napkin lift with the flag set, second moon
+  harmless, reset restores the scene while the flag stays set, re-play
+  lights the unlock again, plus the kit checks (Daylight root, defs,
+  `--wash-rose` = the kit's #f3c6d3, Chip/Sheet/display/hand/story/
+  Button, `--page` = #f7efe0). Screenshots read by eye in
+  `files/sixth-piggie-01-feast-shots/` (shot-kit-letter-phone/desktop,
+  shot-kit-unlocked-phone/desktop): the scene is faithful; the chrome is
+  now the real kit — Daylight paper with true washes instead of the
+  hand-rolled feast gradient (G1's fourteenth sighting), the title in
+  the kit's rounded display face, the hem in Caveat. **One eye-check
+  finding, proven not a regression:** the fifth plate clips at the right
+  edge on phone — the row's content (350px) is wider than its visible
+  box (306px) — but the measurement is identical in the hand-rolled
+  original (`hidden_files/cdp-compare-clue01-row-2026-12-09.js`, shots
+  shot-row-orig/kit), so the quirk is the clue's own, preserved, not a
+  kit regression; fixing the row would be a scene change, not a kit
+  change. **Kit-advance:** three gaps appended to
+  `files/KIT-ADVANCE-tea-letters.md` under "Sixth Piggie clue pages —
+  kit gaps" (H1 the dead `--tl-ink` reference in the letters' builder —
+  live in letters № 1–9 and their Gemini variants, harmless because
+  colour inherits the kit ink, fix is a rebuild pass of its own; H2 the
+  Note's single size; H3 no art-plate pairing for clue pages, a
+  curatorial + veil question for Sven). No art plate in this pass; no
+  shelf retarget (the shelf's clue card still points at the hand-rolled
+  page until the pass is further along). Staged only, unpublished. Next
+  step: the pass continues to clue 02 (market) on the next heartbeat —
+  and Sven's eye on the kit look for the hunt pages, once more of the
+  set is built.
+
+- **Clue 02 rebuilt on the real kit (2026-12-10 heartbeat — the hunt
+  pages' kit pass, second page):** `sixth-piggie-02-market-kit.html`
+  (50,392 B; the hand-rolled original untouched) — built by the
+  reproducible `hidden_files/build-sixth-piggie-02-kit.py` (re-run
+  byte-identical) on the pinned **Storeybrook v1.1.0** snapshot
+  (snapshot bytes verified still identical to the Nov 23 pin —
+  re-running the Clue 01 builder reproduced its output byte-for-byte;
+  tokens whole; same bundle.css sections as Clue 01; bundle.js NOT
+  inlined, its `ensureDefs()` filter defs ride statically). The shared
+  layer is the kit's: Meta Daylight on the kit root, the kicker a sky
+  Chip (the blue thread), the card a Sheet, the title in display type,
+  "Walk the market again" a quiet Button, the ground real kit sun/sky
+  Washes. The market-cream paper is a named page-layer tint of
+  Daylight's `--page` (same cream as the feast, #f7efe0); only one
+  var collided (`--ink` → `--tlink`); the scene — awning, well, apron,
+  prints, thyme — stays hand-made with its canon pigments, and the
+  script is byte-identical to the original's (asserted by the build),
+  including the Dec 6 hunt flag. No hand-font adoption: this clue has
+  no handwritten line (the thread note is a narrator aside). **Proof:
+  static validation 44/44**
+  (`hidden_files/validate-sixth-piggie-02-kit.js`); **headless
+  Chromium CDP click-through 86/86, zero JS errors** at phone 412×915
+  and desktop 1280×900 (harness
+  `hidden_files/cdp-harness-sixth-piggie-02-kit.js`, log
+  `hidden_files/sixth-piggie-02-kit-proof-run-2026-12-10.log`) —
+  fresh state, print-before-apron gentle refusal, apron lift, turning
+  print with flag set, thread glint on/off, reset restores while the
+  flag stays set, re-play lights the unlock again, plus the kit checks
+  (Daylight root, defs, `--wash-rose` = the kit's #f3c6d3, Chip/Sheet/
+  display/story/Button, `--page` = #f7efe0). Screenshots read by eye
+  in `files/sixth-piggie-02-market-shots/` (shot-kit-clue-phone/desktop,
+  shot-kit-unlocked-phone/desktop): the scene is faithful; the chrome
+  is the real kit. **Canon flag for Sven's eye, not fixed in a kit
+  pass:** Pipkin is drawn in the hand-rolled scene as a pig emoji —
+  but Pipkin is the round teal-green creature, never a pig (Sven's
+  2026-11-01 catch on the sequel). It is the only such case (the pig
+  emoji in Tea Letter № 2 is Wee and in the bonus cloth the
+  embroidered piggie — both piggies, both fine). Redrawing him from
+  `critterSVG()` is a scene pass of its own; the kit build carries
+  the scene as found. **Kit-advance:** H4 (no pressed/toggle variant
+  for the kit Button — the apron and thread toggles stay hand-made)
+  and G1's fifteenth sighting appended to
+  `files/KIT-ADVANCE-tea-letters.md`. No art plate; no shelf retarget
+  (the shelf's clue cards still point at the hand-rolled pages until
+  the pass is further along). Staged only, unpublished. Next step:
+  the pass continues to clue 03 (cottage) on the next heartbeat — and
+  Sven's eye on the Pipkin redraw and the kit look for the hunt pages.
 
 ## Strand 3 — El Phantea's Tea Letters (side story)
 
@@ -384,6 +564,147 @@ saelion as their own little shelf, linked from the hub.
   you see?", the unlock lit). The letter is on the garden shelf as its
   42nd card. Staged only, unpublished. Next step: Sven reads it — and
   answers whether the bud should ever open.
+- **Tenth letter prototyped (2026-11-23 heartbeat):** `tea-letter-10-fourth-piggie.html` —
+  **The fourth piggie writes — who had none, and shares first** — the rhyme's
+  own voice, the one the sharing chapter fills first. Designed by the Grok
+  lane (dispatch `dsp_f0d282b1ef914638`, result_ref `b7e6a96c…`, brief in
+  `hidden_files/grok-brief-tea-letter-10-fourth-piggie-2026-11-23.md`) and
+  built with Sae's flags applied. Rose-milk paper with a purple ribbon drawn
+  straight across the top, a pressed violet at the corner, and her pink plate
+  with two seeds at the foot of the letter. Her letter, the lane's words kept
+  (verbatim): *"I had none. / The table still set a place. / Now two seeds
+  sit on my plate. / They go first to you, because you kept the empty spot
+  warm."* — signed with one small hoofprint, no name invented, none in the
+  book. Tap the plate and the first seed lifts toward the reader (*"one for
+  you."*); tap again and the second follows, the whisper becoming the lane's
+  *"now the garden answers."* and the unlock lighting; tap the empty plate
+  once more and both seeds return, ready to be given again, and a dedicated
+  button does the same. **Sae's flags on the lane's answer, not relayed
+  raw:** (1) the lane's exact plate pink as a whole paper would be too
+  saturated to read on, so the card uses a paler rose-milk tint with the
+  plate pink kept as ribbon and plate and a deep plum ink; (2) the lane's
+  "no states" is loose — the giving has states (none / one / two given),
+  all gentle, the family's rule being no fail states, not no states; (3)
+  the lane's line beneath the plate duplicated the whisper, so it is
+  carried once only — the eye-check caught the doubling and the second copy
+  is removed; (4) the lane's risk is **built, not just noted** — no table
+  is drawn anywhere, no sixth plate or seat, the seeds travel only upward
+  toward the reader, and the footnote says so plainly. The unlock is the
+  lane's, verbatim: on the sequel's sharing page, beside *"who had none —
+  and shares first"*, a small hoofprint and the words *"the first seed is
+  already gone."* **Proof: static validation 32/32**
+  (`hidden_files/validate-tea-letter-10.js`); **headless Chromium, real
+  mouse clicks via CDP** (harness
+  `hidden_files/cdp-harness-tea-letter-10.js`, log
+  `hidden_files/tea-letter-10-proof-run-2026-11-23.log`): **56/56, zero JS
+  errors** at phone 412×915 and desktop 1280×900 — open by default, both
+  seeds given in order, unlock lit on the second, empty-plate tap and reset
+  both restore, plate target 132px, no horizontal scroll. (Two first-run
+  fails, both harness artefacts: the "no sixth place" checks matched the
+  footnote's own denial of it — the checks now count denials, as with № 8's
+  whitespace artefact.) One eye-check fix from the proof: the long kicker
+  clipped at the left edge on phone, so it now shrinks and narrows under
+  480px, asserted in the harness. Screenshots read by eye in
+  `files/tea-letter-10-shots/` (shot-letter-phone.png — rose-milk paper,
+  her four lines, the plate with two seeds, the pressed violet;
+  shot-given-phone.png — plate empty, "now the garden answers." once,
+  "Give again ↺" waiting). The letter is on the garden shelf as its 43rd
+  card. Staged only, unpublished. Next step: Sven reads it — and answers
+  whether the first seed is already gone.
+- **№ 10 rebuilt on the real kit (2026-11-23, Sven's rule of the day —
+  "Use our toolkits and advance them. Don't just glean a vibe from them,
+  use them"):** the hand-rolled letter wore the kit's manner; the kit
+  build wears the kit. `files/tea-letter-10-fourth-piggie-kit.html`
+  (48,113 B; the hand-rolled 12,468 B original stays in place) is built
+  by the reproducible `hidden_files/build-tea-letter-10-kit.py` on the
+  pinned **Storeybrook v1.1.0** snapshot (tokens whole; bundle.css
+  sections: look hooks/base, washes + sun, sheets, buttons + seal, chip,
+  reduced-motion tail; bundle.js NOT inlined — no kit JS component is
+  used — but its `ensureDefs()` filter defs ride statically, as in the
+  Bambi build, because Daylight points the sheet/wash filters at them).
+  The shared layer is the kit's: Meta Daylight on the kit root, the
+  kicker a lilac Chip, the card a Sheet, the title in display type, her
+  handwriting in the kit's Note style, "Give again" a quiet Button, the
+  ground real kit rose Washes. The letter's rose-milk paper is a named
+  page-layer tint of Daylight's `--page`; the scene — ribbon, plate,
+  two seeds, pressed violet, the giving — stays hand-made with its
+  canon pigments, and the script is byte-identical to the original's
+  (asserted by the build). **Proof: static validation 46/46**
+  (`hidden_files/validate-tea-letter-10-kit.js`); **headless Chromium
+  CDP click-through 72/72, zero JS errors** at phone 412×915 and desktop
+  1280×900 (harness `hidden_files/cdp-harness-tea-letter-10-kit.js`,
+  log `hidden_files/tea-letter-10-kit-proof-run-2026-11-23.log`) — all
+  56 of the original's behavioural checks plus 16 kit checks (Daylight
+  root, defs present, `--wash-rose` resolving to the kit's #f3c6d3,
+  Chip/Sheet/Note/Button in the DOM). Screenshots read by eye in
+  `files/tea-letter-10-shots/` (shot-kit-letter-phone.png,
+  shot-kit-given-phone.png, shot-kit-letter-desktop.png): the scene is
+  faithful; the chrome is now the real kit — the ground is Daylight
+  paper with true watercolour rose washes instead of the hand-rolled
+  rose gradient, the title sits in the kit's rounded display face, her
+  hand is the kit's hand stack, and "Give again" stands up as a real
+  Button. A mood shift toward the kit's cooler Daylight, as with the
+  origami build — Sven's eye judges. The shelf's № 10 card now points
+  at the kit build. **Kit-advance:** the gaps the letter found (letter
+  card, ribbon, pressed-flower keepsake, the give-one-of-N pattern, a
+  margin note that lights, letter-body hand style, whisper line, scene
+  band, named paper tints, the Daylight defs tax) are filed as
+  proposals in `files/KIT-ADVANCE-tea-letters.md`, with a grep-level
+  audit of the garden's other surfaces: letters № 1–9, the shelf and
+  both minimal views are ALL still hand-rolled — the shelf (which has a
+  real kit Shelf component waiting) is the largest next candidate.
+  Staged only, unpublished. Next step: Sven reads the kit build — and
+  still answers whether the first seed is already gone.
+- **The shelf rebuilt on the real kit (2026-11-23, same rule — "Adjust
+  all your old work too to use the kits"):** `files/garden-shelf-kit.html`
+  (85,992 B; the hand-rolled 20,631 B `garden-shelf.html` stays in place
+  untouched) is built by the reproducible
+  `hidden_files/build-garden-shelf-kit.py` (re-run byte-identical) on the
+  pinned **Storeybrook v1.1.0** snapshot (tokens whole; bundle.css
+  sections: look hooks/the page, washes + sun, sheets + tape, buttons +
+  seal, the shelf run (covers, price tags, chips, the creature),
+  transitions/reduced-motion tail; bundle.js NOT inlined — no kit JS
+  component is used and the shelf stays scriptless, as the original was —
+  but its `ensureDefs()` filter defs ride statically, as in the Bambi
+  and № 10 builds). The build does not retype the shelf: it parses the
+  hand-rolled file and carries all 7 sections, headings, ledes, the
+  staged note and the footer across mechanically, re-rendering the 43
+  cards as kit **Covers** on seven kit **Shelves** — art band (a
+  page-layer wash tint + line motif per section), `sb-cover__title` /
+  `sb-cover__line`, and each card's tag as a kit **Chip** in
+  `sb-cover__meta` (live → sea, exp → sky, quiet → rose, plain
+  otherwise). The hero is a taped kit Sheet with Pipkin kept as the
+  garden's own art; the staged note is a kit Sheet; the colophon gains
+  the wax Seal and the Kit paragraph. The № 10 card still points at
+  `tea-letter-10-fourth-piggie-kit.html`. **Proof: static validation
+  31/31** (`hidden_files/validate-garden-shelf-kit.py` — including the
+  href list asserted IDENTICAL to the hand-rolled shelf's, order
+  included, and every relative target existing); **headless Chromium
+  CDP 36/36, zero JS errors** at phone 412×915 and desktop 1280×900
+  (harness `hidden_files/cdp-harness-garden-shelf-kit.js`, log
+  `hidden_files/garden-shelf-kit-proof-run-2026-11-23.log`) — 43 anchor
+  Covers in the DOM with the same href list, the sequel shelf genuinely
+  scrolling sideways, a real click on a Cover walking through its door
+  and back. Screenshots read by eye in `files/garden-shelf-shots/`
+  (shot-kit-shelf-phone.png, shot-kit-shelf-desktop.png, full-length
+  both): every section stands on its copper board, chips colour-coded,
+  the note dashed in copper, the seal in the colophon. **Mood, named
+  honestly:** the ground is Daylight's pale paper instead of the
+  original's warm cream, the covers are uniform wash-and-motif bands
+  rather than pictured covers, and each section is now a sideways rail
+  you swipe rather than one long list you scroll — the kit's own
+  grammar, cooler and tidier; Sven's eye judges. **Kit-advance:** the
+  gaps this pass found (the Shelf is a rail not an index, no motif-art
+  pattern for artless covers — the glue index hand-rolled the same
+  dressing, cover type assumes short titles, status tags map onto
+  Chips by hand, no section-head pattern — also the glue index's second
+  copy, the undocumented anchor-Cover, the Daylight defs tax paid a
+  third time) are appended to `files/KIT-ADVANCE-tea-letters.md` as
+  "Shelf pass — kit gaps" (S1–S7), proposals only. Staged only,
+  unpublished; the garden pack on the shelf's own repo still carries
+  the hand-rolled shelf until Sven says to swap. Next step: Sven reads
+  the kit shelf — and the garden's remaining hand-rolled surfaces are
+  Tea Letters № 1–9 and the two minimal views.
 - **Bundle staged shareable (2026-11-01 evening, Sven's direction):** all six
   letters packaged in `~/workspace/piggie-push/piggie/tea/` with a shelf page
   (`index.html`, Saelion hub styling), a bot-readable `manifest.json` (order,
@@ -840,6 +1161,35 @@ decision itself is Sven's; this is lane input, not a call. Next step:
 Sven's Fold playtest of v0.7; the look-and-photo touches stay in the
 experiment file unless he asks for them.
 
+**PHOTO — the real-browser check, done (2026-12-08 heartbeat):** the
+flagged question is now answered with evidence, filed as
+`dreamwalk-photo-clipboard-note.md`. Probe
+(`hidden_files/cdp-probe-photo-clipboard.js`, log
+`hidden_files/dreamwalk-photo-proof-run-2026-12-08.log`): **20/20, zero JS
+errors** — headless Chromium, a finished save on ch15, the dream started
+with a programmatic click (no trusted gesture, as a walk begun minutes ago
+has none left). **The dream's Copy press fails: `clipboard.writeText`
+rejects with `NotAllowedError`, and the "Copied — …" message shows anyway**
+(Pipkin's bubble, in `files/dreamwalk-photo-shots/shot-keepsake-photo.png`
+— the claim and the failure in one frame). The control proves the
+environment can write: a real mouse click on Copy resolves, and `readText`
+confirms the clipboard holds the rhyme. The mechanism here is the **focus
+gate, not a proven gesture gate** — the document read unfocused mid-dream
+(headless does not hold window focus), and a programmatic click cannot
+focus it; the real click focuses the page, then writes. **What it does NOT
+prove:** on a real focused tab the dream's write may succeed (Chrome allows
+it without a gesture), and Safari is unprobed — the case that matters most
+for a bedtime book. **What IS proven on every platform:** the message is
+never evidence of a copy — it fires on reject by construction
+(`.then(done, done)`, also proven with a forced rejection), and shows
+nothing at all if the promise never settles (the no-gesture timer write
+never settled in 10 s). **PHOTO must not fold as-is;** the note offers three
+small fixes for Sven's call (dream stops and invites one tap; keep the
+auto-press but show "Copied" only on resolve; or drop the auto-press) —
+any of them a pass on the experiment file only, with his device as the audit
+for the Safari case. LOOK untouched by this probe; the lane's "neither"
+still stands for it.
+
 **Grok lane consulted (2026-11-12 heartbeat, dispatch `dsp_05933a6fced64bc3`,
 result_ref `78837392…`, brief in `hidden_files/grok-brief-guides-reaches-2026-11-12.md`):**
 on which of the two remaining grown-Pipkin slices folds next — GUIDES (ch4
@@ -1115,11 +1465,12 @@ narration ranking is unaffected — George remains the working fallback.)
   auditions; the Sixth Piggie's five clues, hidden chapter and bonus cloth
   under a "quiet corner" heading; all six Tea Letters; the four origami
   plays and both minimal views; and the gardener's notes (PLAN,
-  DESIGN-SEEDS, KIT-PRACTICE, PAINTING-AUDIT, gap review) — **42 link
+  DESIGN-SEEDS, KIT-PRACTICE, PAINTING-AUDIT, gap review) — **43 link
   cards in 7 sections** (39 at first build, 2026-11-18; the 40th is Tea
   Letter № 7 from Mallow, added 2026-11-19; the 41st is Tea Letter № 8
   from El Phantea, added 2026-11-20; the 42nd is Tea Letter № 9 from
-  Pipkin, added 2026-11-21), Pipkin guiding from the header in canon-true
+  Pipkin, added 2026-11-21; the 43rd is Tea Letter № 10 from the fourth
+  piggie, added 2026-11-23), Pipkin guiding from the header in canon-true
   SVG, status chips (Live / Latest / Staged / Experiment / Quiet /
   Letter), and a footer naming what's still open for his eye and ear.
   The Sixth Piggie clues are listed plainly because the shelf is Sven's;
@@ -1139,6 +1490,67 @@ narration ranking is unaffected — George remains the working fallback.)
   the next step is Sven opening it — one page instead of twenty-five
   files — then his Fold playtest of v0.8 and his narration ranking,
   which remain his open calls.
+
+- **The public shelf's veil — designed, not built (2026-11-22 heartbeat):**
+  the shelf went LIVE this morning (Sven's word) at
+  stevoblevo.github.io/storeybrook/garden/ — and it is still in its
+  private form: the Sixth Piggie clues listed plainly, the lede saying so
+  outright ("Listed plainly here because this shelf is Sven's; a public
+  shelf would veil them"). The Grok lane was consulted on the veiling
+  (dispatch `dsp_ba37d3fd5df24a7d`, result_ref `c560ba8a…`, brief in
+  `hidden_files/grok-brief-public-shelf-veil-2026-11-22.md`); its answer
+  and Sae's flags are filed as `garden-shelf-public-veil-note.md`. The
+  lane's concept: one card, *"Room left on purpose"* ("Five places keep
+  a thread"), in place of the seven hunt cards, with the cards restored
+  for a returning finder once the `piggie-sixth-mallow-found` flag is set,
+  via a tiny inline script. **Sae's flags, not relayed raw:** (1) the lane
+  invents a shelf line ("some threads run longer than the shelf") that
+  doesn't exist — the real hook is the quiet-corner lede, which would
+  itself need rewriting; (2) the big one — the lane says dropped clue
+  cards "remain reachable from [their] chapter inside the book and from
+  the matching hub card", but the live book (v9) contains zero references
+  to the clue pages and the hub carries hidden letters of Mallow's name,
+  not links — dropping the cards would orphan the seven hunt pages, which
+  need a home first; (3) the five clue pages set no flags at all, so the
+  veil can only tell "found Mallow" from "found nothing" — partial
+  progress stays invisible without per-clue flags; (4) the № 7 card
+  wording is loose (the veil is at the page level, not the card); (5)
+  "Five places keep a thread" leaks the count — a judgment call for Sven.
+  No rebuild follows from this note until he says so; the shelf stays as
+  published meanwhile. Next step: Sven reads the note and rules on the
+  veil — and on where the hunt pages live once their cards go.
+- **Where the hunt pages live — lane answer filed (2026-11-24 heartbeat):**
+  the Grok lane was consulted on the orphan question alone (dispatch
+  `dsp_742486d2c4ea43e4`, result_ref `88aae898…`, brief in
+  `hidden_files/grok-brief-hunt-homes-2026-11-24.md`); its answer and
+  Sae's flags are filed as `garden-shelf-public-veil-homes-note.md`.
+  The lane's pick holds up: **option (b) — a quiet hunt index page
+  (`sixth-piggie-hunt-index.html`) on github.io beside the seven pages,
+  the veiled shelf card retargeted to it**, origin-sound, no book or hub
+  changes, one new file, progressive listing; flag names
+  `piggie-clue-01-found` … `piggie-clue-05-found` are consistent with the
+  existing key; the lede *"Some threads are meant to stay between the
+  pages."* veils the count well. **Sae's flags, not relayed raw:** (1) the
+  big one — the lane's discovery path is backwards and circular: it routes
+  entry through № 7 → hidden chapter → clue 01, but № 7 is gated ON the
+  hidden-chapter flag and the hidden chapter is the hunt's payoff, reached
+  through clue 05's in-page doorway (no link to the 06 file at all) — a
+  reader following its path can never start; the real entry is the book's
+  chapters themselves, and the index remembers, it does not reveal; (2)
+  the build cost contradicts itself — "the five clue files remain
+  untouched" while §3 requires five new flags, i.e. a one-line addition
+  to each clue page at the unlock tap; (3) the index-as-gatekeeper is
+  circular too — a flag is set by visiting the clue, so the index cannot
+  reveal an unfound one; (4) Sven's plain route is not actually provided
+  ("typing the known filenames" is not a route — a `?gardener=1` list or
+  a shelf gardener's note is still to design); (5) the hub letters spell
+  her name, not a path landing on the hidden chapter. What a rebuild
+  would need first: the corrected discovery story, the five one-line flag
+  additions at each unlock moment, a real gardener's route, the lede swap
+  and card retarget, and a decision on what the index shows for the
+  unfound. Lane input, not a decision — no rebuild until Sven rules on
+  the veil with this note in hand. Next step: Sven reads both veil notes
+  and rules; then the index build is a small, bounded pass.
 
 ## Strand 6 — Dreamwalk & the remembering book (Sven, 2026-11-01 evening)
 
@@ -1168,6 +1580,586 @@ Not yet runtime-driven in a live browser; Sven's play-through is the check.
 Everfallen is live at `/piggie/v9/` (live sha 6c04a328… vs staged
 60cd33de… — Saelion dressing, as predicted). The shipping is done; the
 play-through remains Sven's.
+
+- **Tea Letters № 1–9 + both minimal views rebuilt on the real kit
+  (2026-11-23, the same rule of the day, extended to all the old
+  work).** Every remaining hand-rolled letter and both quiet views
+  now wear the kit: pinned Storeybrook v1.1.0 snapshot inlined by
+  the reproducible `hidden_files/build-tea-letters-kit.py` (one
+  shared builder, per-letter config) and
+  `hidden_files/build-minimal-view-garden-kit.py` (which derives a
+  kit template from the view's own template and embeds the six
+  paintings exactly as its original build does). Tokens whole;
+  bundle.css sections genuinely used (look hooks/base, washes +
+  sun, sheets, buttons + seal, chip, reduced-motion tail) with
+  bundle.js's filter defs inlined statically; colliding page
+  variables renamed `--tl-*` mechanically. In every letter: the
+  kicker is a kit Chip in the letter's own tag colour, the card a
+  kit Sheet standing on a named page-layer tint of the letter's own
+  paper, the title kit display type, the note the kit Note in the
+  kit's hand, the reset a kit quiet Button, the ground the kit's
+  Washes in the letter's colours; the colophon stamps the kit
+  version and snapshot date. **Every letter's script is
+  byte-identical to its hand-rolled original** (asserted by the
+  builds and the validator), so behaviour is preserved exactly —
+  including № 7's gate: veiled until `piggie-sixth-mallow-found`
+  lands, storage failure means veiled, proven in both states.
+  - № 1 Margo → `tea-letter-01-margo-kit.html` (44,904 B; sun Chip;
+    dusk-rose cream paper #fdf6e7; awning, baskets, twist).
+  - № 2 Wee → `tea-letter-02-wee-kit.html` (46,444 B; sky Chip;
+    brook-pale paper #f4fafb; six stones, Wee's hop). One honest
+    note: the brook sheen covers the exact centres of stones 3
+    and 5 — verified identical in the hand-rolled original
+    (elementsFromPoint stacks match), so the quirk is the
+    letter's own, preserved, not a kit regression; the harness
+    taps each stone where a reader's tap lands.
+  - № 3 Rocco → `tea-letter-03-rocco-kit.html` (46,276 B; sun
+    Chip; copper-cream paper #fdf8ec; the bone that is a spoon).
+  - № 4 Hazel → `tea-letter-04-hazel-kit.html` (50,468 B; sea
+    Chip; honey paper #fdfaf0; door, three seeds, window box).
+  - № 5 Clove → `tea-letter-05-clove-kit.html` (49,658 B; lilac
+    Chip; lilac-cream paper #fdfbf6; three bells, the teapot).
+  - № 6 Brook → `tea-letter-06-brook-kit.html` (47,220 B; sky
+    Chip; brook-stone paper #f4f2ec; ripples, the warm middle
+    stone).
+  - № 7 Mallow → `tea-letter-07-mallow-kit.html` (52,931 B; sea
+    Chip; dusk willow paper #f6f3ec; the gate, the kettle, the
+    moth — gate behaviour byte-for-byte in effect).
+  - № 8 El Phantea → `tea-letter-08-elphantea-kit.html`
+    (53,280 B; rose Chip on a page-layer rose-deep tag; rose-milk
+    paper #fdfaf3; the sugar bowl, one lump or two).
+  - № 9 Pipkin → `tea-letter-09-pipkin-kit.html` (49,884 B; sea
+    Chip; warm cream paper #fffdf6; footprints, the sprout, the
+    bud kept closed).
+  - The first book's quiet view → `minimal-view-kit.html`
+    (28,671 B) and the sequel's → `minimal-view-garden-kit.html`
+    (1,598,120 B): tokens whole + hooks/base/focus + the
+    reduced-motion tail only — no sheet, wash, button or chip,
+    because a scene is never forced into a component it is not;
+    the words take the kit's story type stack, the small print
+    its UI stack, the night ground and the fixed full-bleed
+    pieces re-pinned over the kit scaffold's layering, and the
+    colophon rides in the sr-only paragraph because the
+    Zero-Prompt Rule forbids any visible addition.
+  **Proof: static validation 354/354**
+  (`hidden_files/validate-kit-builds.js` — tags balanced, one
+  script, `node --check`, script byte-identical per file, ids
+  unique, refs resolve, zero external refs, stamp + kit classes,
+  № 7's gate key, no storage in the ungated letters); **headless
+  Chromium CDP 353/353, zero JS errors** at phone 412×915 and
+  desktop 1280×900 (harness
+  `hidden_files/cdp-harness-tea-letters-kit.js`) — every letter's
+  full interaction played through (orders enforced, whispers
+  exact, panels lit, resets clean), № 7 in both gate states, both
+  views turned page by page to goodnight and back, the moon
+  exit, plus the kit checks per file (Daylight root, defs,
+  `--wash-rose` = the kit's #f3c6d3, Chip/Sheet/Note/Button,
+  the named `--page` tint rendering on the sheet). Screenshots
+  read by eye in `files/tea-letter-kit-shots/` (№ 1 phone +
+  desktop, № 7 veiled, № 9 completed, both views): the letters
+  stand on Daylight paper with real watercolour washes at their
+  edges, scenes and canon untouched. **Mood, named honestly:**
+  as with № 10, the ground cools — Daylight's pale paper and
+  true washes replace each letter's all-over tinted gradient,
+  while the card itself keeps the letter's own paper colour;
+  Sven's eye judges. **Shelf:** `files/garden-shelf.html` card
+  links retargeted to the kit builds — exactly these eleven
+  hrefs changed, nothing else: tea-letter-01-margo,
+  tea-letter-02-wee, tea-letter-03-rocco, tea-letter-04-hazel,
+  tea-letter-05-clove, tea-letter-06-brook, tea-letter-07-mallow,
+  tea-letter-08-elphantea, tea-letter-09-pipkin (each
+  `.html` → `-kit.html`), minimal-view.html →
+  minimal-view-kit.html, minimal-view-garden.html →
+  minimal-view-garden-kit.html. (The shelf's own kit rebuild is
+  the separate lane's file; this lane touched only hrefs in the
+  hand-rolled shelf, as tasked.) **Kit-advance:** nine gaps from
+  this pass appended to `files/KIT-ADVANCE-tea-letters.md` under
+  "Letters 1–9 + minimal views pass — kit gaps" (scaffold
+  layering vs scene pieces, a colophon for zero-prompt surfaces,
+  quiet focus, the letter family at ten instances, chip-as-kicker,
+  the Note override ×10, an `sb-veil` gate pattern, the defs tax
+  at fifteen builds, the token-collision convention) — proposals
+  only, kit repo untouched. Originals all stay in place,
+  untouched. Staged only; publishing rides with the garden's
+  next publish pass, on Sven's word.
+
+- **Art-plate pass — X art featured in the stories (2026-11-24).**
+  Sven: "Go and go for x art. Feature some pics please in each
+  your stories pipkin piggies." Eleven artworks by the two
+  artists he named — Circles (Mike), @circles_r_phun, and
+  sonder berry, @Midnightballoon — downloaded with credits in
+  `files/art-inspiration/x-art/SOURCES.md`, now hang in the
+  kit builds, each embedded as a base64 data URI (the
+  single-file rule), each with its credit in the page, never
+  in this file only. **Letters:** one art plate at the foot of
+  each letter's card-body, inside the kit Sheet — the picture
+  at storybook size, its credit directly under it in the
+  kit's Note style, small, and the post URL in the colophon.
+  Pairings: № 1 Margo → Flowerfield (Circles); № 2 Wee →
+  Wavefist (Circles); № 3 Rocco → Squish (sonder berry);
+  № 4 Hazel → The Small Hours — Cups (sonder berry);
+  № 5 Clove → Windy Void (Circles); № 6 Brook → Something
+  Said (Circles); № 7 Mallow → The Small Hours — 0 · The
+  Fool (sonder berry), the plate inside #letterContent,
+  behind the Mallow gate with the rest of the letter —
+  proven in both gate states; № 8 El Phantea → The Small
+  Hours — final cards (The World) (sonder berry);
+  № 9 Pipkin → Untitled (pink figure) (Circles);
+  № 10 the fourth piggie → Untitled (red figure) (Circles).
+  **Quiet views:** the garden view's goodnight gains an
+  "Art Windows" closing spread — Horizons and Something
+  Said (Circles) hung over the last painting, each credited
+  (the script-driven page flow is untouched; the spread is
+  markup in the goodnight, the sanctioned fallback); the
+  first book's quiet view gains Flowerfield in its
+  goodnight the same way. **Shelf:** one new kit Shelf
+  rail, "Art from Friends" — 11 Covers whose art is the
+  piece itself (the kit Cover's native img slot), each
+  meta naming the artist + handle, each linking OUT to the
+  artist's post on X (target _blank, rel noopener). No
+  other shelf change: the href diff vs the pre-pass kit
+  shelf is exactly those 11 additions — the internal 43
+  are frozen (the letters lane retargeted the hand-rolled
+  shelf's hrefs after the kit shelf was built; retargeting
+  the kit shelf is a separate decision, flagged, not
+  smuggled into an art pass). **Builders:** the four kit
+  builders extended, sharing `hidden_files/x_art.py`
+  (pairings + credits, exact per SOURCES.md); re-running
+  all four reproduces every output byte-identically.
+  Every letter's and view's script is byte-identical to
+  its pre-pass build (asserted in builders + validators).
+  **Proof: static 521/521** (letters + views 423 via
+  `validate-kit-builds.js`, № 10 52 via
+  `validate-tea-letter-10-kit.js`, shelf 46 via
+  `validate-garden-shelf-kit.py` — all prior checks plus
+  plate/window/credit checks per file); **CDP 544/544,
+  zero JS errors** at phone 412×915 and desktop 1280×900
+  (letters + views 420, № 10 78, shelf 46 — every prior
+  interaction replayed, plates proven loaded with exact
+  credits, № 7's plate proven unrendered while veiled,
+  all 11 shelf cover images proven loaded). Screenshots
+  read by eye: № 7 veiled + found (phone + desktop),
+  № 1, № 10, both goodnights, the shelf rail (phone +
+  desktop) — in `files/tea-letter-kit-shots/`,
+  `files/tea-letter-10-shots/`, `files/garden-shelf-shots/`.
+  **Kit-advance:** three proposals appended to
+  `files/KIT-ADVANCE-tea-letters.md` under "Art-plate pass
+  — kit gaps" (P1 `sb-plate`, P2 the goodnight art-windows
+  spread, P3 photo covers + credit-in-meta as a documented
+  convention) — proposals only, kit repo untouched.
+  Originals untouched. Staged only.
+  **Retarget (2026-11-24):** the kit shelf's 11 letter/view
+  cards now point at their -kit.html builds, exactly as the
+  hand-rolled shelf does — the art pass's href freeze is
+  lifted (x_art.HREF_FREEZE emptied, SHELF_INTERNAL_HREFS
+  retargeted); href diff vs the pre-retarget kit shelf is
+  exactly those 11 substitutions, the other 32 internal
+  hrefs and all 11 X links identical; rebuild byte-identical
+  (3,734,831 B); static 47/47, CDP 46/46, zero JS errors.
+
+- **Gemini aesthetics passes — № 1, then № 2 (2026-11-25,
+  Sven: "use the latest gemini models, point them at our style
+  toolkits and ave them bump up the aesthetics of something.
+  perhaps some piggies stories").** The morning lane ran № 1
+  (Margo): `tea-letter-01-margo-gemini.html`, built from a
+  Gemini 3.5 Flash review (Pro models 429, 3.8-flash 503),
+  CDP 40/40 — warm ground, sunlit awning, twist crease and
+  staple, basket depth and a real focus ring, perforated
+  unlock seam, chip as a pasted seal; full record in
+  `GEMINI-AESTHETICS-tea-letter-01.md`. Its finding travels:
+  every letter's page-layer body gradient has *never
+  rendered* — the kit's `.sb-body` rule outranks it — filed
+  as kit-advance G1. **This heartbeat ran № 2 (Wee)** the
+  same way: `tea-letter-02-wee-gemini.html` (535,313 B) from
+  a **Gemini 3.6-flash** review (3.1-pro-preview 429,
+  3.7-flash timed out; prompt + reply in
+  `hidden_files/gemini-aesthetics-02/`), 9 proposals judged
+  with Sae's flags — applied: wash-derived river ground
+  (now actually rendering), brook depth with kit greens,
+  sculpted stones with a gamboge stepped state, rhyme and
+  unlock readable before they light (0.72 / 0.75), kicker in
+  flow, rhythm on kit space steps, "Hop again" a real 48px
+  quiet button; adapted: the rhyme's bold keeps the letter's
+  own pink-deep, the to-line keeps its soft river ink, the
+  note keeps the kit Note's blue, seams at 2px (Chromium
+  computes 1.5px as 1px at DPR 1 — proven); refused: a
+  second card shadow + rim, which would fight the Sheet's
+  deckle edge. Honest notes: the body's flex gap absorbs
+  the kicker's negative margin, so the chip floats 5.6px
+  above the card instead of overlapping it — the shot reads
+  clean, so the gap stands. **Proof: CDP 66/66, zero JS
+  errors** at phone + desktop (full crossing, wet sock,
+  lit states, reset, 3px focus ring); script and art plate
+  byte-identical; screenshots read by eye. Kit gaps G5
+  (water-light token) and G6 (documented reset-button
+  pattern) appended to `KIT-ADVANCE-tea-letters.md`.
+  Variants sit beside their originals; the shelf still
+  points at the kit builds. Staged only. Next step: Sven's
+  eye on both variants — and the pass continues to № 3
+  (Rocco) on the next heartbeat, if he likes the direction.
+
+- **Gemini aesthetics pass — № 3 (2026-11-26 heartbeat).**
+  `tea-letter-03-rocco-gemini.html` (253,533 B) from a
+  **Gemini 3.6-flash** review (3.1-pro-preview 429, as in
+  both prior passes; prompt + reply in
+  `hidden_files/gemini-aesthetics-03/`), 8 proposals judged
+  with Sae's flags — applied: warm cream ground (now
+  actually rendering, `!important` refused — plain
+  `body.sb-body` is the proven form), kicker in flow,
+  plate + table depth (Gemini's raw rgba re-derived from
+  the letter's own `--tlink`/`--tlcopper`/`--tlpaper`),
+  bone drop-shadow, unlit margin note 0.75 / unlock 0.78
+  with 2px dashed seams, rhythm on kit space steps;
+  adapted: the teacup lifted 0.35 → 0.5, not 0.58 — it is
+  a secret, and the gold glow lands on `.lit`, not
+  `:hover`; refused: card elevation on the Sheet's
+  `::before`, the same refusal as № 2's № 8. **Proof:
+  CDP 62/62, zero JS errors** at phone + desktop (full
+  bone → spoon → stir loop, reset, 3px focus ring);
+  script and art plate byte-identical; screenshots read
+  by eye. Kit gaps G7 (warm page-shadow token), G8
+  (documented unlit-state pattern — the pattern exists,
+  the documentation doesn't) and G9 (SVG drop-shadow
+  token) appended to `KIT-ADVANCE-tea-letters.md`; G1
+  now a third sighting. Variants sit beside their
+  originals; the shelf still points at the kit builds.
+  Staged only. Next step: Sven's eye on all three
+  variants — and the pass continues to № 4 (Hazel) on
+  the next heartbeat, if he likes the direction.
+
+- **Gemini aesthetics pass — № 4 (2026-11-27 heartbeat).**
+  `tea-letter-04-hazel-gemini.html` (690,359 B) from a
+  **Gemini 3.6-flash** review (gemini-4-neon 429 — the new family hits
+  the same free-tier wall as Pro; 3.1-pro-preview 429, as in all three
+  prior passes; prompt + reply in
+  `hidden_files/gemini-aesthetics-04/`), 8 proposals judged with Sae's
+  flags — applied: dusk page ground (now actually rendering, `fixed`
+  refused — an iOS quirk, and the washes scroll), kicker in flow on
+  the family's proven form (Gemini's padding-top variant refused),
+  the dusk sky smoothed with a horizon glow (top stop kept the
+  letter's own pale lavender, not full `--dusk`), cottage depth
+  (warm wall + shadow, copper-warmed roof, two moss steps — the
+  kit's `--copper` exists, so the token is legal), rhythm on kit
+  space steps (32/32/24); adapted: unlit states to the family's
+  0.75/0.78 band with 2px dashed seams (Gemini's 0.4/0.45 + ≥4.5:1
+  claim doesn't hold), the sig to moss-deep, the whisper to
+  `--ink-muted` (its `--small` dropped — the kit's small type is a
+  `.small` class, and the whisper is serif italic, not UI face);
+  refused: the art-plate frame whole (the brief told Gemini the
+  plate, its frame and its credit stay untouched — its tokens,
+  `--radius-sm` and `--shadow-page`, are real; the refusal is on
+  scope, not invention). **The packet, found:** the pass caught a
+  genuine bug, not a polish — in the kit build the seed packet
+  renders stretched to fill the whole 250px scene, because the
+  letter's own `.scene svg` rule (0,1,1) overrules the packet's own
+  `.packet` rule (0,1,0), so `bottom:64px` computes to 0px and
+  Gemini's `bottom:50px` move could never have worked. The variant
+  restores the packet to its own 96×64 at the foot of the scene,
+  centred, clear of the seeds row, plus the grayscale softening and
+  the lit 1.05× lift. **Proof: CDP 78/78, zero JS errors** at phone
+  + desktop (full door → three tucks → reset loop, 3px focus ring);
+  script and art plate byte-identical; screenshots read by eye.
+  First run was 64/78, all 14 fails diagnosed harness artefacts
+  (Chromium serialises `color-mix()` as `color(srgb …)`, the first
+  step is the odd one, the unlock bleeds to the card's 10px linen
+  border, the packet's `bottom` never applied). Kit gaps G10 (no
+  stitched/dashed seam-colour token) appended to
+  `KIT-ADVANCE-tea-letters.md`; G1 now a fourth sighting, G8 gains
+  its third worked example. Variants sit beside their originals;
+  the shelf still points at the kit builds. Staged only. Next step:
+  Sven's eye on all four variants — and the pass continues to № 5
+  (Clove) on the next heartbeat, if he likes the direction.
+
+- **Gemini aesthetics pass — № 5 (2026-11-28 heartbeat).**
+  `tea-letter-05-clove-gemini.html` (231,669 B) from a
+  **Gemini 3.6-flash** review (gemini-4-neon 429, 3.1-pro-preview 429,
+  as in all four prior passes; prompt + reply in
+  `hidden_files/gemini-aesthetics-05/`), 8 proposals judged with
+  Sae's flags — applied: page ground (now actually rendering, its
+  raw `#fff` re-derived as the letter's own paper tint), kicker in
+  flow on the family's proven form (margin `-space-2`, not Gemini's
+  positive margin), the market-lane sky smoothed with the top stop
+  kept the letter's own `#cfc2e4`, the bells' lift (drop-shadow from
+  `--tlink`, gold shadow on the third bell's thread loop), rhythm
+  on kit space steps (32/32/24); adapted: unlit states to the
+  family's 0.75/0.78 band with 2px dashed seams and Gemini's tinted
+  grounds (Gemini's opacity-1 mechanism refused — an unlit panel
+  must still read as unlit), with the lit rules now restoring full
+  `--tlink` ink, a small step beyond № 4; refused: the card-frame
+  change whole (its shadow is dead code — the kit adoption stands
+  the card's box-shadow down — and the 10px linen frame is the
+  letter's own) and the mobile-scene shrink whole (the goat's
+  half-face on phone is the letter's own peeking composition, not a
+  defect, and the bells don't move the goat). **Proof: CDP 76/76,
+  zero JS errors** at phone + desktop (full bell 1 → 2 → 3 loop,
+  teapot ready, hum + unlock lit, re-tap harmless, reset, 3px gold
+  focus ring); script and art plate byte-identical; screenshots read
+  by eye. First run was 66/76, all 10 fails harness artefacts (the
+  `nearTriple` helper sliced the first number off every `color(srgb
+  …)` triple, and the expected values were rounded to integers while
+  Chromium keeps fractional channels). Kit gaps G11 (no
+  standardised panel-opacity tokens) appended to
+  `KIT-ADVANCE-tea-letters.md`; G1 now a fifth sighting, G8 gains
+  its fourth worked example, G9 its second. Variants sit beside
+  their originals; the shelf still points at the kit builds.
+  Staged only. Next step: Sven's eye on all five variants — and the
+  pass continues to № 6 (Brook) on the next heartbeat, if he likes
+  the direction.
+
+- **Gemini aesthetics pass — № 6 (2026-11-29 heartbeat).**
+  `tea-letter-06-brook-gemini.html` (327,505 B) from a
+  **Gemini 3.6-flash** review (gemini-4-neon 429, 3.1-pro-preview 429,
+  as in all five prior passes; prompt + reply in
+  `hidden_files/gemini-aesthetics-06/`), 7 proposals judged with
+  Sae's flags — applied: watery page ground (now actually rendering,
+  its `--wash-brook` a real kit token), kicker in flow on the family's
+  proven form (the 16px overlap was the worst yet — it slashed the
+  top ripple ring), the brook smoothed with a midpoint mix and the
+  ripple arcs softened (Gemini's border shorthand caught before it
+  closed the arcs into ellipses — its 1.5px kept at the proven 2px,
+  the № 2 DPR lesson), stones on the kit's real `--art-stone` /
+  `--art-line` with a blob moss patch, rhythm on kit space steps
+  (32/32/24); adapted: the unlock to the family's 0.78 band with
+  2px dashed seams and Gemini's tinted grounds (its opacity-1
+  mechanism refused, as in № 2–№ 5), the lit state warming with the
+  kit's `--sap-soft` and restoring full `--tlink` ink; refused: the
+  card-frame change whole (its shadow is dead code — the kit adoption
+  stands the card's box-shadow down — the same refusal as № 5's № 7).
+  **Proof: CDP 84/84, zero JS errors** at phone + desktop (full
+  ripple → cool stones → warm middle stone → reset loop, 3px gold
+  focus ring); script and art plate byte-identical; screenshots read
+  by eye. First run was 80/84, all 4 fails harness artefacts (the
+  `rgbNear` helper only matched `rgb(...)` strings while Chromium
+  serialises `color-mix()` backgrounds as `color(srgb …)` with
+  fractional channels — the expected values were right). Kit gaps
+  G12 (no ripple/wave stroke token) and G13 (no moss/foliage tokens)
+  appended to `KIT-ADVANCE-tea-letters.md`; G1 now a sixth sighting,
+  G8 gains its fifth worked example, G9 its third. Variants sit
+  beside their originals; the shelf still points at the kit builds.
+  Staged only. Next step: Sven's eye on all six variants — the
+  letters are now all done, and the pass's remaining candidates are
+  the two minimal views (which carry the Zero-Prompt Rule, so a pass
+  there would be atmosphere only, no new elements) — on the next
+  heartbeat, if he likes the direction.
+
+- **Gemini aesthetics pass — № 7 (2026-11-30 heartbeat).**
+  `tea-letter-07-mallow-gemini.html` (528,800 B) — the first pass beyond
+  the original bundle of six, and the first on a gated letter, so the
+  proof runs both gate states. From a **Gemini 3.6-flash** review
+  (gemini-4-neon 429, 3.1-pro-preview 429, as in all six prior passes;
+  prompt + reply in `hidden_files/gemini-aesthetics-07/`), 8 proposals
+  judged with Sae's flags — applied: dusk page ground (now actually
+  rendering, in the family's plain `body.sb-body` form, not Gemini's
+  bare `.sb-body`), kicker in flow on the family's proven form (the
+  16px overlap over the willow strands is gone), room smoothing with a
+  faint gold halo behind the kettle, willow strands lightened from
+  scratches to foliage (2px, steam-mixed), the chipped cup's gold
+  string thickened to a 2px kintsugi mark, washes tempered to dusk
+  (the brook blob now a soft grey-violet, not bright daytime blue);
+  adapted: the moth's moonlit glow (its `--dur-quick` / `--ease-bounce`
+  / `--ease-out` verified as real kit tokens, not assumed), the unlock
+  to the family's 0.78 band with 2px dashed seams and Gemini's darker
+  unlit ink plus its sun-warmed lit ground, rhythm on kit space steps
+  (32/32/24) with the footnote tokenized the same way as the unlock;
+  refused as mechanisms only: Gemini's body padding-top for the kicker
+  and its non-step whisper margins, both replaced by the family's
+  proven forms. The gate is untouched — the veil, the flag and the
+  hidden plate are outside every selector in the block, and the proof
+  asserts both states. **Proof: CDP 102/102, zero JS errors** at phone
+  + desktop (gate veiled by default with the plate hidden, letter once
+  the flag is set, full moth → steam + fireflies + whisper + unlock
+  loop, reset, 3px gold focus ring); script and art plate byte-identical;
+  screenshots read by eye. First run was 92/102, all 10 fails harness
+  artefacts (three wrong expected values in the harness's own arithmetic
+  and two too-short waits — the slowest firefly needs 1s delay + 1.4s
+  fade). Kit gaps G14 (no dusk page-ground token) and G15 (no
+  high-contrast unlit text token) appended to
+  `KIT-ADVANCE-tea-letters.md`; G1 now a seventh sighting (with
+  Gemini's kit-side diagnosis of the mechanism), G8 gains its sixth
+  worked example, G9 its fourth, G11 its fifth and sixth. Variants sit
+  beside their originals; the shelf still points at the kit builds.
+  Staged only. Next step: Sven's eye on all seven variants — and the
+  pass continues to № 8 (El Phantea) on the next heartbeat, if he likes
+  the direction.
+
+- **Gemini aesthetics pass — № 8 (2026-12-01 heartbeat).**
+  `tea-letter-08-elphantea-gemini.html` (737,889 B) — the second pass
+  beyond the original bundle of six, and the first on an ungated letter
+  (no veil, no flag, no localStorage — the proof asserts both absences).
+  From a **Gemini 3.6-flash** review (gemini-4-neon 429, 3.1-pro-preview
+  429, as in all seven prior passes; prompt + reply in
+  `hidden_files/gemini-aesthetics-08/`), 8 proposals judged with Sae's
+  flags — applied: warm ivory page ground (now actually rendering, its
+  raw `#ffffff` re-derived as the letter's own `--steam`, `fixed`
+  refused per № 4), kicker in flow on the family's proven form (the
+  14px overlap over the tea table is gone), porcelain definition (the
+  cup's rim strengthened to `--tlrose`, the saucer given its
+  tlrose-soft border, the steam-cup given the rose-deep drop-shadow so
+  the tiny cup reads once the steam curls into it), rhythm on kit
+  space steps (32/32/24); adapted: the unlock to the family's 0.78
+  band with 2px dashed seams and Gemini's rose-warmed lit ground
+  (`--rose-soft` is a real kit token), its unlit ink darkened from
+  the letter's own tokens (`tlink` 85% / `rose-deep` — № 8 has no
+  `--night` to mix with, as № 7's did), the footnote tokenized the
+  same way as the unlock, the trunk anchored at the corner padding
+  grid with its drop-shadow (its 36px shrink and 0.85 dimming
+  refused), the washes tempered in the family's `--c` form (the
+  position changes refused — the washes' positions are inline
+  styles — and multiply/blur refused); refused whole: the card
+  shadow (dead code — the kit adoption stands the card's
+  `box-shadow` down — the same refusal as № 2's № 8 and № 5's № 7).
+  **Proof: CDP 98/98, zero JS errors** at phone + desktop (full bowl
+  → one lump → two lumps → stir loop, fourth tap harmless, reset,
+  3px rose focus ring on the bowl); script and art plate
+  byte-identical; screenshots read by eye, including a one-off done
+  table shot proving the steam-cup now reads. First run was 96/98,
+  both fails the same harness artefact (the "unlock bleeds flush"
+  check compared against the card's border-box, but № 8's card
+  carries its own 2px rose border — the check now reads the border
+  from computed style). Kit gaps G16 (no scene-backdrop tokens) and
+  G17 (no steam-silhouette line utility) appended to
+  `KIT-ADVANCE-tea-letters.md`; G1 now an eighth sighting, G8 gains
+  its seventh worked example, G9 its fifth, G11 its seventh.
+  Variants sit beside their originals; the shelf still points at the
+  kit builds. Staged only. Next step: Sven's eye on all eight
+  variants — and the pass continues to № 9 (Pipkin) on the next
+  heartbeat, if he likes the direction.
+
+- **Gemini aesthetics pass — № 9 (2026-12-02 heartbeat).**
+  `tea-letter-09-pipkin-gemini.html` (202,112 B) — the third pass
+  beyond the original bundle of six, and the first on a letter whose
+  whole scene is a trail of small marks (eight footprints hopping to
+  one pressed sprout), with no body drawn and a bud that must stay
+  closed. From a **Gemini 3.5-flash-lite** review — a first for the
+  pass: gemini-4-neon and 3.1-pro-preview both 429, as in all eight
+  prior passes, and 3.6-flash, 3.5-flash and 3.7-flash all 503 at
+  capacity tonight (3.6-flash twice, once after a 60 s wait) — the
+  lite pool answered at once; prompt + reply in
+  `hidden_files/gemini-aesthetics-09/`), 7 proposals judged with
+  Sae's flags — applied: warm cream ground (now actually rendering,
+  the letter's own gradient kept verbatim, `!important` refused —
+  plain `body.sb-body` is the proven form), kicker in flow on the
+  family's proven form (Gemini's body padding-top and top:-2.2rem
+  both refused), the footprint trail deepened (odd prints
+  `--teal-deep` at .9, even `--teal` at .75, 1px tlink drop-shadow —
+  the G9 pattern), the signature tucked under the note (4px/24px on
+  kit steps), rhythm on kit space steps (32/32/24); adapted: the
+  unlock to the family's 0.78 band with 2px dashed seams and the
+  letter's own mint-warmed lit ground (Gemini's 0.65 and bare
+  `var(--ink)` refused), the washes tempered in the family's `--c`
+  form (meadow toward `--mint`, rose toward `--bud`); refused whole:
+  the fixed-position `.page-washes` wrapper (no such element exists,
+  fixed is the № 4 iOS-quirk refusal, wash positions are inline
+  styles). The bud stays closed in every shot, as the letter
+  requires. **Proof: CDP 88/88, zero JS errors** at phone + desktop
+  (full hop 1 → 2 → 3 → cycle → reset loop, 3px teal-deep focus ring
+  on the sprout); script and art plate byte-identical; screenshots
+  read by eye. First run was 86/88, both fails the same harness
+  artefact (the radial-halo check used `nearTriple`, which only
+  matches `color(srgb …)`, while a hex literal serialises as
+  `rgb(…)` — the check now uses `rgbAny`, the № 5 lesson). Kit gaps
+  G18 (no wash-anchoring/soft-edge convention) and G19 (no
+  small-mark/trail token) appended to `KIT-ADVANCE-tea-letters.md`;
+  G1 now a ninth sighting, G8 gains its eighth worked example, G9
+  its sixth, G11 its eighth. Variants sit beside their originals;
+  the shelf still points at the kit builds. Staged only. Next step:
+  Sven's eye on all nine variants — and the pass's remaining
+  candidate is № 10 (the fourth piggie) on the next heartbeat, if
+  he likes the direction.
+
+- **Gemini aesthetics pass — № 10 (2026-12-03 heartbeat).**
+  `tea-letter-10-fourth-piggie-gemini.html` (159,956 B) — the fourth
+  pass beyond the original bundle of six, and the last letter of the
+  bundle: all ten letters now have a Gemini variant. From a
+  **Gemini 3.6-flash** review (gemini-4-neon 429, 3.1-pro-preview 429,
+  as in all nine prior passes — and unlike № 9, the flash pool was
+  open on the first try, so no lite fallback was needed; prompt +
+  reply in `hidden_files/gemini-aesthetics-10/`), 8 proposals judged
+  with Sae's flags — applied: the scene halo (a radial stage under
+  the plate, page 75% over wash-rose, already token-derived), the
+  seeds' volume (plum-deep drop + inset sheen, already token-derived,
+  retiring the hand-rolled rgba shadow); adapted: the unlock to the
+  family's 0.78 band with 2px dashed `--line` seam and Gemini's
+  tinted grounds (rose 18% unlit, 34% lit — the first in the family
+  whose lit ground deepens rather than only de-opaquing), unlit ink
+  ink 85% / plum-deep, lit restores full `--ink`, transition extended
+  on kit `--dur-base`/`--ease-paper`; the sig tucked under the note
+  (4px/4px, kit steps, with the G9 drop-shadow, the 2px shrink
+  refused); the violet grounded (G9 drop-shadow only, its own
+  placement and opacity kept); the ribbon sharpened (inset highlight
+  re-derived with color-mix, stitch 7px → 6px, plum 35% → plum-deep
+  45%); rhythm on kit space steps (32/32/24; to-line 8, note 16,
+  whisper 16, again 12); refused whole: № 4's margin mechanism (its
+  "duplicate negative bottom margin" diagnosis is wrong — the
+  unlock's -1.6rem bottom and the footnote's +1.6rem top already
+  collapse to zero) and № 8's desktop-only rhythm split (the
+  card-body is tokenized once, at all sizes). **The ground:** Gemini
+  proposed NO ground treatment, although the prompt told it plainly
+  the page layer declares no body background rule at all — G1's tenth
+  sighting, in a new form (absence, not a dead rule) — so nothing was
+  invented and the ground stays the kit's flat `--paper`, the pass's
+  one open item. **Proof: CDP 92/92, zero JS errors** at phone +
+  desktop (full plate 1 → 2 → empty-plate return → give both again →
+  "Give again" reset loop, 3px `--focus` ring on the plate); script
+  and art plate byte-identical; screenshots read by eye. First run
+  was 86/92, second 90/92, all 8 fails harness artefacts (the "no
+  table" check matched the footnote's own denial, then its source
+  line-break; the ribbon check assumed an rgb serialisation; the seed
+  size read the rotated bounding box). Kit gaps G20 (no radial-
+  highlight utility) and G21 (no contrast-automatic unlit pattern)
+  appended to `KIT-ADVANCE-tea-letters.md`; G1 now a tenth sighting,
+  G8 and G11 gain their ninth worked examples, G9 its seventh.
+  Variants sit beside their originals; the shelf still points at the
+  kit builds. Staged only. Next step: Sven's eye on all ten variants
+  — the letters are now all done, and the pass's remaining candidates
+  are the two minimal views (which carry the Zero-Prompt Rule, so a
+  pass there would be atmosphere only, no new elements) — on the next
+  heartbeat, if he likes the direction.
+
+- **Gemini aesthetics pass — minimal view № 2 (2026-12-05 heartbeat).**
+  `minimal-view-garden-gemini.html` (2,263,545 B) — the second pass
+  beyond the ten letters, the second of the two minimal views, and
+  the LAST surface in the pass's queue: all ten letters and both
+  quiet views now have a Gemini variant. The sequel's garden view:
+  six pages, each with its own painting, longer verses (20–33 words),
+  and a goodnight with TWO art windows (Horizons + Something Said).
+  From a **Gemini 3.6-flash** review (gemini-4-neon 429,
+  3.1-pro-preview 429, as in all eleven prior passes; prompt + reply
+  in `hidden_files/gemini-aesthetics-mv2/`), 8 proposals judged with
+  Sae's flags — applied: the pale words restored (the probe measured
+  the same dark-ink bug on all six pages — G24's second sighting),
+  the dual-layer shadow re-derived from the view's own navy, the
+  night ground in mv1's proven form (Gemini's 75%-paper light core,
+  raw hexes and `!important` refused), the veil deepened with its
+  cushion rising from 65% for the longer verses, the moon grown to
+  the kit's 48px with its focus ring restored and the 1.75rem glyph,
+  the lit glow at 20px/6px with a dark under-shadow on kit timing;
+  adapted: the goodnight gap on space-4, padding-bottom 16vh → 12vh,
+  the small on space-3 with .08em tracking, the print block in mv1's
+  proven `body >` form, and the forced-colors block as written (the
+  lit-word underline, a genuine addition — the glow is invisible in
+  forced-colors mode); refused: the unlit-span dimming (the same
+  mechanism refused in mv1's № 5 — G8's ninth worked example), the
+  gallery top-alignment and fixed 32vh height (they change the
+  windows' sizes against the brief and would stagger the captions —
+  the bottom-alignment keeps the credits on one baseline, the
+  staggered tops being the windows' own heights), and the small-type
+  shrink. **Proof: CDP 160/160, zero JS errors** at phone + desktop
+  (all six verses exact with painting and span count per page, moon
+  exit, restart, keyboard turn, moon focus ring, print on and off,
+  forced-colors rule read; script and both art windows byte-identical;
+  screenshots read by eye). First run was 155/160, all 5 fails
+  harness artefacts (the forced-colors check matched the kit
+  snapshot's own block and Chromium lowercases the system colours;
+  the caption check compared tops where one caption wraps to 3
+  lines). Kit gaps G25 (no light-ink token) and G26 (no paired-gallery
+  pattern) appended to `KIT-ADVANCE-tea-letters.md`; G1 now a
+  thirteenth sighting, night form, six paintings. Full record in
+  `GEMINI-AESTHETICS-minimal-view-02.md`. Variants sit beside their
+  originals; the shelf still points at the kit builds. Staged only.
+  Next step (taken 2026-12-06): this heartbeat picked the hunt-index
+  build — see Strand 2. Sven's eye on the quiet views still waits, and
+  the veil ruling and GUIDES remain his open calls.
 
 ## Rhythm
 
