@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room left on purpose — The Sixth Piggie</title>
+<style>
+  :root{
+    --cream:#f7efe0; --cream-deep:#eedfc2; --ink:#46392c; --ink-soft:#8a7a64;
+    --blue:#5b7fa6; --blue-deep:#3f6288; --gold:#c9962e; --gold-soft:#e8d9a0;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:2rem 1rem 3rem; color:var(--ink);
+    font-family:Georgia,Palatino,"Times New Roman",serif;
+    background:
+      radial-gradient(900px 420px at 50% -10%, #fdf8ec 0%, transparent 60%),
+      linear-gradient(180deg, #f3e8d2 0%, #e2cfae 100%);
+  }
+  .kicker{
+    position:absolute; top:1.1rem; left:0; right:0; text-align:center;
+    font-size:.72rem; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-soft);
+  }
+  .card{
+    width:min(580px, 100%); background:var(--cream); border-radius:10px;
+    box-shadow:0 2px 0 #d8c49a, 0 18px 44px rgba(120,85,40,.30);
+    overflow:hidden; position:relative;
+  }
+  .intro{ padding:1.6rem 1.6rem 0.4rem; text-align:center; }
+  .intro h1{ font-size:1.35rem; margin:.2rem 0 .4rem; font-weight:400; }
+  .intro p{ margin:0 auto; max-width:42ch; line-height:1.6; color:var(--ink-soft); font-size:.98rem; }
+  .thread{
+    width:120px; height:2px; margin:1.1rem auto 0; position:relative;
+    background:linear-gradient(90deg, transparent, var(--blue), transparent);
+  }
+  .thread::after{
+    content:"🧵"; position:absolute; left:50%; top:-14px; transform:translateX(-50%);
+    font-size:.85rem; background:var(--cream); padding:0 .35rem;
+  }
+  .kept{ text-align:center; padding:1rem 1.4rem 0; }
+  .kept p{ margin:.3rem auto; max-width:44ch; line-height:1.6; color:var(--ink-soft); font-size:.95rem; }
+  .progress{
+    display:none; margin:1rem auto 0; max-width:44ch; text-align:center;
+    font-style:italic; font-size:1.05rem; line-height:1.5; color:var(--ink);
+  }
+  .progress.show{ display:block; }
+  .progress::before, .progress::after{ content:"✦"; color:var(--gold); padding:0 .4em; font-style:normal; }
+  .found{ list-style:none; margin:1.2rem 1.2rem 0; padding:0; }
+  .found li{
+    margin:.7rem 0; padding:.9rem 1rem; text-align:left;
+    background:#fffaf0; border:1px solid #e0cda4; border-radius:10px;
+    line-height:1.55;
+  }
+  .found li b{ font-weight:400; color:var(--ink); }
+  .found li span{ display:block; color:var(--ink-soft); font-size:.93rem; margin-top:.15rem; }
+  .found li a{
+    display:inline-block; margin-top:.45rem; color:var(--blue-deep);
+    text-decoration:underline; text-underline-offset:3px; min-height:44px; line-height:44px;
+  }
+  .found li a:focus-visible{ outline:3px solid var(--gold); outline-offset:3px; border-radius:6px; }
+  .door{
+    display:none; margin:1.2rem 1.2rem 0; padding:1.1rem 1.1rem 1rem; text-align:center;
+    background:#fff8e2; border:1px solid var(--gold); border-radius:10px;
+    line-height:1.6; font-size:.98rem;
+  }
+  .door.show{ display:block; }
+  .door p{ margin:.2rem auto; max-width:40ch; }
+  .door p em{ color:var(--ink-soft); }
+  .door a{
+    display:inline-block; margin-top:.6rem; color:var(--blue-deep);
+    text-decoration:underline; text-underline-offset:3px; min-height:44px; line-height:44px;
+  }
+  .door a:focus-visible{ outline:3px solid var(--gold); outline-offset:3px; border-radius:6px; }
+  .cloth{
+    display:none; margin:1rem 1.2rem 0; padding:.8rem 1rem; text-align:center;
+    border:1px dashed rgba(160,130,80,.45); border-radius:10px;
+    color:var(--ink-soft); line-height:1.6; font-size:.95rem;
+  }
+  .cloth.show{ display:block; }
+  .cloth a{
+    color:var(--blue-deep); text-decoration:underline; text-underline-offset:3px;
+    min-height:44px; line-height:44px; display:inline-block;
+  }
+  .cloth a:focus-visible{ outline:3px solid var(--gold); outline-offset:3px; border-radius:6px; }
+  /* ---------- the gardener's route: plain, for Sven's eye only ---------- */
+  .gardener{ display:none; margin:1.2rem 1.2rem 0; text-align:left; }
+  .gardener.show{ display:block; }
+  .gardener table{ width:100%; border-collapse:collapse; font-size:.93rem; line-height:1.5; }
+  .gardener th, .gardener td{ padding:.5rem .4rem; border-bottom:1px solid #e0cda4; text-align:left; vertical-align:top; }
+  .gardener th{ font-weight:400; letter-spacing:.1em; text-transform:uppercase; font-size:.72rem; color:var(--ink-soft); }
+  .gardener td code{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.82rem; color:var(--blue-deep); word-break:break-all; }
+  .gardener td a{ color:var(--blue-deep); }
+  .gardener td .set{ color:var(--blue-deep); }
+  .gardener td .notyet{ color:var(--ink-soft); font-style:italic; }
+  .foot{ text-align:center; padding:1.2rem 1.4rem 1.5rem; }
+  .foot p{ margin:.3rem auto; max-width:44ch; line-height:1.6; color:var(--ink-soft); font-size:.85rem; }
+  .foot a{ color:var(--blue-deep); text-decoration:underline; text-underline-offset:3px; min-height:44px; line-height:44px; display:inline-block; }
+  .foot a:focus-visible, .again:focus-visible{ outline:3px solid var(--gold); outline-offset:3px; border-radius:6px; }
+  .again{
+    margin:.6rem auto 0; border:0; background:none; cursor:pointer; color:var(--ink-soft);
+    font-family:inherit; font-size:.85rem; text-decoration:underline; text-underline-offset:3px;
+    min-height:44px; padding:.4rem .8rem;
+  }
+</style>
+</head>
+<body>
+<p class="kicker" id="kicker">The Sixth Piggie · A quiet index</p>
+<main class="card">
+  <div class="intro">
+    <h1 id="indexTitle">Room left on purpose.</h1>
+    <p id="indexLede">Some threads are meant to stay between the pages.</p>
+    <div class="thread" aria-hidden="true"></div>
+  </div>
+
+  <div class="kept" id="keptBlock">
+    <p>What has been noticed is kept here — nothing more, nothing less.</p>
+    <p class="progress" id="progress" aria-live="polite"></p>
+  </div>
+
+  <ul class="found" id="foundList" aria-live="polite"></ul>
+
+  <div class="door" id="door" aria-live="polite">
+    <p><em>There was room beside the rhyme.</em></p>
+    <p>The five places kept their thread — and the thread leads somewhere warm.</p>
+    <a href="sixth-piggie-06-mallows-little-while.html" id="doorLink">Step through — the willow room at dusk →</a>
+  </div>
+
+  <div class="cloth" id="cloth">
+    A cloth, hung to dry, with a piggie stitched small at its edge —
+    <a href="sixth-piggie-bonus-sharing-cloth.html">see it again →</a>
+  </div>
+
+  <div class="gardener" id="gardener">
+    <table>
+      <thead><tr><th>Page</th><th>File</th><th>Kept?</th></tr></thead>
+      <tbody id="gardenerRows"></tbody>
+    </table>
+  </div>
+
+  <div class="foot">
+    <p id="footNote">This page remembers only in your own browser — nothing leaves the device, and clearing it begins the hunt again, quietly.</p>
+    <button class="again" type="button" id="again">Begin the hunt again</button>
+    <p><a href="garden-shelf-kit.html">← back to the garden shelf</a></p>
+  </div>
+</main>
+<script>
+  // The quiet hunt index. It REMEMBERS what has been found; it never reveals
+  // what has not. The clues live in the book's chapters themselves — this page
+  // only keeps the threads a reader has already noticed, in their own browser.
+  // Flags are the same keys the clue pages set at the tap that lights each
+  // unlock, and the hidden chapter sets on arrival. Storage failure means
+  // the fresh state: the lede, and nothing more.
+  const CLUES = [
+    { key: 'piggie-clue-01-found', place: 'The feast', echo: 'a sixth place, kept — a small plate, a folded blue napkin, and room left beside the rhyme.', file: 'sixth-piggie-01-feast.html' },
+    { key: 'piggie-clue-02-found', place: 'The market', echo: 'six prints in the damp — five to market, one turning aside toward the thyme.', file: 'sixth-piggie-02-market.html' },
+    { key: 'piggie-clue-03-found', place: 'The cottage', echo: 'a cushion with one shallow hollow — as if someone small sat here a little while.', file: 'sixth-piggie-03-cottage.html' },
+    { key: 'piggie-clue-04-found', place: 'The tea party', echo: 'a small chair, drawn out — and a tiny cup, already poured, still warm.', file: 'sixth-piggie-04-tea.html' },
+    { key: 'piggie-clue-05-found', place: 'The brook', echo: 'a stone apart, beneath the willow — dry, with a blue ribbon and two close-set hoofmarks.', file: 'sixth-piggie-05-brook.html' }
+  ];
+  const MALLOW_KEY = 'piggie-sixth-mallow-found';
+  const HIDDEN = { place: 'The willow room', file: 'sixth-piggie-06-mallows-little-while.html' };
+  const CLOTH = { place: 'The sharing cloth', file: 'sixth-piggie-bonus-sharing-cloth.html' };
+  const PROGRESS = {
+    1: 'A thread has been noticed.',
+    2: 'Two threads have been noticed.',
+    3: 'Three places have been remembered.',
+    4: 'Four places have been remembered.',
+    5: 'Five places keep a thread.'
+  };
+
+  function readFlag(key){
+    try { return localStorage.getItem(key) === '1'; } catch (e) { return false; }
+  }
+  function clearFlag(key){
+    try { localStorage.removeItem(key); } catch (e) { /* remembered or not, you were here */ }
+  }
+
+  const foundList = document.getElementById('foundList');
+  const progress = document.getElementById('progress');
+  const door = document.getElementById('door');
+  const cloth = document.getElementById('cloth');
+  const gardener = document.getElementById('gardener');
+  const gardenerRows = document.getElementById('gardenerRows');
+
+  function render(){
+    const found = CLUES.filter(c => readFlag(c.key));
+    const mallow = readFlag(MALLOW_KEY);
+    foundList.innerHTML = '';
+    found.forEach(c => {
+      const li = document.createElement('li');
+      const b = document.createElement('b');
+      b.textContent = c.place;
+      const span = document.createElement('span');
+      span.textContent = c.echo;
+      const a = document.createElement('a');
+      a.href = c.file;
+      a.textContent = 'Revisit ' + c.place.toLowerCase() + ' →';
+      li.appendChild(b); li.appendChild(span); li.appendChild(a);
+      foundList.appendChild(li);
+    });
+    if (found.length > 0){
+      progress.textContent = PROGRESS[found.length];
+      progress.classList.add('show');
+    } else {
+      progress.textContent = '';
+      progress.classList.remove('show');
+    }
+    // The door opens only for a finder: all five threads, or Mallow already
+    // found on an earlier visit (her flag predates the per-clue flags).
+    door.classList.toggle('show', found.length === 5 || mallow);
+    cloth.classList.toggle('show', mallow);
+    return { found: found.length, mallow: mallow };
+  }
+
+  // The gardener's route: ?gardener=1 lists every hunt page plainly, with
+  // its flag state — for Sven's eye, not a visitor's. No link on the page
+  // leads here; the route is in the gardener's notes.
+  const params = new URLSearchParams(location.search);
+  if (params.get('gardener') === '1'){
+    document.getElementById('kicker').textContent = 'The Sixth Piggie · The gardener\u2019s route';
+    document.getElementById('indexTitle').textContent = 'Every page, listed plainly.';
+    document.getElementById('indexLede').textContent = 'The gardener\u2019s route — the whole hunt, for Sven\u2019s eye only.';
+    document.getElementById('keptBlock').style.display = 'none';
+    door.classList.remove('show');
+    cloth.classList.remove('show');
+    const rows = CLUES.map(c => ({ place: c.place, file: c.file, key: c.key }))
+      .concat([
+        { place: HIDDEN.place + ' (the hidden chapter)', file: HIDDEN.file, key: MALLOW_KEY },
+        { place: CLOTH.place + ' (the bonus)', file: CLOTH.file, key: MALLOW_KEY }
+      ]);
+    gardenerRows.innerHTML = '';
+    rows.forEach(r => {
+      const tr = document.createElement('tr');
+      const tdPlace = document.createElement('td'); tdPlace.textContent = r.place;
+      const tdFile = document.createElement('td');
+      const a = document.createElement('a'); a.href = r.file;
+      const code = document.createElement('code'); code.textContent = r.file;
+      a.appendChild(code); tdFile.appendChild(a);
+      const tdKept = document.createElement('td');
+      const kept = readFlag(r.key);
+      const span = document.createElement('span');
+      span.className = kept ? 'set' : 'notyet';
+      span.textContent = kept ? 'kept ✓' : 'not yet';
+      tdKept.appendChild(span);
+      tr.appendChild(tdPlace); tr.appendChild(tdFile); tr.appendChild(tdKept);
+      gardenerRows.appendChild(tr);
+    });
+    gardener.classList.add('show');
+    document.getElementById('footNote').textContent = 'The gardener\u2019s route lists the pages plainly so nothing is ever stranded. The quiet index is the same file without ?gardener=1.';
+  } else {
+    render();
+  }
+
+  document.getElementById('again').addEventListener('click', () => {
+    CLUES.forEach(c => clearFlag(c.key));
+    clearFlag(MALLOW_KEY);
+    render();
+  });
+</script>
+</body>
+</html>

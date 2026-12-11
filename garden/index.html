@@ -1,318 +1,1023 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<!-- Storeybrook kit snapshot: v1.1.0 · source ~/workspace/storeybrook (project/tokens.css whole + project/components/bundle.css sections: look hooks/base, washes + sun, sheets, buttons + seal, narration/talk, shelf covers + chip, reduced-motion/e-ink tail; SVG filter defs from project/components/bundle.js ensureDefs) · design-system.json lastChange 2026-10-27 · inlined 2026-12-11 by hidden_files/build-garden-index-kit.py · see KIT-PRACTICE.md -->
+<html lang="en" data-theme="daylight" class="sb-root">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Whole Garden — a shelf of what's growing</title>
+<title>This Little Piggie — the whole garden</title>
+<meta name="description" content="The Piggie garden front door: the books, El Phantea's Tea Letters, quiet views and experiments, glued together on the Storeybrook kit.">
 <style>
-  :root{
-    --paper:#f7f1e2; --paper2:#fffdf6; --ink:#2e2a24; --ink-soft:#5c554a;
-    --green:#4a7a5c; --green-deep:#33543f; --gold:#b98a2f; --blue:#5b7d9a;
-    --rose:#c96f7a; --line:#ddd2b8; --chip:#efe6cf;
-  }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0; background:var(--paper); color:var(--ink);
-    font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:1.55;
-    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  }
-  .wrap{max-width:640px;margin:0 auto;padding:20px 18px 48px}
-  header{text-align:center;padding:8px 0 4px}
-  header h1{font-size:1.7rem;line-height:1.2;margin:10px 0 4px;font-weight:600}
-  header .sub{color:var(--ink-soft);font-style:italic;margin:0 0 6px}
-  .pipkin{display:block;margin:0 auto}
-  .rule{border:0;border-top:2px solid var(--line);margin:18px 0}
-  .rule.gold{border-top-color:var(--gold)}
-  h2{font-size:1.25rem;margin:26px 0 4px;color:var(--green-deep)}
-  h2 .count{font-size:.8rem;color:var(--ink-soft);font-weight:400}
-  .lede{color:var(--ink-soft);margin:0 0 12px;font-size:.98rem}
-  .card{
-    display:block;background:var(--paper2);border:1px solid var(--line);
-    border-radius:14px;padding:14px 16px;margin:10px 0;text-decoration:none;color:inherit;
-    box-shadow:0 1px 0 rgba(46,42,36,.06);
-  }
-  a.card:hover,a.card:focus-visible{border-color:var(--gold);outline:2px solid var(--gold);outline-offset:1px}
-  .card .t{font-size:1.08rem;font-weight:600;line-height:1.3}
-  .card .d{color:var(--ink-soft);font-size:.95rem;margin-top:3px}
-  .tag{
-    display:inline-block;font-family:system-ui,-apple-system,sans-serif;font-size:.72rem;
-    letter-spacing:.04em;text-transform:uppercase;font-weight:700;
-    background:var(--chip);color:var(--green-deep);border-radius:999px;
-    padding:2px 9px;margin-left:8px;vertical-align:2px;white-space:nowrap;
-  }
-  .tag.live{background:#dcebd8;color:#2f5b34}
-  .tag.exp{background:#e3e9f2;color:#3d5a76}
-  .tag.quiet{background:#efe4ea;color:#7a4a56}
-  .tag.doc{background:#ece7db;color:var(--ink-soft)}
-  .start{display:flex;gap:10px;flex-wrap:wrap}
-  .start .card{flex:1 1 240px}
-  .note{
-    background:#f2e9d2;border:1px dashed var(--gold);border-radius:12px;
-    padding:12px 14px;font-size:.95rem;color:var(--ink-soft);margin:14px 0;
-  }
-  .note b{color:var(--ink)}
-  footer{margin-top:30px;color:var(--ink-soft);font-size:.9rem;text-align:center}
-  footer .small{font-size:.82rem}
-  @media (min-width:680px){
-    .wrap{max-width:720px;padding:28px 24px 64px}
-    header h1{font-size:2rem}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{transition:none!important;animation:none!important}
-  }
+/* ===== KIT SNAPSHOT: project/tokens.css (whole file) ===== */
+/* Storeybrook — generated from tokens.json */
+:root, [data-theme="daylight"] {
+  --paper: #f4f6f2;
+  --surface: #e9eee7;
+  --page: #ffffff;
+  --line: #cdd5ca;
+  --ink: #26323f;
+  --ink-muted: #55616c;
+  --accent: var(--rose);
+  --accent-soft: var(--rose-soft);
+  --on-accent: var(--on-rose);
+  --cue: var(--cerulean);
+  --cue-soft: var(--cerulean-soft);
+  --on-cue: var(--on-cerulean);
+  --link: var(--cue);
+  --danger: #b3261e;
+  --focus: #2a6a9c;
+  --scrim: rgba(244, 246, 242, 0.86);
+  --chrome: rgba(255, 255, 255, 0.9);
+  --rose: #b8325f;
+  --rose-soft: #efe4e5;
+  --on-rose: #ffffff;
+  --cerulean: #2a6a9c;
+  --cerulean-soft: #e2e9ea;
+  --on-cerulean: #ffffff;
+  --sap: #44702a;
+  --sap-soft: #e4eae0;
+  --on-sap: #ffffff;
+  --gamboge: #d4920f;
+  --gamboge-soft: #f1edde;
+  --on-gamboge: #26323f;
+  --copper: #8c5a2b;
+  --copper-soft: #ebe8e0;
+  --on-copper: #ffffff;
+  --wash-sky: #c8e3f4;
+  --wash-meadow: #cfe3b8;
+  --wash-rose: #f3c6d3;
+  --wash-sun: #f7dc97;
+  --wash-brook: #8cc2e6;
+  --art-line: #2f3b48;
+  --art-light: #ffffff;
+  --art-shade: #c7d3cf;
+  --art-stone: #d9ddd4;
+  --art-water: #6fb0dc;
+  --nougat: #f2dcb8;
+  --nougat-nut: #a8743f;
+  --wrapper: #d94f7f;
+  --tag-sun: #8a5a00;
+  --tag-rose: #a3304f;
+  --tag-lilac: #6a4fa3;
+  --tag-sea: #1f6f5c;
+  --tag-sky: #2a6a9c;
+  --shadow-page: 0 1px 0 rgba(38, 50, 63, 0.06), 0 10px 30px rgba(38, 50, 63, 0.10);
+  --shadow-lift: 0 18px 40px rgba(38, 50, 63, 0.18);
+  --shadow-sticker: 0 2px 0 rgba(38, 50, 63, 0.15), 0 6px 14px rgba(38, 50, 63, 0.14);
+  --shadow-seal: inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 6px rgba(0, 0, 0, 0.25), 0 3px 8px rgba(38, 50, 63, 0.25);
+  --shadow-ink: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+[data-theme="knight"] {
+  --paper: #1c2838;
+  --surface: #24334a;
+  --page: #2a3a52;
+  --line: #3d4f6b;
+  --ink: #f4efe6;
+  --ink-muted: #b7c2d2;
+  --accent: var(--gamboge);
+  --accent-soft: var(--gamboge-soft);
+  --on-accent: var(--on-gamboge);
+  --cue: var(--cerulean);
+  --cue-soft: var(--cerulean-soft);
+  --on-cue: var(--on-cerulean);
+  --link: var(--cue);
+  --danger: #ff8a7a;
+  --focus: #f0c75e;
+  --scrim: rgba(28, 40, 56, 0.84);
+  --chrome: rgba(42, 58, 82, 0.9);
+  --rose: #f29fb0;
+  --rose-soft: #4b4252;
+  --on-rose: #1c2838;
+  --cerulean: #8fb4e8;
+  --cerulean-soft: #35475f;
+  --on-cerulean: #1c2838;
+  --sap: #a9d98a;
+  --sap-soft: #3b4f4a;
+  --on-sap: #1c2838;
+  --gamboge: #f0c75e;
+  --gamboge-soft: #4b4b40;
+  --on-gamboge: #1c2838;
+  --copper: #e3b27a;
+  --copper-soft: #484647;
+  --on-copper: #1c2838;
+  --wash-sky: #2f4a6e;
+  --wash-meadow: #2c4a3d;
+  --wash-rose: #5a3a52;
+  --wash-sun: #6b5a2e;
+  --wash-brook: #3d6a8c;
+  --art-line: #0f1724;
+  --art-light: #f4efe6;
+  --art-shade: #16202e;
+  --art-stone: #4a5a73;
+  --art-water: #5a8fbf;
+  --nougat: #f2dcb8;
+  --nougat-nut: #c78e52;
+  --wrapper: #e87a9a;
+  --tag-sun: #f3cf8a;
+  --tag-rose: #f29fb0;
+  --tag-lilac: #c4a2ff;
+  --tag-sea: #8ff0d2;
+  --tag-sky: #8fb4e8;
+  --shadow-page: 0 1px 0 rgba(0, 0, 0, 0.3), 0 14px 40px rgba(5, 10, 20, 0.45);
+  --shadow-lift: 0 22px 50px rgba(5, 10, 20, 0.6);
+  --shadow-sticker: 0 2px 0 rgba(0, 0, 0, 0.4), 0 8px 18px rgba(0, 0, 0, 0.45);
+  --shadow-seal: inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 6px rgba(0, 0, 0, 0.3), 0 4px 10px rgba(0, 0, 0, 0.5);
+  --shadow-ink: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+[data-theme="inkblot"] {
+  --paper: #ffffff;
+  --surface: #f0f0f0;
+  --page: #ffffff;
+  --line: #767676;
+  --ink: #000000;
+  --ink-muted: #3d3d3d;
+  --accent: var(--rose);
+  --accent-soft: var(--rose-soft);
+  --on-accent: var(--on-rose);
+  --cue: var(--cerulean);
+  --cue-soft: var(--cerulean-soft);
+  --on-cue: var(--on-cerulean);
+  --link: var(--cue);
+  --danger: #000000;
+  --focus: #000000;
+  --scrim: rgba(255, 255, 255, 0.94);
+  --chrome: rgba(255, 255, 255, 1);
+  --rose: #000000;
+  --rose-soft: #e6e6e6;
+  --on-rose: #ffffff;
+  --cerulean: #000000;
+  --cerulean-soft: #e6e6e6;
+  --on-cerulean: #ffffff;
+  --sap: #000000;
+  --sap-soft: #e6e6e6;
+  --on-sap: #ffffff;
+  --gamboge: #000000;
+  --gamboge-soft: #e6e6e6;
+  --on-gamboge: #ffffff;
+  --copper: #000000;
+  --copper-soft: #e6e6e6;
+  --on-copper: #ffffff;
+  --wash-sky: #e2e2e2;
+  --wash-meadow: #d6d6d6;
+  --wash-rose: #dcdcdc;
+  --wash-sun: #ececec;
+  --wash-brook: #bdbdbd;
+  --art-line: #000000;
+  --art-light: #ffffff;
+  --art-shade: #bdbdbd;
+  --art-stone: #f2f2f2;
+  --art-water: #9e9e9e;
+  --nougat: #ffffff;
+  --nougat-nut: #000000;
+  --wrapper: #000000;
+  --tag-sun: #000000;
+  --tag-rose: #000000;
+  --tag-lilac: #000000;
+  --tag-sea: #000000;
+  --tag-sky: #000000;
+  --shadow-page: 0 0 0 1px #000000;
+  --shadow-lift: 0 0 0 2px #000000;
+  --shadow-sticker: 0 0 0 1px #000000;
+  --shadow-seal: 0 0 0 2px #000000;
+  --shadow-ink: 0 0 0 rgba(0, 0, 0, 0);
+}
+[data-theme="comix"] {
+  --paper: #fffdf5;
+  --surface: #fff3c4;
+  --page: #ffffff;
+  --line: #111111;
+  --ink: #111111;
+  --ink-muted: #3a3a3a;
+  --accent: var(--rose);
+  --accent-soft: var(--rose-soft);
+  --on-accent: var(--on-rose);
+  --cue: var(--cerulean);
+  --cue-soft: var(--cerulean-soft);
+  --on-cue: var(--on-cerulean);
+  --link: var(--cue);
+  --danger: #c4001d;
+  --focus: #111111;
+  --scrim: rgba(255, 253, 245, 0.9);
+  --chrome: rgba(255, 255, 255, 0.96);
+  --rose: #c7006a;
+  --rose-soft: #fae6e8;
+  --on-rose: #ffffff;
+  --cerulean: #00669e;
+  --cerulean-soft: #e8efed;
+  --on-cerulean: #ffffff;
+  --sap: #22722e;
+  --sap-soft: #ebf0e3;
+  --on-sap: #ffffff;
+  --gamboge: #ffd400;
+  --gamboge-soft: #fff9df;
+  --on-gamboge: #111111;
+  --copper: #8a4a10;
+  --copper-soft: #f4ede0;
+  --on-copper: #ffffff;
+  --wash-sky: #7fd3f5;
+  --wash-meadow: #9bdc8f;
+  --wash-rose: #ff9fd0;
+  --wash-sun: #fff07a;
+  --wash-brook: #38b6ee;
+  --art-line: #111111;
+  --art-light: #ffffff;
+  --art-shade: #3a3a3a;
+  --art-stone: #ffffff;
+  --art-water: #00a8e8;
+  --nougat: #ffe8b0;
+  --nougat-nut: #8a4a10;
+  --wrapper: #ff3ea5;
+  --tag-sun: #7a5a00;
+  --tag-rose: #b0005e;
+  --tag-lilac: #5b3fa0;
+  --tag-sea: #1d6e57;
+  --tag-sky: #00669e;
+  --shadow-page: 4px 4px 0 #111111;
+  --shadow-lift: 7px 7px 0 #111111;
+  --shadow-sticker: 3px 3px 0 #111111;
+  --shadow-seal: 3px 3px 0 #111111;
+  --shadow-ink: 2px 2px 0 #ffffff;
+}
+[data-theme="origami"] {
+  --paper: #eceef0;
+  --surface: #e0e5e9;
+  --page: #ffffff;
+  --line: #b8c1c8;
+  --ink: #1f2a33;
+  --ink-muted: #4c5965;
+  --accent: var(--rose);
+  --accent-soft: var(--rose-soft);
+  --on-accent: var(--on-rose);
+  --cue: var(--cerulean);
+  --cue-soft: var(--cerulean-soft);
+  --on-cue: var(--on-cerulean);
+  --link: var(--cue);
+  --danger: #b3261e;
+  --focus: #2a4c86;
+  --scrim: rgba(236, 238, 240, 0.88);
+  --chrome: rgba(255, 255, 255, 0.92);
+  --rose: #b8311a;
+  --rose-soft: #e7dddd;
+  --on-rose: #ffffff;
+  --cerulean: #2a4c86;
+  --cerulean-soft: #dbdfe6;
+  --on-cerulean: #ffffff;
+  --sap: #1f6f68;
+  --sap-soft: #dae3e4;
+  --on-sap: #ffffff;
+  --gamboge: #d99a12;
+  --gamboge-soft: #eae6dc;
+  --on-gamboge: #1f2a33;
+  --copper: #8a5a2a;
+  --copper-soft: #e3e1de;
+  --on-copper: #ffffff;
+  --wash-sky: #c9d8ee;
+  --wash-meadow: #bfe0d8;
+  --wash-rose: #f6c3b8;
+  --wash-sun: #f6dc9a;
+  --wash-brook: #9ab6e0;
+  --art-line: #2a3540;
+  --art-light: #ffffff;
+  --art-shade: #c8cfd6;
+  --art-stone: #ffffff;
+  --art-water: #5c86c9;
+  --nougat: #f2dcb8;
+  --nougat-nut: #a8743f;
+  --wrapper: #e2452c;
+  --tag-sun: #7f5700;
+  --tag-rose: #a8341c;
+  --tag-lilac: #5a4a9a;
+  --tag-sea: #1f6f68;
+  --tag-sky: #2a4c86;
+  --shadow-page: 0 1px 0 rgba(31, 42, 51, 0.08), 0 8px 24px rgba(31, 42, 51, 0.12);
+  --shadow-lift: 0 18px 40px rgba(31, 42, 51, 0.2);
+  --shadow-sticker: 0 2px 0 rgba(31, 42, 51, 0.15), 0 6px 14px rgba(31, 42, 51, 0.14);
+  --shadow-seal: inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 6px rgba(0, 0, 0, 0.2), 0 3px 8px rgba(31, 42, 51, 0.25);
+  --shadow-ink: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+[data-theme="skein"] {
+  --paper: #f6ecee;
+  --surface: #eee0e4;
+  --page: #fffafb;
+  --line: #dcc3ca;
+  --ink: #3a2330;
+  --ink-muted: #6b4f5c;
+  --accent: var(--copper);
+  --accent-soft: var(--copper-soft);
+  --on-accent: var(--on-copper);
+  --cue: var(--sap);
+  --cue-soft: var(--sap-soft);
+  --on-cue: var(--on-sap);
+  --link: var(--cue);
+  --danger: #a3241e;
+  --focus: #93305a;
+  --scrim: rgba(246, 236, 238, 0.88);
+  --chrome: rgba(255, 250, 251, 0.92);
+  --rose: #93305a;
+  --rose-soft: #eddbe1;
+  --on-rose: #ffffff;
+  --cerulean: #2f5f8a;
+  --cerulean-soft: #e4dfe5;
+  --on-cerulean: #ffffff;
+  --sap: #1a6e56;
+  --sap-soft: #e2e1e0;
+  --on-sap: #ffffff;
+  --gamboge: #c98a2a;
+  --gamboge-soft: #f2e3dc;
+  --on-gamboge: #3a2330;
+  --copper: #9c4d1c;
+  --copper-soft: #eededb;
+  --on-copper: #ffffff;
+  --wash-sky: #d8e3f2;
+  --wash-meadow: #cfe8dc;
+  --wash-rose: #f2c6d2;
+  --wash-sun: #f5ddb8;
+  --wash-brook: #a9c9e6;
+  --art-line: #3a2330;
+  --art-light: #fffafb;
+  --art-shade: #e3c9d0;
+  --art-stone: #efe3dc;
+  --art-water: #86b4d8;
+  --nougat: #f6e2c4;
+  --nougat-nut: #9c5a2a;
+  --wrapper: #c96a8a;
+  --tag-sun: #8a5418;
+  --tag-rose: #93305a;
+  --tag-lilac: #6a4a8a;
+  --tag-sea: #1a6e56;
+  --tag-sky: #2f5f8a;
+  --shadow-page: 0 1px 0 rgba(58, 35, 48, 0.06), 0 10px 30px rgba(58, 35, 48, 0.10);
+  --shadow-lift: 0 18px 40px rgba(58, 35, 48, 0.18);
+  --shadow-sticker: 0 2px 0 rgba(58, 35, 48, 0.12), 0 6px 14px rgba(58, 35, 48, 0.12);
+  --shadow-seal: inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -3px 6px rgba(0, 0, 0, 0.2), 0 3px 8px rgba(58, 35, 48, 0.25);
+  --shadow-ink: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 112px;
+  --space-10: 168px;
+  --radius-none: 0;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+  --z-art: 0;
+  --z-content: 10;
+  --z-stone: 20;
+  --z-sticky: 40;
+  --z-reader: 50;
+  --z-drawer: 60;
+  --z-overlay: 1000;
+  --z-drop: 2000;
+  --dur-tap: 120ms;
+  --dur-quick: 220ms;
+  --dur-base: 420ms;
+  --dur-turn: 700ms;
+  --dur-drop: 900ms;
+  --dur-bleed: 1600ms;
+  --ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --ease-paper: cubic-bezier(0.45, 0.05, 0.25, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --bp-medium: 640px;
+  --bp-expanded: 1024px;
+  --bp-wide: 1600px;
+  --bp-tv: 1800px;
+  --size-root: clamp(16px, 0.42vw + 10px, 28px);
+  --size-target: 48px;
+  --size-stone: 56px;
+  --size-cover: 260px;
+  --size-measure: 60ch;
+  --size-page: 680px;
+  --size-reader: 560px;
+  --size-jar: 72px;
+  --size-container: 1280px;
+  --op-grain: 0.2;
+  --op-wash: 0.85;
+  --op-disabled: 0.45;
+  --border-pencil: 1px;
+  --border-ink: 2px;
+  --border-comix: 3px;
+  --border-focus: 3px;
+  --border-focus-offset: 3px;
+  --shape-blob: 58% 42% 55% 45% / 46% 54% 46% 54%;
+  --shape-stone: 52% 48% 46% 54% / 60% 58% 42% 40%;
+  --shape-seal: 49% 51% 47% 53% / 52% 47% 53% 48%;
+  --shape-tag: 6px 6px 6px 6px;
+  --density-regular: 1;
+  --density-kid: 1.15;
+  --density-tv: 1.5;
+  --tex-grain-size: 160px;
+  --tex-deckle: 6;
+  --tex-bleed: 14;
+  --tex-halftone: 6px;
+  --font-display: "DynaPuff", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --font-story: "Alegreya", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-ui: "Andika", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-old: "IM Fell English", "Iowan Old Style", Georgia, serif;
+  --font-comic: "Bangers", "Impact", "Arial Black", sans-serif;
+  --font-comic-text: "Comic Neue", "Comic Sans MS", "Chalkboard SE", sans-serif;
+  --font-fold: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", sans-serif;
+  --font-hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+}
+.display-xl { font-family: var(--font-display); font-size: 112px; line-height: 0.92; font-weight: 600; letter-spacing: -0.02em; }
+.display-l { font-family: var(--font-display); font-size: 72px; line-height: 0.95; font-weight: 600; letter-spacing: -0.015em; }
+.display-m { font-family: var(--font-display); font-size: 44px; line-height: 1.05; font-weight: 500; letter-spacing: -0.01em; }
+.display-s { font-family: var(--font-display); font-size: 28px; line-height: 1.1; font-weight: 500; }
+.story-lede { font-family: var(--font-story); font-size: 26px; line-height: 1.45; font-weight: 400; }
+.story-body { font-family: var(--font-story); font-size: 20px; line-height: 1.6; font-weight: 400; }
+.story-italic { font-family: var(--font-story); font-size: 20px; line-height: 1.6; font-weight: 400; font-style: italic; }
+.dropcap { font-family: var(--font-story); font-size: 96px; line-height: 0.8; font-weight: 700; }
+.title { font-family: var(--font-ui); font-size: 22px; line-height: 1.3; font-weight: 700; }
+.button { font-family: var(--font-ui); font-size: 18px; line-height: 1.2; font-weight: 700; }
+.label { font-family: var(--font-ui); font-size: 16px; line-height: 1.4; font-weight: 400; }
+.small { font-family: var(--font-ui); font-size: 14px; line-height: 1.4; font-weight: 400; }
+.count { font-family: var(--font-ui); font-size: 20px; line-height: 1; font-weight: 700; }
+.note { font-family: var(--font-hand); font-size: 26px; line-height: 1.15; font-weight: 500; }
+.comic-shout { font-family: var(--font-comic); font-size: 64px; line-height: 0.95; font-weight: 400; letter-spacing: 0.01em; }
+.balloon { font-family: var(--font-comic-text); font-size: 19px; line-height: 1.35; font-weight: 700; }
+/* ===== KIT SNAPSHOT: components/bundle.css — look hooks, base, focus ===== */
+/* ---------- the look hooks ---------- */
+:root {
+  --sb-display: var(--font-display); --sb-story: var(--font-story); --sb-ui: var(--font-ui); --sb-hand: var(--font-hand);
+  --sb-display-wdth: 92; --sb-display-weight: 600;
+  --sb-grain-blend: multiply; --sb-grain-op: var(--op-grain); --sb-wash-blend: multiply;
+  --sb-target: var(--size-target); --sb-focus-w: var(--border-focus); --sb-focus-off: var(--border-focus-offset);
+  --sb-sheet-filter: url(#sb-deckle); --sb-wash-filter: url(#sb-bleed);
+  --sb-shadow-c: rgba(38, 50, 63, 0.16);
+  --sb-grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .22 0 0 0 0 .25 0 0 0 -1.4 1.1'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --sb-fibre-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .07' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .32 0 0 0 0 .35 0 0 0 -2.6 1.05'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+[data-theme="knight"] { --sb-display: var(--font-old); --sb-display-weight: 400; --sb-grain-blend: soft-light; --sb-grain-op: 0.5; --sb-wash-blend: screen; --sb-shadow-c: rgba(0, 0, 0, 0.5); }
+[data-theme="inkblot"] { --sb-display: var(--font-old); --sb-display-weight: 400; --sb-grain-op: 0; --sb-wash-blend: normal; --sb-wash-filter: none; --sb-sheet-filter: none; }
+[data-theme="comix"] { --sb-display: var(--font-comic); --sb-display-weight: 400; --sb-story: var(--font-comic-text); --sb-ui: var(--font-comic-text); --sb-grain-op: 0.18; --sb-sheet-filter: none; --sb-wash-filter: none; --sb-wash-blend: multiply; }
+[data-theme="origami"] { --sb-display: var(--font-fold); --sb-display-weight: 700; --sb-ui: var(--font-fold); --sb-grain-op: 0.22; --sb-sheet-filter: none; --sb-wash-filter: none; }
+[data-theme="skein"] { --sb-display: var(--font-hand); --sb-display-weight: 600; --sb-grain-op: 0.28; }
+
+/* the type styles from tokens.css follow the look */
+:root .display-xl, :root .display-l, :root .display-m, :root .display-s { font-family: var(--sb-display); font-variation-settings: "wdth" var(--sb-display-wdth); }
+:root .story-lede, :root .story-body, :root .story-italic, :root .dropcap { font-family: var(--sb-story); }
+:root .title, :root .button, :root .label, :root .small, :root .count { font-family: var(--sb-ui); }
+:root .note { font-family: var(--sb-hand); }
+[data-theme="comix"] .display-xl, [data-theme="comix"] .display-l, [data-theme="comix"] .display-m, [data-theme="comix"] .display-s { letter-spacing: 0.02em; }
+[data-theme="skein"] .display-xl, [data-theme="skein"] .display-l { line-height: 0.9; }
+
+/* ---------- the page ---------- */
+html.sb-root { font-size: var(--size-root); }
+.sb-body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); font-family: var(--sb-story); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.sb-body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: var(--sb-grain-img); background-size: var(--tex-grain-size); opacity: var(--sb-grain-op); mix-blend-mode: var(--sb-grain-blend); }
+[data-theme="origami"] .sb-body, .sb-body.sb-mat { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; background-position: -1px -1px; }
+[data-theme="origami"] .sb-body { background-color: var(--paper); }
+.sb-body > * { position: relative; z-index: 1; }
+.sb-grain { position: relative; isolation: isolate; }
+.sb-grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background-image: var(--sb-grain-img); background-size: var(--tex-grain-size); opacity: var(--sb-grain-op); mix-blend-mode: var(--sb-grain-blend); z-index: -1; }
+.sb-ink-link, .sb-prose a { color: var(--link); text-decoration-line: underline; text-decoration-style: wavy; text-decoration-thickness: 1px; text-underline-offset: 0.25em; text-decoration-color: color-mix(in srgb, var(--link) 55%, transparent); }
+.sb-ink-link:hover, .sb-prose a:hover { text-decoration-color: var(--link); }
+[data-theme="inkblot"] .sb-ink-link, [data-theme="inkblot"] .sb-prose a { text-decoration-style: solid; text-decoration-thickness: 2px; }
+.sb-prose { font-family: var(--sb-story); font-size: clamp(1.125rem, 1.2vw + 0.75rem, 1.375rem); line-height: 1.6; max-width: var(--size-measure); }
+.sb-prose p { margin: 0 0 1em; }
+.sb-lede { font-family: var(--sb-story); font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.45; max-width: 34em; margin: 0; }
+.sb-note { font-family: var(--sb-hand); font-size: 1.6rem; line-height: 1.1; color: var(--cue); }
+.sb-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[class^="sb-"][hidden], [class*=" sb-"][hidden] { display: none !important; }
+
+/* focus is always a ring you can see from across the room */
+.sb-body :focus-visible, .sb-focusable:focus-visible, [class^="sb-"]:focus-visible { outline: var(--sb-focus-w) solid var(--focus); outline-offset: var(--sb-focus-off); border-radius: 12px; }
+[data-density="tv"] { --sb-target: 64px; --sb-focus-w: 5px; --sb-focus-off: 5px; }
+[data-density="kid"] { --sb-target: 56px; }
+[data-density="kid"] .sb-prose, [data-density="kid"] .sb-lede { font-family: var(--sb-ui); font-size: clamp(1.3rem, 1.4vw + 0.9rem, 1.6rem); line-height: 1.55; }
+
+/* ===== KIT SNAPSHOT: components/bundle.css — washes + sun ===== */
+/* ---------- washes: watercolor that bleeds, mixes and granulates ---------- */
+.sb-washes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.sb-wash { --c: var(--wash-sky); position: absolute; width: var(--w, 40%); aspect-ratio: var(--ar, 1.35); border-radius: var(--shape-blob); pointer-events: none;
+  background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 88%, transparent) 55%, color-mix(in srgb, var(--c) 40%, transparent) 84%, transparent 100%);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 70%, rgba(0, 0, 0, 0.08));
+  opacity: var(--op-wash); mix-blend-mode: var(--sb-wash-blend); filter: var(--sb-wash-filter); }
+.sb-wash::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background-image: var(--sb-grain-img); background-size: 120px; opacity: 0.55; mix-blend-mode: multiply; }
+.sb-wash--sky { --c: var(--wash-sky); } .sb-wash--meadow { --c: var(--wash-meadow); } .sb-wash--rose { --c: var(--wash-rose); }
+.sb-wash--sun { --c: var(--wash-sun); } .sb-wash--brook { --c: var(--wash-brook); }
+.sb-wash--band { width: 120%; left: -10%; aspect-ratio: auto; height: var(--h, 38%); border-radius: 40% 60% 46% 54% / 64% 58% 42% 36%; }
+[data-theme="knight"] .sb-wash::after { mix-blend-mode: overlay; opacity: 0.35; }
+/* Ink Blot: watercolor becomes stipple, Comix: halftone, Origami: folded paper */
+[data-theme="inkblot"] .sb-wash { background: radial-gradient(circle, #000 0.9px, transparent 1.1px) 0 0 / 7px 7px; opacity: 0.32; box-shadow: none;
+  -webkit-mask: radial-gradient(closest-side, #000 55%, transparent 100%); mask: radial-gradient(closest-side, #000 55%, transparent 100%); }
+[data-theme="inkblot"] .sb-wash::after { display: none; }
+[data-theme="comix"] .sb-wash { background: radial-gradient(circle, var(--c) 38%, transparent 41%) 0 0 / var(--tex-halftone) var(--tex-halftone); opacity: 0.9; box-shadow: none;
+  -webkit-mask: radial-gradient(closest-side, #000 50%, transparent 100%); mask: radial-gradient(closest-side, #000 50%, transparent 100%); }
+[data-theme="comix"] .sb-wash::after { display: none; }
+[data-theme="origami"] .sb-wash { border-radius: 0; background: linear-gradient(135deg, var(--c) 0 50%, color-mix(in srgb, var(--c) 82%, #000) 50% 100%); opacity: 0.8; box-shadow: none; mix-blend-mode: multiply;
+  clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); }
+[data-theme="origami"] .sb-wash::after { display: none; }
+.sb-bloom { animation: sb-bloom var(--dur-bleed) var(--ease-out) both; }
+@keyframes sb-bloom { from { opacity: 0; transform: scale(0.82); } to { opacity: var(--op-wash); transform: none; } }
+
+/* the sun is paper left unpainted, with a gamboge ring around it */
+.sb-sun { position: absolute; width: var(--w, 14%); aspect-ratio: 1; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, var(--paper) 0 52%, color-mix(in srgb, var(--wash-sun) 90%, transparent) 60%, color-mix(in srgb, var(--wash-sun) 40%, transparent) 78%, transparent 100%); filter: var(--sb-wash-filter); }
+[data-theme="knight"] .sb-sun { background: radial-gradient(closest-side, #f4efe6 0 40%, color-mix(in srgb, var(--gamboge) 50%, transparent) 52%, transparent 100%); }
+[data-theme="inkblot"] .sb-sun { background: radial-gradient(closest-side, #fff 0 46%, #000 47% 49%, transparent 50%); filter: none; }
+[data-theme="comix"] .sb-sun { background: radial-gradient(closest-side, var(--gamboge) 0 56%, var(--line) 57% 61%, transparent 62%); filter: none; }
+
+/* ===== KIT SNAPSHOT: components/bundle.css — sheets ===== */
+/* ---------- sheets: deckled, taped, inked ---------- */
+.sb-sheet { position: relative; isolation: isolate; color: var(--ink); padding: clamp(1.25rem, 3vw, 2.5rem); }
+.sb-sheet::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--page); border-radius: 4px; box-shadow: var(--shadow-page); filter: var(--sb-sheet-filter); }
+.sb-sheet::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--sb-grain-img); background-size: var(--tex-grain-size); opacity: calc(var(--sb-grain-op) * 0.7); mix-blend-mode: var(--sb-grain-blend); border-radius: 4px; }
+[data-theme="comix"] .sb-sheet::before { border: var(--border-comix) solid var(--line); border-radius: 0; }
+[data-theme="origami"] .sb-sheet::before { border-radius: 2px; background: linear-gradient(135deg, var(--page) 0 72%, color-mix(in srgb, var(--page) 92%, #000) 72% 100%); }
+[data-theme="skein"] .sb-sheet::before { background: linear-gradient(160deg, var(--page) 0%, color-mix(in srgb, var(--page) 86%, var(--wash-rose)) 48%, var(--page) 62%, color-mix(in srgb, var(--page) 92%, var(--wash-sky)) 100%); outline: 2px dashed color-mix(in srgb, var(--copper) 45%, transparent); outline-offset: -10px; }
+.sb-tape { position: absolute; width: 96px; height: 28px; z-index: 2; pointer-events: none; opacity: 0.82;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--wash-sun) 92%, transparent) 0 8px, color-mix(in srgb, var(--wash-rose) 80%, transparent) 8px 16px);
+  -webkit-mask: linear-gradient(90deg, transparent 0, #000 4px, #000 calc(100% - 4px), transparent 100%); mask: linear-gradient(90deg, transparent 0, #000 4px, #000 calc(100% - 4px), transparent 100%); }
+.sb-tape--tl { top: -12px; left: -18px; transform: rotate(-32deg); } .sb-tape--tr { top: -12px; right: -18px; transform: rotate(30deg); }
+.sb-tape--bl { bottom: -12px; left: -18px; transform: rotate(28deg); } .sb-tape--br { bottom: -12px; right: -18px; transform: rotate(-30deg); }
+[data-theme="inkblot"] .sb-tape { background: repeating-linear-gradient(45deg, #000 0 1px, transparent 1px 6px); opacity: 0.6; }
+[data-theme="comix"] .sb-tape { background: var(--gamboge); border: 2px solid var(--line); -webkit-mask: none; mask: none; opacity: 1; }
+
+/* ===== KIT SNAPSHOT: components/bundle.css — buttons + the wax seal ===== */
+/* ---------- buttons ---------- */
+.sb-btn { --b-bg: transparent; --b-fg: var(--ink); --b-bd: transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: var(--sb-target); min-width: var(--sb-target); padding: 0 1.35em;
+  border: var(--border-ink) solid var(--b-bd); border-radius: var(--radius-pill); background: var(--b-bg); color: var(--b-fg);
+  font: 700 1.125rem/1.1 var(--sb-ui); letter-spacing: 0.005em; text-decoration: none; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-tap) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out), background-color var(--dur-quick); }
+.sb-btn svg { width: 1.25em; height: 1.25em; flex: none; }
+.sb-btn:hover { transform: translateY(-1px); }
+.sb-btn:active { transform: translateY(1px); }
+.sb-btn--primary { --b-bg: var(--accent); --b-fg: var(--on-accent); --b-bd: transparent; background-image: radial-gradient(120% 90% at 30% 20%, rgba(255, 255, 255, 0.28), transparent 55%); box-shadow: var(--shadow-seal); }
+.sb-btn--primary:active { box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.3); }
+.sb-btn--secondary { --b-bd: var(--ink); --b-fg: var(--ink); background: color-mix(in srgb, var(--page) 70%, transparent); }
+.sb-btn--secondary:hover { background: var(--cue-soft); }
+.sb-btn--quiet { --b-fg: var(--ink-muted); padding: 0 0.6em; }
+.sb-btn--quiet:hover { color: var(--ink); text-decoration: underline wavy color-mix(in srgb, var(--cue) 70%, transparent); text-underline-offset: 0.3em; transform: none; }
+.sb-btn--sticker { --b-bg: var(--page); --b-fg: var(--ink); border: 4px solid var(--page); box-shadow: var(--shadow-sticker); border-radius: var(--shape-blob); transform: rotate(-2deg); padding: 0 1.1em; }
+.sb-btn--sticker:hover { transform: rotate(0deg) translateY(-2px); }
+.sb-btn--lg { min-height: calc(var(--sb-target) + 16px); padding: 0 1.8em; font-size: 1.3rem; }
+.sb-btn--sm { min-height: 40px; padding: 0 1em; font-size: 1rem; }
+.sb-btn--icon { padding: 0; width: var(--sb-target); border-radius: 50%; }
+.sb-btn[disabled], .sb-btn[aria-disabled="true"] { opacity: var(--op-disabled); cursor: not-allowed; transform: none; box-shadow: none; }
+.sb-btn[aria-busy="true"]::after { content: ""; width: 0.9em; height: 0.9em; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: sb-spin 0.9s linear infinite; }
+@keyframes sb-spin { to { transform: rotate(1turn); } }
+[data-theme="comix"] .sb-btn { border: var(--border-comix) solid var(--line); box-shadow: 4px 4px 0 var(--line); border-radius: 14px; }
+[data-theme="comix"] .sb-btn--primary { background-image: radial-gradient(circle, rgba(255, 255, 255, 0.35) 22%, transparent 25%); background-size: 6px 6px; }
+[data-theme="comix"] .sb-btn--quiet { border-color: transparent; box-shadow: none; }
+[data-theme="comix"] .sb-btn:active { box-shadow: 1px 1px 0 var(--line); transform: translate(3px, 3px); }
+[data-theme="inkblot"] .sb-btn--primary { background-image: none; box-shadow: none; }
+[data-theme="origami"] .sb-btn--primary { border-radius: 4px; background-image: linear-gradient(135deg, transparent 0 62%, rgba(0, 0, 0, 0.14) 62% 100%); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18); }
+[data-theme="origami"] .sb-btn--secondary { border-radius: 4px; }
+[data-theme="skein"] .sb-btn--primary { outline: 2px dashed color-mix(in srgb, var(--on-accent) 60%, transparent); outline-offset: -6px; }
+
+/* the wax seal */
+.sb-seal { --s: 76px; position: relative; display: inline-grid; place-items: center; width: var(--s); height: var(--s); padding: 0; border: 0; cursor: pointer;
+  border-radius: var(--shape-seal); background: radial-gradient(70% 70% at 35% 30%, color-mix(in srgb, var(--accent) 70%, #fff) 0%, var(--accent) 45%, color-mix(in srgb, var(--accent) 78%, #000) 100%);
+  color: var(--on-accent); box-shadow: var(--shadow-seal); font: 700 calc(var(--s) * 0.36)/1 var(--sb-display); text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform var(--dur-quick) var(--ease-bounce); }
+.sb-seal::before { content: ""; position: absolute; inset: 9%; border-radius: inherit; border: 2px solid color-mix(in srgb, var(--on-accent) 30%, transparent); }
+.sb-seal::after { content: ""; position: absolute; width: 22%; height: 18%; right: -4%; bottom: 8%; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: inherit; box-shadow: var(--shadow-seal); }
+.sb-seal svg { width: 46%; height: 46%; }
+.sb-seal:hover { transform: rotate(-6deg) scale(1.04); }
+.sb-seal--sm { --s: 52px; } .sb-seal--lg { --s: 112px; }
+[data-theme="inkblot"] .sb-seal { background: #000; } [data-theme="inkblot"] .sb-seal::after { display: none; }
+[data-theme="comix"] .sb-seal { border: var(--border-comix) solid var(--line); }
+[data-theme="origami"] .sb-seal { border-radius: 6px; transform: rotate(45deg); } [data-theme="origami"] .sb-seal > * { transform: rotate(-45deg); } [data-theme="origami"] .sb-seal::after { display: none; }
+
+/* ===== KIT SNAPSHOT: components/bundle.css — narration and talk (balloon, caption) ===== */
+/* ---------- narration and talk ---------- */
+.sb-caption { position: relative; display: inline-block; max-width: 30em; padding: 0.7em 1em 0.8em; color: var(--ink); font: 400 1.05rem/1.45 var(--sb-story); isolation: isolate; }
+.sb-caption::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--surface); filter: var(--sb-sheet-filter); box-shadow: var(--shadow-sticker); transform: rotate(-0.6deg); }
+.sb-caption__who { display: block; margin-bottom: 0.15em; font: 700 0.9rem/1.2 var(--sb-ui); color: var(--accent); }
+[data-theme="comix"] .sb-caption::before { background: var(--surface); border: var(--border-comix) solid var(--line); transform: none; box-shadow: none; }
+.sb-balloon { --tail-x: 22%; position: relative; display: inline-block; max-width: 22em; padding: 0.7em 1.05em; color: var(--ink); background: var(--page); border: var(--border-ink) solid var(--art-line);
+  border-radius: 1.4em; font: 700 1.1rem/1.35 var(--font-comic-text); box-shadow: var(--shadow-sticker); }
+.sb-balloon::after { content: ""; position: absolute; left: var(--tail-x); bottom: -14px; width: 22px; height: 22px; background: var(--page); border-right: var(--border-ink) solid var(--art-line); border-bottom: var(--border-ink) solid var(--art-line);
+  transform: skewX(-28deg) rotate(38deg); border-bottom-right-radius: 4px; }
+.sb-balloon--right { --tail-x: 74%; }
+.sb-balloon--think { border-radius: 50% 48% 52% 50% / 60% 62% 40% 42%; padding: 1em 1.4em; font-style: italic; font-weight: 400; font-family: var(--sb-story); }
+.sb-balloon--think::after { width: 16px; height: 16px; border-radius: 50%; border: var(--border-ink) solid var(--art-line); transform: none; bottom: -24px; box-shadow: -12px 14px 0 -4px var(--page), -12px 14px 0 -2px var(--art-line); }
+.sb-balloon--shout { border-radius: 4px; clip-path: polygon(0 12%, 8% 0, 18% 9%, 30% 0, 41% 8%, 53% 0, 63% 9%, 75% 0, 86% 8%, 100% 2%, 94% 22%, 100% 40%, 94% 58%, 100% 78%, 92% 100%, 78% 92%, 64% 100%, 50% 92%, 36% 100%, 22% 93%, 8% 100%, 4% 82%, 0 64%, 6% 46%, 0 28%);
+  padding: 1.1em 1.6em; font-family: var(--font-comic); font-weight: 400; font-size: 1.45rem; letter-spacing: 0.03em; box-shadow: none; background: var(--gamboge); color: var(--on-gamboge); border: 0; }
+.sb-balloon--shout::after { display: none; }
+[data-theme="comix"] .sb-balloon { border-width: var(--border-comix); box-shadow: none; }
+
+/* comic panels */
+.sb-panels { display: grid; gap: 14px; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+.sb-panel { position: relative; min-height: 180px; overflow: hidden; background: var(--page); border: var(--border-ink) solid var(--art-line); isolation: isolate; }
+.sb-panel--wide { grid-column: span 2; } .sb-panel--tall { grid-row: span 2; }
+.sb-panel__cap { position: absolute; top: 0; left: 0; max-width: 70%; padding: 0.4em 0.7em; background: var(--surface); border-right: var(--border-ink) solid var(--art-line); border-bottom: var(--border-ink) solid var(--art-line); font: 700 0.95rem/1.3 var(--font-comic-text); color: var(--ink); z-index: 2; }
+.sb-panel--dots::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle, color-mix(in srgb, var(--cue) 45%, transparent) 30%, transparent 33%) 0 0 / var(--tex-halftone) var(--tex-halftone); }
+.sb-panel__sfx { position: absolute; font: 400 2.6rem/1 var(--font-comic); color: var(--gamboge); -webkit-text-stroke: 2px var(--art-line); paint-order: stroke fill; transform: rotate(-8deg); letter-spacing: 0.04em; }
+[data-theme="comix"] .sb-panel { border-width: var(--border-comix); }
+
+/* ===== KIT SNAPSHOT: components/bundle.css — the shelf: covers, price tags, chip ===== */
+/* ---------- the shelf: covers, price tags ---------- */
+.sb-shelf { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, var(--size-cover)); gap: clamp(1rem, 2.4vw, 2rem); overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; padding: 1.5rem 0.25rem 2.6rem; scrollbar-width: thin; }
+.sb-shelf::after { content: ""; position: absolute; left: 0; right: 0; bottom: 1rem; height: 14px; border-radius: 3px; background: linear-gradient(180deg, color-mix(in srgb, var(--copper) 70%, #fff) 0, var(--copper) 40%, color-mix(in srgb, var(--copper) 70%, #000) 100%); box-shadow: 0 10px 18px -8px var(--sb-shadow-c); pointer-events: none; }
+.sb-shelf > * { scroll-snap-align: start; }
+[data-theme="inkblot"] .sb-shelf::after { background: #000; height: 4px; }
+[data-theme="comix"] .sb-shelf::after { border: var(--border-comix) solid var(--line); background: var(--gamboge); }
+
+.sb-cover { --tilt: 0deg; position: relative; display: grid; grid-template-rows: auto 1fr; min-width: 0; border-radius: 4px 12px 12px 4px; overflow: visible; isolation: isolate;
+  background: var(--page); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-page); transform: rotate(var(--tilt)); transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick); }
+.sb-cover::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 12px; border-radius: 4px 0 0 4px; z-index: 2; background: linear-gradient(90deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.04) 70%, rgba(255, 255, 255, 0.25)); }
+.sb-cover__art { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px 12px 0 0; background: var(--surface); }
+.sb-cover__art img, .sb-cover__art svg, .sb-cover__art canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sb-cover__body { display: grid; align-content: start; gap: 0.35rem; padding: 0.9rem 1rem 1rem 1.3rem; }
+.sb-cover__title { margin: 0; font: var(--sb-display-weight) 1.6rem/1.05 var(--sb-display); font-variation-settings: "wdth" var(--sb-display-wdth); color: var(--ink); }
+.sb-cover__line { margin: 0; font: 400 1rem/1.35 var(--sb-story); color: var(--ink-muted); }
+.sb-cover__meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.2rem; }
+a.sb-cover:hover, a.sb-cover:focus-visible, .sb-cover.is-focus { transform: rotate(var(--tilt)) translateY(-6px); box-shadow: var(--shadow-lift); }
+[data-density="tv"] a.sb-cover:focus-visible, [data-density="tv"] .sb-cover.is-focus { transform: scale(1.07); }
+.sb-cover--new::after { content: "New"; position: absolute; left: -10px; top: 18px; z-index: 3; padding: 0.25em 0.7em; border-radius: var(--radius-sm); background: var(--sap); color: var(--on-sap); font: 700 0.9rem/1.2 var(--sb-ui); transform: rotate(-8deg); box-shadow: var(--shadow-sticker); }
+[data-theme="comix"] .sb-cover { border: var(--border-comix) solid var(--line); border-radius: 0; }
+[data-theme="comix"] .sb-cover__art { border-radius: 0; border-bottom: var(--border-comix) solid var(--line); }
+[data-theme="origami"] .sb-cover { border-radius: 2px; } [data-theme="origami"] .sb-cover__art { border-radius: 2px 2px 0 0; clip-path: polygon(0 0, 100% 0, 100% 86%, 88% 100%, 0 100%); }
+
+.sb-price { --rot: 7deg; position: absolute; top: -14px; right: 14px; z-index: 4; display: grid; justify-items: center; min-width: 74px; padding: 1.15rem 0.6rem 0.45rem; transform: rotate(var(--rot)); transform-origin: 50% 0;
+  background: var(--page); color: var(--ink); clip-path: polygon(22% 0, 78% 0, 100% 16%, 100% 100%, 0 100%, 0 16%); filter: drop-shadow(0 3px 4px var(--sb-shadow-c)); }
+.sb-price::before { content: ""; position: absolute; top: 7px; left: 50%; width: 9px; height: 9px; translate: -50% 0; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 2px var(--line); }
+.sb-price__amount { font: var(--sb-display-weight) 1.55rem/1 var(--sb-display); color: var(--accent); }
+.sb-price__each { font: 400 0.8rem/1.2 var(--sb-ui); color: var(--ink-muted); }
+.sb-price__string { position: absolute; top: -30px; right: 46px; z-index: 3; width: 2px; height: 34px; background: var(--copper); transform: rotate(-18deg); border-radius: 2px; }
+.sb-price--free .sb-price__amount { color: var(--sap); }
+[data-theme="comix"] .sb-price { background: var(--gamboge); filter: drop-shadow(3px 3px 0 var(--line)); }
+[data-theme="inkblot"] .sb-price { filter: none; outline: 2px solid #000; }
+
+.sb-chip { display: inline-flex; align-items: center; gap: 0.35em; min-height: 30px; padding: 0.15em 0.7em; border-radius: var(--radius-pill); background: var(--surface); color: var(--ink); font: 700 0.9rem/1.2 var(--sb-ui); white-space: nowrap; }
+.sb-chip::before { content: ""; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--dot, var(--line)); }
+.sb-chip--sun { --dot: var(--tag-sun); color: var(--tag-sun); background: color-mix(in srgb, var(--tag-sun) 12%, var(--page)); }
+.sb-chip--rose { --dot: var(--tag-rose); color: var(--tag-rose); background: color-mix(in srgb, var(--tag-rose) 12%, var(--page)); }
+.sb-chip--lilac { --dot: var(--tag-lilac); color: var(--tag-lilac); background: color-mix(in srgb, var(--tag-lilac) 12%, var(--page)); }
+.sb-chip--sea { --dot: var(--tag-sea); color: var(--tag-sea); background: color-mix(in srgb, var(--tag-sea) 12%, var(--page)); }
+.sb-chip--sky { --dot: var(--tag-sky); color: var(--tag-sky); background: color-mix(in srgb, var(--tag-sky) 12%, var(--page)); }
+[data-theme="inkblot"] .sb-chip { background: #fff; box-shadow: inset 0 0 0 1px #000; color: #000; }
+
+/* ===== KIT SNAPSHOT: components/bundle.css — reduced motion and e-ink ===== */
+/* ---------- reduced motion and e-ink ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sb-bloom, .sb-stone[data-state="current"], .sb-brook__glint, .sb-creature.is-idle svg, .sb-creature .sbc-patch, .sb-sticker.is-new .sb-sticker__art, dialog.sb-dialog[open], .sb-toast, .sb-jar.is-bump { animation: none !important; }
+  .sb-btn, .sb-stone, .sb-cover, .sb-seal, .sb-drawer, .sb-toggle__thumb { transition: none !important; }
+  .sb-btn:hover, .sb-btn:active, .sb-stone:hover, a.sb-cover:hover, .sb-seal:hover { transform: none; }
+}
+[data-theme="inkblot"] *, [data-theme="inkblot"] *::before, [data-theme="inkblot"] *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+@media (forced-colors: active) { .sb-btn, .sb-stone, .sb-cover, .sb-choice span { border: 2px solid ButtonText; } .sb-wash, .sb-brook__wash { display: none; } }
+@media print { .sb-reader, .sb-jar--fixed, .sb-drawer, .sb-toast { display: none !important; } .sb-body::before { display: none; } }
+
+
+/* ===== PAGE LAYER: the garden front door =====
+   Layout, cover-art washes and guide placement only; every component
+   above is the kit's. Form-factor postures: folded phone / phone
+   (one column), unfolded foldable + tablet portrait (two), tablet
+   landscape + desktop (three, wider measure). Touch first-class:
+   every link target is at least 48px tall. */
+* { box-sizing: border-box; }
+body { padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+       max(2.5rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); }
+.wrap { max-width: 72rem; margin: 0 auto; }
+.washes-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+header.hero { position: relative; text-align: center; padding: clamp(1.5rem, 6vw, 3.5rem) 0 1rem; }
+.hero .kicker { margin: 0 0 .8rem; }
+.hero h1 { margin: 0; font-size: clamp(2.4rem, 8vw, 4.2rem); line-height: 1.02; }
+.hero .lede { margin: 1rem auto 0; }
+.guide { display: flex; align-items: flex-end; justify-content: center; gap: 1rem;
+  margin: 1.6rem auto 0; max-width: 34rem; text-align: left; }
+.guide button.pip { flex: 0 0 auto; width: 96px; height: 96px; min-height: 48px; padding: 0;
+  background: none; border: 0; cursor: pointer; }
+.guide button.pip svg { width: 100%; height: 100%; display: block; }
+.guide .sb-balloon { font-size: 1rem; }
+@keyframes hop { 40% { transform: translateY(-12px); } }
+.guide button.pip.hop { animation: hop .45s ease; }
+.looks { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.4rem 0 0; }
+.looks button { min-height: 48px; }
+nav.doors { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.2rem 0 0; }
+nav.doors a { min-height: 48px; display: inline-flex; align-items: center; }
+section { margin-top: clamp(2.2rem, 6vw, 3.6rem); }
+section > h2 { font-size: clamp(1.7rem, 5vw, 2.4rem); margin: 0 0 .3rem; }
+section > .sub { margin: 0 0 1.2rem; color: var(--ink-muted); font-size: 1.05rem; max-width: 42em; }
+.grid { display: grid; gap: 1.4rem 1.2rem; grid-template-columns: 1fr; }
+@media (min-width: 620px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.cardwrap { display: grid; gap: .45rem; align-content: start; }
+.cardwrap .alt { margin: 0 0 0 1.3rem; font-size: .95rem; color: var(--ink-muted); }
+.cardwrap .alt a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 .2rem; }
+a.sb-cover { min-height: 48px; }
+.art { display: grid; place-items: center; }
+.art .glyph { font-family: var(--sb-display); font-weight: var(--sb-display-weight);
+  font-size: 4.2rem; line-height: 1; color: color-mix(in srgb, var(--ink) 55%, transparent); }
+.art-rose { background: radial-gradient(120% 130% at 20% 10%, var(--wash-rose), var(--rose-soft) 70%); }
+.art-sun  { background: radial-gradient(120% 130% at 80% 0%, var(--wash-sun), var(--gamboge-soft) 70%); }
+.art-sea  { background: radial-gradient(120% 130% at 15% 90%, var(--wash-meadow), var(--sap-soft) 70%); }
+.art-sky  { background: radial-gradient(120% 130% at 85% 15%, var(--wash-sky), var(--cerulean-soft) 70%); }
+.art-lilac{ background: radial-gradient(120% 130% at 50% 0%, color-mix(in srgb, var(--tag-lilac) 35%, var(--page)), var(--surface) 75%); }
+.art-brook{ background: radial-gradient(130% 120% at 50% 110%, var(--wash-brook), var(--cerulean-soft) 70%); }
+.quiet { text-align: center; margin-top: clamp(2.6rem, 7vw, 4rem); }
+.quiet p { font-family: var(--sb-hand); font-size: 1.5rem; color: var(--cue); margin: 0 0 .4rem; }
+.quiet a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 .6rem; }
+footer.colophon { margin-top: 3rem; text-align: center; color: var(--ink-muted);
+  font-size: .92rem; line-height: 1.65; }
+footer.colophon .sb-note { display: block; margin-bottom: .6rem; }
+
 </style>
 </head>
-<body>
+<body class="sb-body">
+<svg id="sb-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="sb-deckle" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="sb-bleed" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.011 0.019" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" result="dd"/><feGaussianBlur in="dd" stdDeviation="0.9"/></filter><filter id="sb-ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="turbulence" baseFrequency="0.06" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="washes-bg" aria-hidden="true">
+  <div class="sb-washes">
+    <i class="sb-wash sb-wash--sun sb-wash--band" style="top:-16%;--h:36%"></i>
+    <i class="sb-wash sb-wash--meadow" style="--w:42%;left:-12%;top:38%"></i>
+    <i class="sb-wash sb-wash--rose" style="--w:36%;right:-10%;top:62%"></i>
+  </div>
+</div>
 <div class="wrap">
-
-<header>
-  <!-- Pipkin, canon-true: round teal-green creature, mint belly, leaf sprout with a pink bud, side ears, cheek spots, two little feet. -->
-  <svg class="pipkin" width="96" height="104" viewBox="0 0 96 104" role="img" aria-label="Pipkin, the garden's guide">
-    <ellipse cx="48" cy="98" rx="26" ry="5" fill="#d8cdb2"/>
-    <ellipse cx="16" cy="52" rx="9" ry="12" fill="#79b8a6"/>
-    <ellipse cx="80" cy="52" rx="9" ry="12" fill="#79b8a6"/>
-    <circle cx="48" cy="56" r="34" fill="#79b8a6"/>
-    <ellipse cx="48" cy="70" rx="20" ry="16" fill="#cfe8d8"/>
-    <path d="M48 24 C 44 12, 52 8, 48 2 C 56 8, 54 16, 48 24 Z" fill="#5da271"/>
-    <circle cx="48" cy="6" r="5" fill="#e89bb0"/>
-    <circle cx="36" cy="52" r="4.5" fill="#2e2a24"/><circle cx="37.5" cy="50.5" r="1.5" fill="#fff"/>
-    <circle cx="60" cy="52" r="4.5" fill="#2e2a24"/><circle cx="61.5" cy="50.5" r="1.5" fill="#fff"/>
-    <circle cx="30" cy="62" r="4" fill="#f2c9c0" opacity=".8"/>
-    <circle cx="66" cy="62" r="4" fill="#f2c9c0" opacity=".8"/>
-    <path d="M42 64 Q 48 69 54 64" stroke="#2e2a24" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <ellipse cx="36" cy="90" rx="7" ry="4" fill="#5da271"/>
-    <ellipse cx="60" cy="90" rx="7" ry="4" fill="#5da271"/>
-  </svg>
-  <h1>The Whole Garden</h1>
-  <p class="sub">A shelf of everything growing around <i>This Little Piggie Had Roast Meef</i> —<br>one door into every telling, clue, letter and fold-play so far.</p>
+<header class="hero">
+  <p class="kicker"><span class="sb-chip sb-chip--sea">This Little Piggie had Roast Meef</span></p>
+  <h1 class="display-xl">The Whole Garden</h1>
+  <p class="sb-lede lede">Every door of the garden in one place — the books, the tea
+  letters, the quiet views, and the experiments still growing. Come in, the kettle's on.</p>
+  <div class="guide">
+    <button class="pip" id="pip" type="button" aria-label="Tap Pipkin"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 Q46 4 56 2 Q64 8 56 16" fill="#7fb069"/><g><circle cx="50" cy="14" r="4.5" fill="#e5a1a8"/></g><ellipse cx="50" cy="58" rx="33" ry="30" fill="#79b8a6" stroke="#4f8a76" stroke-width="2.5"/><ellipse cx="50" cy="66" rx="19" ry="16" fill="#cfe8d8"/><path d="M20 44 Q6 38 10 28 Q22 28 24 38Z" fill="#79b8a6" stroke="#4f8a76" stroke-width="2"/><path d="M80 44 Q94 38 90 28 Q78 28 76 38Z" fill="#79b8a6" stroke="#4f8a76" stroke-width="2"/><circle cx="39" cy="54" r="4" fill="#23362e"/><circle cx="61" cy="54" r="4" fill="#23362e"/><circle cx="40.5" cy="52.5" r="1.4" fill="#fff"/><circle cx="62.5" cy="52.5" r="1.4" fill="#fff"/><path d="M44 66 Q50 71 56 66" fill="none" stroke="#3c6b58" stroke-width="2.4" stroke-linecap="round"/><circle cx="30" cy="64" r="4.5" fill="#a8d5ba" opacity=".9"/><circle cx="70" cy="64" r="4.5" fill="#a8d5ba" opacity=".9"/><ellipse cx="36" cy="88" rx="8" ry="4.5" fill="#4f8a76"/><ellipse cx="64" cy="88" rx="8" ry="4.5" fill="#4f8a76"/></svg></button>
+    <p class="sb-balloon" id="pipLine">Wee! I'm Pipkin. Tap a cover and I'll show you round.</p>
+  </div>
+  <div class="looks" role="group" aria-label="Choose a look">
+    <button class="sb-btn sb-btn--quiet" type="button" data-look="daylight">Daylight</button>
+    <button class="sb-btn sb-btn--quiet" type="button" data-look="knight">Knight Night</button>
+    <button class="sb-btn sb-btn--quiet" type="button" data-look="origami">Origami</button>
+    <button class="sb-btn sb-btn--quiet" type="button" data-look="comix">Comix</button>
+    <button class="sb-btn sb-btn--quiet" type="button" data-look="inkblot">Ink Blot</button>
+    <button class="sb-btn sb-btn--quiet" type="button" data-look="skein">Skein</button>
+  </div>
+  <nav class="doors" aria-label="Garden sections">
+    <a class="sb-btn sb-btn--secondary" href="#books">The Books</a>
+    <a class="sb-btn sb-btn--secondary" href="#letters">Tea Letters</a>
+    <a class="sb-btn sb-btn--secondary" href="#quiet">Quiet Views</a>
+    <a class="sb-btn sb-btn--secondary" href="#experiments">Experiments</a>
+    <a class="sb-btn sb-btn--secondary" href="garden-shelf-kit.html">The Shelf</a>
+  </nav>
 </header>
 
-<hr class="rule gold">
-
-<section aria-label="Start here">
-  <h2>Start here</h2>
-  <p class="lede">Two doors first: the book as it lives today, and the newest telling of the sequel.</p>
-  <div class="start">
-    <a class="card" href="https://saelion.co/piggie">
-      <span class="t">The book, live<span class="tag live">Live · saelion.co</span></span>
-      <span class="d">Doors I–IX — the Listening Fix, the Narrator Shelf, Room to Breathe and Everfallen, with the credits song waiting at the end.</span>
-    </a>
-    <a class="card" href="garden-sequel-chapters-v0.8.html">
-      <span class="t">Planted a Garden — v0.8<span class="tag live">Latest telling</span></span>
-      <span class="d">Fifteen page-chapters, one growing season. Pipkin remembers the market, blooms with the sunflower, and holds the ribbon high for the golden seed.</span>
-    </a>
+<section id="books">
+  <h2 class="display-m">The Books</h2>
+  <p class="sub">The first book lives at saelion.co; the sequel, <em>Planted a Garden</em>,
+  is growing here telling by telling.</p>
+  <div class="grid">
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:-1deg" href="https://saelion.co/piggie">
+          <span class="sb-cover__art art art-rose" aria-hidden="true"><span class="glyph">P</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">This Little Piggie</span>
+            <span class="sb-cover__line">The first book — read, listen, and tap the pets. Live at saelion.co.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--rose">the first book</span></span>
+          </span>
+        </a>
+      </div>
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:1deg" href="garden-sequel-chapters-v0.8.html">
+          <span class="sb-cover__art art art-sea" aria-hidden="true"><span class="glyph">G</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">Planted a Garden</span>
+            <span class="sb-cover__line">The sequel, latest telling v0.8 — Pipkin grown, the ribbon held high.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--sea">sequel · v0.8</span></span>
+          </span>
+        </a><p class="alt">also: <a class="sb-ink-link" href="garden-shelf-kit.html">every earlier telling, on the shelf</a></p>
+      </div>
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:-0.6deg" href="garden-sequel-next-year.html">
+          <span class="sb-cover__art art art-sun" aria-hidden="true"><span class="glyph">N</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">Next Year's Square</span>
+            <span class="sb-cover__line">A small standalone page from the sequel's keepsake.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--sun">keepsake</span></span>
+          </span>
+        </a>
+      </div>
   </div>
 </section>
 
-<section aria-label="The sequel">
-  <h2>The sequel — <i>Planted a Garden</i> <span class="count">the same five toes, counted again across a growing season</span></h2>
-  <p class="lede">Each telling is a whole book; the newest carries everything the earlier ones learned. Nothing here is published — these are staged for Sven's eye.</p>
-  <a class="card" href="garden-sequel-chapters-v0.7.html">
-    <span class="t">v0.7 — Pipkin Blooms With<span class="tag">Staged</span></span>
-    <span class="d">On a return visit he keeps the bloom's rhythm while you were away — one of the three taps is his.</span>
-  </a>
-  <a class="card" href="garden-sequel-chapters-v0.6.html">
-    <span class="t">v0.6 — Pipkin Remembers<span class="tag">Staged</span></span>
-    <span class="d">The two packets chosen at the market are already waiting in the square at chapter six, for a confirming tap.</span>
-  </a>
-  <a class="card" href="garden-sequel-chapters-v0.5.html">
-    <span class="t">v0.5 — El Phantea crosses over<span class="tag">Staged</span></span>
-    <span class="d">Found in the first book, she is here from the cover; new readers wake her in Margo's spare teacup.</span>
-  </a>
-  <a class="card" href="garden-sequel-chapters-v0.4.html">
-    <span class="t">v0.4 — two games rethought<span class="tag">Staged</span></span>
-    <span class="d">First Water becomes a swelling-ring catch; the Dry Week becomes a five-stone journey to the well.</span>
-  </a>
-  <a class="card" href="garden-sequel-chapters-v0.3.html">
-    <span class="t">v0.3 — a painting for every page<span class="tag">Staged</span></span>
-    <span class="d">The open book: painting on the left page, verse and game on the right, spine down the middle.</span>
-  </a>
-  <a class="card" href="garden-sequel-chapters-v0.2.html">
-    <span class="t">v0.2 — sound, voicing and the gap review<span class="tag">Staged</span></span>
-    <span class="d">The book's own tone family, baked George narration, and the six-voice audition for the narrator's chair.</span>
-  </a>
-  <a class="card" href="garden-sequel-chapters-v0.1.html">
-    <span class="t">v0.1 — the full-season draft<span class="tag">Staged</span></span>
-    <span class="d">Fifteen page-chapters first laid out, turn by turn, from market to home by the brook.</span>
-  </a>
-  <a class="card" href="garden-sequel-proto.html">
-    <span class="t">The first square — Wee's Own Square<span class="tag exp">Prototype</span></span>
-    <span class="d">Where it began: name a sunflower, plant her, tend her through five stages, keep her seeds in a named tin.</span>
-  </a>
-  <a class="card" href="garden-sequel-next-year.html">
-    <span class="t">Next Year's Square<span class="tag exp">Standalone</span></span>
-    <span class="d">Last year's tin, lent forward: tuck up to three seeds into a new square. The tin is never spent, only lent.</span>
-  </a>
-  <a class="card" href="minimal-view-garden.html">
-    <span class="t">The garden's bedtime view<span class="tag exp">Prototype</span></span>
-    <span class="d">Six quiet pages, one season — one painting, one verse, any tap turns the page, the crescent moon is the only way out.</span>
-  </a>
-  <a class="card" href="garden-narration/auditions.html">
-    <span class="t">The narrator auditions<span class="tag exp">Listen</span></span>
-    <span class="d">Six voices for the sequel's single narrator — Wikitoria, Bill, Lily, Megan, Thomas, Brian — waiting on Sven's ear.</span>
-  </a>
+<section id="letters">
+  <h2 class="display-m">El Phantea's Tea Letters</h2>
+  <p class="sub">Ten letters from the tea table, each carrying a credited art plate by
+  our friends Midnightballoon and Circles. The kit build is the letter; the Gemini
+  variant beside it is the same letter in a second light — tell us which light you like.</p>
+  <div class="grid">
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:1.1deg" href="tea-letter-01-margo-kit.html">
+          <span class="sb-cover__art art art-rose" aria-hidden="true"><span class="glyph">M</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">Tea Letter № 1 — Margo</span>
+            <span class="sb-cover__line">A letter from the tea table, with a credited art plate inside.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--rose">kit build</span></span>
+          </span>
+        </a><p class="alt">also: <a class="sb-ink-link" href="tea-letter-01-margo-gemini.html">Gemini variant</a></p>
+      </div>
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:-1.2deg" href="tea-letter-02-wee-kit.html">
+          <span class="sb-cover__art art art-sun" aria-hidden="true"><span class="glyph">W</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">Tea Letter № 2 — Wee</span>
+            <span class="sb-cover__line">A letter from the tea table, with a credited art plate inside.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--sun">kit build</span></span>
+          </span>
+        </a><p class="alt">also: <a class="sb-ink-link" href="tea-letter-02-wee-gemini.html">Gemini variant</a></p>
+      </div>
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:1.1deg" href="tea-letter-03-rocco-kit.html">
+          <span class="sb-cover__art art art-sea" aria-hidden="true"><span class="glyph">R</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">Tea Letter № 3 — Rocco</span>
+            <span class="sb-cover__line">A letter from the tea table, with a credited art plate inside.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--sea">kit build</span></span>
+          </span>
+        </a><p class="alt">also: <a class="sb-ink-link" href="tea-letter-03-rocco-gemini.html">Gemini variant</a></p>
+      </div>
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:-1.2deg" href="tea-letter-04-hazel-kit.html">
+          <span class="sb-cover__art art art-lilac" aria-hidden="true"><span class="glyph">H</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">Tea Letter № 4 — Hazel</span>
+            <span class="sb-cover__line">A letter from the tea table, with a credited art plate inside.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--lilac">kit build</span></span>
+          </span>
+        </a><p class="alt">also: <a class="sb-ink-link" href="tea-letter-04-hazel-gemini.html">Gemini variant</a></p>
+      </div>
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:1.1deg" href="tea-letter-05-clove-kit.html">
+          <span class="sb-cover__art art art-sky" aria-hidden="true"><span class="glyph">C</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">Tea Letter № 5 — Clove</span>
+            <span class="sb-cover__line">A letter from the tea table, with a credited art plate inside.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--sky">kit build</span></span>
+          </span>
+        </a><p class="alt">also: <a class="sb-ink-link" href="tea-letter-05-clove-gemini.html">Gemini variant</a></p>
+      </div>
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:-1.2deg" href="tea-letter-06-brook-kit.html">
+          <span class="sb-cover__art art art-sky" aria-hidden="true"><span class="glyph">B</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">Tea Letter № 6 — Brook</span>
+            <span class="sb-cover__line">A letter from the tea table, with a credited art plate inside.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--sky">kit build</span></span>
+          </span>
+        </a><p class="alt">also: <a class="sb-ink-link" href="tea-letter-06-brook-gemini.html">Gemini variant</a></p>
+      </div>
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:1.1deg" href="tea-letter-07-mallow-kit.html">
+          <span class="sb-cover__art art art-lilac" aria-hidden="true"><span class="glyph">7</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">Tea Letter № 7 — № 7</span>
+            <span class="sb-cover__line">A letter from the tea table, with a credited art plate inside.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--lilac">kit build</span></span>
+          </span>
+        </a><p class="alt">also: <a class="sb-ink-link" href="tea-letter-07-mallow-gemini.html">Gemini variant</a></p>
+      </div>
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:-1.2deg" href="tea-letter-08-elphantea-kit.html">
+          <span class="sb-cover__art art art-rose" aria-hidden="true"><span class="glyph">E</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">Tea Letter № 8 — El Phantea</span>
+            <span class="sb-cover__line">A letter from the tea table, with a credited art plate inside.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--rose">kit build</span></span>
+          </span>
+        </a><p class="alt">also: <a class="sb-ink-link" href="tea-letter-08-elphantea-gemini.html">Gemini variant</a></p>
+      </div>
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:1.1deg" href="tea-letter-09-pipkin-kit.html">
+          <span class="sb-cover__art art art-sea" aria-hidden="true"><span class="glyph">P</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">Tea Letter № 9 — Pipkin</span>
+            <span class="sb-cover__line">A letter from the tea table, with a credited art plate inside.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--sea">kit build</span></span>
+          </span>
+        </a><p class="alt">also: <a class="sb-ink-link" href="tea-letter-09-pipkin-gemini.html">Gemini variant</a></p>
+      </div>
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:-1.2deg" href="tea-letter-10-fourth-piggie-kit.html">
+          <span class="sb-cover__art art art-sun" aria-hidden="true"><span class="glyph">4</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">Tea Letter № 10 — The Fourth Piggie</span>
+            <span class="sb-cover__line">A letter from the tea table, with a credited art plate inside.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--sun">kit build</span></span>
+          </span>
+        </a><p class="alt">also: <a class="sb-ink-link" href="tea-letter-10-fourth-piggie-gemini.html">Gemini variant</a></p>
+      </div>
+  </div>
 </section>
 
-<section aria-label="The grown Pipkin experiments">
-  <h2>Grown Pipkin — the experiment file <span class="count">where new slices are tried before they fold in</span></h2>
-  <p class="lede">Remembers, Blooms With and Reaches have folded into the sequel proper. Guides — the First Water pouring demo — still waits here for Sven's word.</p>
-  <a class="card" href="garden-sequel-grown-pipkin-v0.2.html">
-    <span class="t">Grown Pipkin v0.2 — Blooms With<span class="tag exp">Experiment</span></span>
-    <span class="d">All four slices in one file: Guides, Remembers, Reaches, and the Bloom carry.</span>
-  </a>
-  <a class="card" href="garden-sequel-grown-pipkin-v0.1.html">
-    <span class="t">Grown Pipkin v0.1 — the first three<span class="tag exp">Experiment</span></span>
-    <span class="d">Guides, Remembers and Reaches as they were first built, before the Bloom slice joined them.</span>
-  </a>
-  <a class="card" href="garden-v0.5-experiment-lookphoto.html">
-    <span class="t">Dreamwalk look-and-photo<span class="tag exp">Experiment</span></span>
-    <span class="d">While Dreamwalk runs, the painting leans in; at the keepsake, the dream presses Copy on the rhyme. The lane says neither folds in — Sven decides.</span>
-  </a>
+<section id="quiet">
+  <h2 class="display-m">Quiet Views</h2>
+  <p class="sub">Both books, hushed — one page, one painting, the words. For bedtime.</p>
+  <div class="grid">
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:0.8deg" href="minimal-view-kit.html">
+          <span class="sb-cover__art art art-sky" aria-hidden="true"><span class="glyph">Q</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">The First Book, Quietly</span>
+            <span class="sb-cover__line">A minimal view of This Little Piggie.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--sky">kit build</span></span>
+          </span>
+        </a><p class="alt">also: <a class="sb-ink-link" href="minimal-view-gemini.html">Gemini variant</a></p>
+      </div>
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:-0.8deg" href="minimal-view-garden-kit.html">
+          <span class="sb-cover__art art art-brook" aria-hidden="true"><span class="glyph">Q</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">Planted a Garden, Quietly</span>
+            <span class="sb-cover__line">A minimal view of the sequel.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--sea">kit build</span></span>
+          </span>
+        </a><p class="alt">also: <a class="sb-ink-link" href="minimal-view-garden-gemini.html">Gemini variant</a></p>
+      </div>
+  </div>
 </section>
 
-<section aria-label="The Sixth Piggie">
-  <h2>The Sixth Piggie — the quiet corner <span class="count">for the gardener's eye only</span></h2>
-  <p class="lede">Five clues, one per chapter, tied by a blue thread — and the hidden chapter they open. Listed plainly here because this shelf is Sven's; a public shelf would veil them and let the hunt do its own work.</p>
-  <a class="card" href="sixth-piggie-01-feast.html">
-    <span class="t">Clue 1 — the feast's sixth place<span class="tag quiet">Quiet</span></span>
-    <span class="d">Five plates, and one more tucked behind the bread basket. A pear moon disappears; the napkin hem reads <i>“Leave a little room.”</i></span>
-  </a>
-  <a class="card" href="sixth-piggie-02-market.html">
-    <span class="t">Clue 2 — prints by the well<span class="tag quiet">Quiet</span></span>
-    <span class="d">Six small prints cross the damp patch — five to market, one turning aside toward the thyme.</span>
-  </a>
-  <a class="card" href="sixth-piggie-03-cottage.html">
-    <span class="t">Clue 3 — the hollow in the cushion<span class="tag quiet">Quiet</span></span>
-    <span class="d">Behind the mending basket, the window-seat cushion keeps one shallow hollow, as if someone small sat there a little while.</span>
-  </a>
-  <a class="card" href="sixth-piggie-04-tea.html">
-    <span class="t">Clue 4 — the tea party's sixth chair<span class="tag quiet">Quiet</span></span>
-    <span class="d">A tablecloth hem hangs a little longer on one side than it should. Behind it, a small chair — and a cup already poured, still warm.</span>
-  </a>
-  <a class="card" href="sixth-piggie-05-brook.html">
-    <span class="t">Clue 5 — the stone apart<span class="tag quiet">Quiet</span></span>
-    <span class="d">One stone apart beneath the willow, dry, with a blue ribbon and two close-set hoofmarks. Touch it, and the door opens.</span>
-  </a>
-  <a class="card" href="sixth-piggie-06-mallows-little-while.html">
-    <span class="t">The hidden chapter — Mallow's Little While<span class="tag quiet">Quiet</span></span>
-    <span class="d">Mallow, soft-grey with one ear folded forward: <i>“You can sit down while I think.”</i> Six fireflies, one moth, tea for whoever is still thinking.</span>
-  </a>
-  <a class="card" href="sixth-piggie-bonus-sharing-cloth.html">
-    <span class="t">Bonus — the sharing cloth<span class="tag quiet">Quiet</span></span>
-    <span class="d">The embroidered piggie at the cloth's edge, her basket holding a feather and a fallen blossom. <i>“Room for one more, always.”</i></span>
-  </a>
+<section id="experiments">
+  <h2 class="display-m">Experiments</h2>
+  <p class="sub">Fold-play, a dream that walks itself, and fresh paint still drying.</p>
+  <div class="grid">
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:1.1deg" href="origami-sunflower-fold-play-kit-v2.html">
+          <span class="sb-cover__art art art-sun" aria-hidden="true"><span class="glyph">S</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">Origami Sunflower</span>
+            <span class="sb-cover__line">Fold the sunflower, petal by petal — phone-first fold-play.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--sun">fold-play · v2</span></span>
+          </span>
+        </a>
+      </div>
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:-1.1deg" href="garden-v0.5-experiment-lookphoto.html">
+          <span class="sb-cover__art art art-lilac" aria-hidden="true"><span class="glyph">D</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">The Dreamwalk</span>
+            <span class="sb-cover__line">The sequel experiment: looks, photographs, and a dream that keeps the rhyme.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--lilac">experiment</span></span>
+          </span>
+        </a>
+      </div>
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:0.6deg" href="sixth-piggie-01-feast-kit.html">
+          <span class="sb-cover__art art art-rose" aria-hidden="true"><span class="glyph">T</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">The Table Is Set</span>
+            <span class="sb-cover__line">A feast page, fresh in kit paint.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--rose">kit build</span></span>
+          </span>
+        </a>
+      </div>
+      <div class="cardwrap">
+        <a class="sb-cover" style="--tilt:-0.6deg" href="sixth-piggie-02-market-kit.html">
+          <span class="sb-cover__art art art-sea" aria-hidden="true"><span class="glyph">M</span></span>
+          <span class="sb-cover__body">
+            <span class="sb-cover__title">The Market</span>
+            <span class="sb-cover__line">A market page, fresh in kit paint.</span>
+            <span class="sb-cover__meta"><span class="sb-chip sb-chip--sea">kit build</span></span>
+          </span>
+        </a>
+      </div>
+  </div>
 </section>
 
-<section aria-label="Tea Letters">
-  <h2>El Phantea's Tea Letters <span class="count">postcards from a pocket elephant — six of six, one that arrives afterwards, one from the postmistress herself, and now one in footprints</span></h2>
-  <p class="lede">Each letter is a tap-to-unfold postcard in the ic.lov manner, and each unlocks a tiny interaction in the book. The bundle is complete — and one more waits under the willow for readers who have found Mallow, and now the postmistress herself has written back, and Pipkin has written in footprints.</p>
-  <a class="card" href="tea-letter-01-margo.html">
-    <span class="t">1 · Margo — dusk-rose<span class="tag">Letter</span></span>
-    <span class="d">Three baskets under a striped awning, and a paper twist of the good rose. Mind the tablecloth.</span>
-  </a>
-  <a class="card" href="tea-letter-02-wee.html">
-    <span class="t">2 · Wee — the hoofprint letter<span class="tag">Letter</span></span>
-    <span class="d">Six neat trot marks and one smudged extra. Hop the brook stones; mind the sock and mind the door.</span>
-  </a>
-  <a class="card" href="tea-letter-03-rocco.html">
-    <span class="t">3 · Rocco — the feast note<span class="tag">Letter</span></span>
-    <span class="d">The quiet end of the bone, which makes a decent spoon — and keeps tea warm two minutes longer.</span>
-  </a>
-  <a class="card" href="tea-letter-04-hazel.html">
-    <span class="t">4 · Hazel — the cottage letter<span class="tag">Letter</span></span>
-    <span class="d">A half-open door, lamplight on moss-green steps, and three thyme seeds — one for the sill, one for the soup, one to keep.</span>
-  </a>
-  <a class="card" href="tea-letter-05-clove.html">
-    <span class="t">5 · Clove — the lavender bells<span class="tag">Letter</span></span>
-    <span class="d">Three silver bells, each tap ringing softer than the last, until the steam stands up straight.</span>
-  </a>
-  <a class="card" href="tea-letter-06-brook.html">
-    <span class="t">6 · The brook stones — the world's own letter<span class="tag">Letter</span></span>
-    <span class="d">Written by water on crinkled grey paper: the middle stone is kept warm for small feet.</span>
-  </a>
-  <a class="card" href="tea-letter-07-mallow.html">
-    <span class="t">7 · Mallow writes back — a reward letter<span class="tag quiet">Quiet</span></span>
-    <span class="d">The kettle is on the flat pebble and the moth has settled on the lid again. It arrives only after Mallow is found — the page veils itself until then.</span>
-  </a>
-  <a class="card" href="tea-letter-08-elphantea.html">
-    <span class="t">8 · El Phantea writes back — the postmistress's own letter<span class="tag">Letter</span></span>
-    <span class="d">The dusk-rose blend, the smallest cup first, and her own question: one lump, or two? Open to every reader — she delivers to all.</span>
-  </a>
-  <a class="card" href="tea-letter-09-pipkin.html">
-    <span class="t">9 · Pipkin writes — in footprints<span class="tag">Letter</span></span>
-    <span class="d">Eight small footprints hopping to one pressed sprout. Tap it and he hops — "That tickles!", "Again! Again!" — and the bud quivers, still closed. Open to every reader.</span>
-  </a>
-</section>
-
-<section aria-label="Play styles">
-  <h2>Play styles — Origami &amp; the Minimal View</h2>
-  <p class="lede">Two ways of playing the same garden: fold it, or sit quietly in it.</p>
-  <a class="card" href="origami-sunflower-fold-play-kit-v2.html">
-    <span class="t">Origami sunflower — kit build, mobile pass<span class="tag live">Live on Storeybrook too</span></span>
-    <span class="d">The sunflower as origami on the real Storeybrook kit (v1.1.0, pinned): tuck, water, breathe, three gentle taps to bloom. Phone-first.</span>
-  </a>
-  <a class="card" href="origami-sunflower-fold-play-kit.html">
-    <span class="t">Origami sunflower — kit build<span class="tag">Staged</span></span>
-    <span class="d">The same fold-play rebuilt on the kit snapshot — the proof that the kit is the source of truth.</span>
-  </a>
-  <a class="card" href="origami-sunflower-fold-play.html">
-    <span class="t">Origami sunflower — hand-rolled<span class="tag exp">Prototype</span></span>
-    <span class="d">The first sunflower fold-play, warm and hand-made, before the kit rebuild.</span>
-  </a>
-  <a class="card" href="origami-fold-play.html">
-    <span class="t">Origami piggie — the first fold-play<span class="tag exp">Prototype</span></span>
-    <span class="d">Fold the paper piggie through the rhyme — ear, blanket, snout, tail — then unfold her into a golden map of the journey home.</span>
-  </a>
-  <a class="card" href="minimal-view.html">
-    <span class="t">Minimal view — the first book at bedtime<span class="tag exp">Prototype</span></span>
-    <span class="d">One painting, one verse, nothing else. Any tap turns the page; the faded crescent moon is the only way out.</span>
-  </a>
-</section>
-
-<section aria-label="For the gardener">
-  <h2>For the gardener <span class="count">the plan, the seeds, the audits</span></h2>
-  <p class="lede">Where the garden stands, what the lanes said, and what was checked by eye.</p>
-  <a class="card" href="PLAN.md">
-    <span class="t">The living plan<span class="tag doc">Note</span></span>
-    <span class="d">Every strand, every telling, every open call — the garden's own record.</span>
-  </a>
-  <a class="card" href="DESIGN-SEEDS.md">
-    <span class="t">Design seeds — the Saedo round<span class="tag doc">Note</span></span>
-    <span class="d">Four lanes, four briefs: the Sixth Piggie, the sequel outline, Origami &amp; Minimal View, the Tea Letters.</span>
-  </a>
-  <a class="card" href="KIT-PRACTICE.md">
-    <span class="t">Kit practice<span class="tag doc">Note</span></span>
-    <span class="d">The kit is the source of truth; builds inline a pinned snapshot; the colophon stamps the version.</span>
-  </a>
-  <a class="card" href="PAINTING-AUDIT.md">
-    <span class="t">The painting audit<span class="tag doc">Note</span></span>
-    <span class="d">All fifteen sequel paintings actually viewed and logged — 15/15 pass, zero regenerations.</span>
-  </a>
-  <a class="card" href="sequel-gap-review.md">
-    <span class="t">The sequel gap review<span class="tag doc">Note</span></span>
-    <span class="d">What v1 lacked, and what v2 set out to fix — the diagnosis behind the sound, the type and the paintings.</span>
-  </a>
-</section>
-
-<div class="note">
-  <b>Staged, not published.</b> Everything on this shelf lives in the studio
-  until Sven's word moves it — the live book is the only door already on
-  saelion.co. The Sixth Piggie clues are listed plainly here for the
-  gardener; a public shelf would veil them. The autumn cottage painting is
-  © Anelyn (@AnetteElbeck on X) wherever it appears in the books.
+<div class="quiet">
+  <p>Some threads are meant to stay between the pages.</p>
+  <a class="sb-ink-link" href="sixth-piggie-hunt-index.html">what has been noticed is kept here</a>
 </div>
 
-<hr class="rule">
-
-<footer>
-  <p>What's still open, for Sven's eye and ear:<br>
-  the Fold playtest of v0.8 · the narrator ranking · whether Guides folds in next ·<br>
-  Next Year's Square, standalone or folded · the look-and-photo touches · the Door VI reconciliation.</p>
-  <p class="small">Built 2026-11-18, heartbeat run. One file, no scripts, no outside calls —<br>
-  it only opens doors that are already here.</p>
+<footer class="colophon">
+  <span class="sb-note">mind the brook stones, they remember</span>
+  <p><b>Kit.</b> This front door is built on the Storeybrook kit, version 1.1.0 —
+  its tokens inlined whole, its washes, sheets, buttons, balloon, covers and chips
+  inlined as a pinned snapshot (2026-12-11), so the page stays one file.
+  The garden's practice is written down in <a class="sb-ink-link" href="KIT-PRACTICE.md">KIT-PRACTICE.md</a>;
+  the whole shelf of tellings is <a class="sb-ink-link" href="garden-shelf-kit.html">here</a>.</p>
 </footer>
-
 </div>
+<script>
+(function () {
+  var lines = [
+    "Wee! I'm Pipkin. Tap a cover and I'll show you round.",
+    "That tickles!",
+    "Again! Again!",
+    "The tea letters smell of rose milk. Start anywhere.",
+    "Quiet Views are for bedtime. I whisper there.",
+    "I grew again, did you see?"
+  ];
+  var i = 0, pip = document.getElementById("pip"), line = document.getElementById("pipLine");
+  pip.addEventListener("click", function () {
+    i = (i + 1) % lines.length;
+    line.textContent = lines[i];
+    pip.classList.remove("hop"); void pip.offsetWidth; pip.classList.add("hop");
+  });
+  document.querySelectorAll("[data-look]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.documentElement.setAttribute("data-theme", b.getAttribute("data-look"));
+    });
+  });
+})();
+</script>
 </body>
 </html>

@@ -216,6 +216,7 @@
     if (!found) return;
     opened = true;
     unlock.classList.add('show');
+    try { localStorage.setItem('piggie-clue-05-found', '1'); } catch (e) { /* remembered or not, you were here */ }
     reflectionText.innerHTML = 'The doorway stands open. Through it: dusk, roots, a kettle — and room beside the rhyme.';
     note.innerHTML = 'The line is touched, and the door opens. <b>The hidden chapter begins beneath the willow.</b> Walking home finishes the familiar journey, too — nothing is taken away.';
   });

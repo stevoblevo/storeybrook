@@ -188,6 +188,7 @@
   function check(){
     if (basketMoved && cushionSettled){
       unlock.classList.add('show');
+      try { localStorage.setItem('piggie-clue-03-found', '1'); } catch (e) { /* remembered or not, you were here */ }
       note.innerHTML = 'Basket aside, cushion settled — <b>the clue is complete.</b> The kettle keeps singing, and the seat keeps its hollow.';
     } else {
       unlock.classList.remove('show');

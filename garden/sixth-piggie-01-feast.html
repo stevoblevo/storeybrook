@@ -171,6 +171,7 @@
   function check(){
     if (moonGone && hemShown){
       unlock.classList.add('show');
+      try { localStorage.setItem('piggie-clue-01-found', '1'); } catch (e) { /* remembered or not, you were here */ }
       note.innerHTML = 'One moon gone, one hem lifted — <b>the clue is complete.</b> The feast goes on, a little roomier than before.';
     } else {
       unlock.classList.remove('show');
