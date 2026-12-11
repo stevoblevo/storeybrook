@@ -2166,3 +2166,9 @@ play-through remains Sven's.
 A daily heartbeat advances one bounded step: a design seed grown, a door
 prepared, a lane consulted. Milestones are reported when there is something to
 see; silence means the garden is growing, not forgotten.
+
+## G1 · Art on the Garden cards
+
+Who: Sae(lion). Status: done in `211202a` (illustrated front door).
+
+All 19 cards have art. The ten Tea Letters reuse their own credited plates; the other cards use story plates or five small original scenes. Portrait plates stay whole, with a paper mat. All 14 compressed previews decode at 576 × 346, 211,594 image bytes in total. All links, card titles, six looks, and scripts are retained; no card relies on a separate image request. Front door v1 is retained in `garden-front-door-v1.html`. The book-to-book save handoff is separate and unchanged.
