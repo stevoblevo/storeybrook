@@ -732,6 +732,75 @@ footer.colophon .sb-note { display: block; margin-bottom: .6rem; }
 [data-theme="inkblot"] .cover-illustration { filter: grayscale(1) contrast(1.12); }
 @media print { .cover-illustration { filter: grayscale(1); } }
 
+
+/* ===== Immersion layer (2026-12-11): fullscreen toggle, art lightbox,
+   fold/mobile hardening. Page layer only; kit components untouched. ===== */
+html, body { overflow-x: clip; }
+img, svg, video { max-width: 100%; }
+body { min-height: 100dvh; }
+:fullscreen body, :-webkit-full-screen body { padding-top: max(1rem, env(safe-area-inset-top)); }
+.fs-toggle {
+  position: fixed; z-index: 60;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: 56px; height: 56px; min-width: 56px; min-height: 56px;
+  display: grid; place-items: center; cursor: pointer;
+  border-radius: 50%; border: 1px solid var(--line);
+  background: var(--chrome); color: var(--ink);
+  box-shadow: var(--shadow-lift);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.fs-toggle svg { width: 26px; height: 26px; display: block; }
+.fs-toggle .fs-exit { display: none; }
+.fs-toggle[aria-pressed="true"] .fs-enter { display: none; }
+.fs-toggle[aria-pressed="true"] .fs-exit { display: block; }
+.fs-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sb-cover__art { cursor: zoom-in; }
+.art-lightbox {
+  position: fixed; inset: 0; z-index: 70; display: none;
+  place-items: center; padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.art-lightbox.open { display: grid; }
+.art-lightbox figure { margin: 0; display: grid; gap: .6rem; justify-items: center; max-width: min(96vw, 72rem); }
+.art-lightbox img, .art-lightbox svg {
+  max-width: 96vw; max-height: 82dvh; width: auto; height: auto;
+  border-radius: 6px; box-shadow: var(--shadow-lift); background: var(--page);
+}
+.art-lightbox figcaption { color: var(--ink-muted); font: .85rem/1.4 var(--sb-ui); text-align: center; }
+.art-lightbox .lb-close {
+  position: fixed; z-index: 71;
+  right: max(1rem, env(safe-area-inset-right));
+  top: max(1rem, env(safe-area-inset-top));
+  width: 52px; height: 52px; min-height: 52px;
+  display: grid; place-items: center; cursor: pointer;
+  border-radius: 50%; border: 1px solid var(--line);
+  background: var(--chrome); color: var(--ink); font-size: 1.3rem; line-height: 1;
+  box-shadow: var(--shadow-lift); touch-action: manipulation;
+}
+/* Narrow / folded-cover screens: keep cards fluid to ~320px */
+@media (max-width: 380px) {
+  body { padding-left: max(.7rem, env(safe-area-inset-left)); padding-right: max(.7rem, env(safe-area-inset-right)); }
+  .guide { gap: .6rem; }
+  .guide button.pip { width: 72px; height: 72px; }
+}
+/* Unfolded foldable / small tablet: use the width, two roomy columns */
+@media (min-width: 620px) and (max-width: 1023px) {
+  .wrap { max-width: 60rem; }
+  .grid { gap: 1.6rem 1.4rem; }
+}
+/* Fold posture (progressive enhancement): keep content off the hinge */
+@media (horizontal-viewport-segments: 2) {
+  .wrap { max-width: none; padding-left: 2rem; padding-right: 2rem; }
+  .grid { grid-template-columns: repeat(2, 1fr); column-gap: 3.5rem; }
+}
+@media (vertical-viewport-segments: 2) {
+  .fs-toggle { bottom: max(1rem, env(safe-area-inset-bottom)); }
+}
+@media print { .fs-toggle, .art-lightbox { display: none !important; } }
+
 </style>
 </head>
 <body class="sb-body">
@@ -1036,6 +1105,65 @@ footer.colophon .sb-note { display: block; margin-bottom: .6rem; }
   document.querySelectorAll("[data-look]").forEach(function (b) {
     b.addEventListener("click", function () {
       document.documentElement.setAttribute("data-theme", b.getAttribute("data-look"));
+    });
+  });
+})();
+</script>
+
+<button class="fs-toggle" id="fsToggle" type="button" aria-pressed="false" aria-label="Toggle fullscreen" title="Fullscreen">
+  <svg class="fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  <svg class="fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+</button>
+<div class="art-lightbox" id="artLightbox" role="dialog" aria-modal="true" aria-label="Art plate, large">
+  <button class="lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
+  <figure><span id="lbArt"></span><figcaption id="lbCredit"></figcaption></figure>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById("fsToggle");
+  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function sync() { btn.setAttribute("aria-pressed", fsEl() ? "true" : "false"); }
+  btn.addEventListener("click", function () {
+    if (fsEl()) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } else {
+      var el = document.documentElement;
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) { var r = req.call(el); if (r && r.catch) r.catch(function () {}); }
+    }
+  });
+  document.addEventListener("fullscreenchange", sync);
+  document.addEventListener("webkitfullscreenchange", sync);
+  sync();
+
+  var lb = document.getElementById("artLightbox"),
+      lbArt = document.getElementById("lbArt"),
+      lbCredit = document.getElementById("lbCredit");
+  function closeLb() { lb.classList.remove("open"); lbArt.innerHTML = ""; }
+  document.getElementById("lbClose").addEventListener("click", closeLb);
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLb(); });
+
+  document.querySelectorAll(".sb-cover__art").forEach(function (art) {
+    art.addEventListener("click", function (e) {
+      var img = art.querySelector("img"), svg = art.querySelector("svg");
+      if (!img && !svg) return;
+      e.preventDefault(); e.stopPropagation();
+      lbArt.innerHTML = "";
+      if (img) {
+        var big = document.createElement("img");
+        big.src = img.currentSrc || img.src;
+        big.alt = img.alt || "";
+        lbArt.appendChild(big);
+      } else {
+        lbArt.appendChild(svg.cloneNode(true));
+      }
+      var card = art.closest(".cardwrap") || art.closest("a");
+      var credit = card ? card.querySelector(".cover-credit") : null;
+      var title = card ? card.querySelector(".sb-cover__title") : null;
+      lbCredit.textContent = [title && title.textContent, credit && credit.textContent]
+        .filter(Boolean).join(" · ");
+      lb.classList.add("open");
     });
   });
 })();
