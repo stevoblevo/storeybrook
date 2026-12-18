@@ -1,0 +1,1075 @@
+<!doctype html>
+<!-- Storeybrook kit snapshot: v1.1.0 · source ~/workspace/storeybrook (project/tokens.css whole + project/components/bundle.css sections: look hooks/base, washes + sun, sheets, buttons + seal, chip, reduced-motion/e-ink tail; SVG filter defs from project/components/bundle.js ensureDefs) · design-system.json lastChange 2026-10-27 · inlined 2026-11-23 by hidden_files/build-sixth-piggie-06-kit.py · see files/KIT-PRACTICE.md -->
+<html lang="en" data-theme="daylight" class="sb-root">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sixth Piggie · Mallow's Little While</title>
+<style>
+/* ===== KIT SNAPSHOT: project/tokens.css (whole file) ===== */
+/* Storeybrook — generated from tokens.json */
+:root, [data-theme="daylight"] {
+  --paper: #f4f6f2;
+  --surface: #e9eee7;
+  --page: #ffffff;
+  --line: #cdd5ca;
+  --ink: #26323f;
+  --ink-muted: #55616c;
+  --accent: var(--rose);
+  --accent-soft: var(--rose-soft);
+  --on-accent: var(--on-rose);
+  --cue: var(--cerulean);
+  --cue-soft: var(--cerulean-soft);
+  --on-cue: var(--on-cerulean);
+  --link: var(--cue);
+  --danger: #b3261e;
+  --focus: #2a6a9c;
+  --scrim: rgba(244, 246, 242, 0.86);
+  --chrome: rgba(255, 255, 255, 0.9);
+  --rose: #b8325f;
+  --rose-soft: #efe4e5;
+  --on-rose: #ffffff;
+  --cerulean: #2a6a9c;
+  --cerulean-soft: #e2e9ea;
+  --on-cerulean: #ffffff;
+  --sap: #44702a;
+  --sap-soft: #e4eae0;
+  --on-sap: #ffffff;
+  --gamboge: #d4920f;
+  --gamboge-soft: #f1edde;
+  --on-gamboge: #26323f;
+  --copper: #8c5a2b;
+  --copper-soft: #ebe8e0;
+  --on-copper: #ffffff;
+  --wash-sky: #c8e3f4;
+  --wash-meadow: #cfe3b8;
+  --wash-rose: #f3c6d3;
+  --wash-sun: #f7dc97;
+  --wash-brook: #8cc2e6;
+  --art-line: #2f3b48;
+  --art-light: #ffffff;
+  --art-shade: #c7d3cf;
+  --art-stone: #d9ddd4;
+  --art-water: #6fb0dc;
+  --nougat: #f2dcb8;
+  --nougat-nut: #a8743f;
+  --wrapper: #d94f7f;
+  --tag-sun: #8a5a00;
+  --tag-rose: #a3304f;
+  --tag-lilac: #6a4fa3;
+  --tag-sea: #1f6f5c;
+  --tag-sky: #2a6a9c;
+  --shadow-page: 0 1px 0 rgba(38, 50, 63, 0.06), 0 10px 30px rgba(38, 50, 63, 0.10);
+  --shadow-lift: 0 18px 40px rgba(38, 50, 63, 0.18);
+  --shadow-sticker: 0 2px 0 rgba(38, 50, 63, 0.15), 0 6px 14px rgba(38, 50, 63, 0.14);
+  --shadow-seal: inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 6px rgba(0, 0, 0, 0.25), 0 3px 8px rgba(38, 50, 63, 0.25);
+  --shadow-ink: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+[data-theme="knight"] {
+  --paper: #1c2838;
+  --surface: #24334a;
+  --page: #2a3a52;
+  --line: #3d4f6b;
+  --ink: #f4efe6;
+  --ink-muted: #b7c2d2;
+  --accent: var(--gamboge);
+  --accent-soft: var(--gamboge-soft);
+  --on-accent: var(--on-gamboge);
+  --cue: var(--cerulean);
+  --cue-soft: var(--cerulean-soft);
+  --on-cue: var(--on-cerulean);
+  --link: var(--cue);
+  --danger: #ff8a7a;
+  --focus: #f0c75e;
+  --scrim: rgba(28, 40, 56, 0.84);
+  --chrome: rgba(42, 58, 82, 0.9);
+  --rose: #f29fb0;
+  --rose-soft: #4b4252;
+  --on-rose: #1c2838;
+  --cerulean: #8fb4e8;
+  --cerulean-soft: #35475f;
+  --on-cerulean: #1c2838;
+  --sap: #a9d98a;
+  --sap-soft: #3b4f4a;
+  --on-sap: #1c2838;
+  --gamboge: #f0c75e;
+  --gamboge-soft: #4b4b40;
+  --on-gamboge: #1c2838;
+  --copper: #e3b27a;
+  --copper-soft: #484647;
+  --on-copper: #1c2838;
+  --wash-sky: #2f4a6e;
+  --wash-meadow: #2c4a3d;
+  --wash-rose: #5a3a52;
+  --wash-sun: #6b5a2e;
+  --wash-brook: #3d6a8c;
+  --art-line: #0f1724;
+  --art-light: #f4efe6;
+  --art-shade: #16202e;
+  --art-stone: #4a5a73;
+  --art-water: #5a8fbf;
+  --nougat: #f2dcb8;
+  --nougat-nut: #c78e52;
+  --wrapper: #e87a9a;
+  --tag-sun: #f3cf8a;
+  --tag-rose: #f29fb0;
+  --tag-lilac: #c4a2ff;
+  --tag-sea: #8ff0d2;
+  --tag-sky: #8fb4e8;
+  --shadow-page: 0 1px 0 rgba(0, 0, 0, 0.3), 0 14px 40px rgba(5, 10, 20, 0.45);
+  --shadow-lift: 0 22px 50px rgba(5, 10, 20, 0.6);
+  --shadow-sticker: 0 2px 0 rgba(0, 0, 0, 0.4), 0 8px 18px rgba(0, 0, 0, 0.45);
+  --shadow-seal: inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 6px rgba(0, 0, 0, 0.3), 0 4px 10px rgba(0, 0, 0, 0.5);
+  --shadow-ink: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+[data-theme="inkblot"] {
+  --paper: #ffffff;
+  --surface: #f0f0f0;
+  --page: #ffffff;
+  --line: #767676;
+  --ink: #000000;
+  --ink-muted: #3d3d3d;
+  --accent: var(--rose);
+  --accent-soft: var(--rose-soft);
+  --on-accent: var(--on-rose);
+  --cue: var(--cerulean);
+  --cue-soft: var(--cerulean-soft);
+  --on-cue: var(--on-cerulean);
+  --link: var(--cue);
+  --danger: #000000;
+  --focus: #000000;
+  --scrim: rgba(255, 255, 255, 0.94);
+  --chrome: rgba(255, 255, 255, 1);
+  --rose: #000000;
+  --rose-soft: #e6e6e6;
+  --on-rose: #ffffff;
+  --cerulean: #000000;
+  --cerulean-soft: #e6e6e6;
+  --on-cerulean: #ffffff;
+  --sap: #000000;
+  --sap-soft: #e6e6e6;
+  --on-sap: #ffffff;
+  --gamboge: #000000;
+  --gamboge-soft: #e6e6e6;
+  --on-gamboge: #ffffff;
+  --copper: #000000;
+  --copper-soft: #e6e6e6;
+  --on-copper: #ffffff;
+  --wash-sky: #e2e2e2;
+  --wash-meadow: #d6d6d6;
+  --wash-rose: #dcdcdc;
+  --wash-sun: #ececec;
+  --wash-brook: #bdbdbd;
+  --art-line: #000000;
+  --art-light: #ffffff;
+  --art-shade: #bdbdbd;
+  --art-stone: #f2f2f2;
+  --art-water: #9e9e9e;
+  --nougat: #ffffff;
+  --nougat-nut: #000000;
+  --wrapper: #000000;
+  --tag-sun: #000000;
+  --tag-rose: #000000;
+  --tag-lilac: #000000;
+  --tag-sea: #000000;
+  --tag-sky: #000000;
+  --shadow-page: 0 0 0 1px #000000;
+  --shadow-lift: 0 0 0 2px #000000;
+  --shadow-sticker: 0 0 0 1px #000000;
+  --shadow-seal: 0 0 0 2px #000000;
+  --shadow-ink: 0 0 0 rgba(0, 0, 0, 0);
+}
+[data-theme="comix"] {
+  --paper: #fffdf5;
+  --surface: #fff3c4;
+  --page: #ffffff;
+  --line: #111111;
+  --ink: #111111;
+  --ink-muted: #3a3a3a;
+  --accent: var(--rose);
+  --accent-soft: var(--rose-soft);
+  --on-accent: var(--on-rose);
+  --cue: var(--cerulean);
+  --cue-soft: var(--cerulean-soft);
+  --on-cue: var(--on-cerulean);
+  --link: var(--cue);
+  --danger: #c4001d;
+  --focus: #111111;
+  --scrim: rgba(255, 253, 245, 0.9);
+  --chrome: rgba(255, 255, 255, 0.96);
+  --rose: #c7006a;
+  --rose-soft: #fae6e8;
+  --on-rose: #ffffff;
+  --cerulean: #00669e;
+  --cerulean-soft: #e8efed;
+  --on-cerulean: #ffffff;
+  --sap: #22722e;
+  --sap-soft: #ebf0e3;
+  --on-sap: #ffffff;
+  --gamboge: #ffd400;
+  --gamboge-soft: #fff9df;
+  --on-gamboge: #111111;
+  --copper: #8a4a10;
+  --copper-soft: #f4ede0;
+  --on-copper: #ffffff;
+  --wash-sky: #7fd3f5;
+  --wash-meadow: #9bdc8f;
+  --wash-rose: #ff9fd0;
+  --wash-sun: #fff07a;
+  --wash-brook: #38b6ee;
+  --art-line: #111111;
+  --art-light: #ffffff;
+  --art-shade: #3a3a3a;
+  --art-stone: #ffffff;
+  --art-water: #00a8e8;
+  --nougat: #ffe8b0;
+  --nougat-nut: #8a4a10;
+  --wrapper: #ff3ea5;
+  --tag-sun: #7a5a00;
+  --tag-rose: #b0005e;
+  --tag-lilac: #5b3fa0;
+  --tag-sea: #1d6e57;
+  --tag-sky: #00669e;
+  --shadow-page: 4px 4px 0 #111111;
+  --shadow-lift: 7px 7px 0 #111111;
+  --shadow-sticker: 3px 3px 0 #111111;
+  --shadow-seal: 3px 3px 0 #111111;
+  --shadow-ink: 2px 2px 0 #ffffff;
+}
+[data-theme="origami"] {
+  --paper: #eceef0;
+  --surface: #e0e5e9;
+  --page: #ffffff;
+  --line: #b8c1c8;
+  --ink: #1f2a33;
+  --ink-muted: #4c5965;
+  --accent: var(--rose);
+  --accent-soft: var(--rose-soft);
+  --on-accent: var(--on-rose);
+  --cue: var(--cerulean);
+  --cue-soft: var(--cerulean-soft);
+  --on-cue: var(--on-cerulean);
+  --link: var(--cue);
+  --danger: #b3261e;
+  --focus: #2a4c86;
+  --scrim: rgba(236, 238, 240, 0.88);
+  --chrome: rgba(255, 255, 255, 0.92);
+  --rose: #b8311a;
+  --rose-soft: #e7dddd;
+  --on-rose: #ffffff;
+  --cerulean: #2a4c86;
+  --cerulean-soft: #dbdfe6;
+  --on-cerulean: #ffffff;
+  --sap: #1f6f68;
+  --sap-soft: #dae3e4;
+  --on-sap: #ffffff;
+  --gamboge: #d99a12;
+  --gamboge-soft: #eae6dc;
+  --on-gamboge: #1f2a33;
+  --copper: #8a5a2a;
+  --copper-soft: #e3e1de;
+  --on-copper: #ffffff;
+  --wash-sky: #c9d8ee;
+  --wash-meadow: #bfe0d8;
+  --wash-rose: #f6c3b8;
+  --wash-sun: #f6dc9a;
+  --wash-brook: #9ab6e0;
+  --art-line: #2a3540;
+  --art-light: #ffffff;
+  --art-shade: #c8cfd6;
+  --art-stone: #ffffff;
+  --art-water: #5c86c9;
+  --nougat: #f2dcb8;
+  --nougat-nut: #a8743f;
+  --wrapper: #e2452c;
+  --tag-sun: #7f5700;
+  --tag-rose: #a8341c;
+  --tag-lilac: #5a4a9a;
+  --tag-sea: #1f6f68;
+  --tag-sky: #2a4c86;
+  --shadow-page: 0 1px 0 rgba(31, 42, 51, 0.08), 0 8px 24px rgba(31, 42, 51, 0.12);
+  --shadow-lift: 0 18px 40px rgba(31, 42, 51, 0.2);
+  --shadow-sticker: 0 2px 0 rgba(31, 42, 51, 0.15), 0 6px 14px rgba(31, 42, 51, 0.14);
+  --shadow-seal: inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 6px rgba(0, 0, 0, 0.2), 0 3px 8px rgba(31, 42, 51, 0.25);
+  --shadow-ink: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+[data-theme="skein"] {
+  --paper: #f6ecee;
+  --surface: #eee0e4;
+  --page: #fffafb;
+  --line: #dcc3ca;
+  --ink: #3a2330;
+  --ink-muted: #6b4f5c;
+  --accent: var(--copper);
+  --accent-soft: var(--copper-soft);
+  --on-accent: var(--on-copper);
+  --cue: var(--sap);
+  --cue-soft: var(--sap-soft);
+  --on-cue: var(--on-sap);
+  --link: var(--cue);
+  --danger: #a3241e;
+  --focus: #93305a;
+  --scrim: rgba(246, 236, 238, 0.88);
+  --chrome: rgba(255, 250, 251, 0.92);
+  --rose: #93305a;
+  --rose-soft: #eddbe1;
+  --on-rose: #ffffff;
+  --cerulean: #2f5f8a;
+  --cerulean-soft: #e4dfe5;
+  --on-cerulean: #ffffff;
+  --sap: #1a6e56;
+  --sap-soft: #e2e1e0;
+  --on-sap: #ffffff;
+  --gamboge: #c98a2a;
+  --gamboge-soft: #f2e3dc;
+  --on-gamboge: #3a2330;
+  --copper: #9c4d1c;
+  --copper-soft: #eededb;
+  --on-copper: #ffffff;
+  --wash-sky: #d8e3f2;
+  --wash-meadow: #cfe8dc;
+  --wash-rose: #f2c6d2;
+  --wash-sun: #f5ddb8;
+  --wash-brook: #a9c9e6;
+  --art-line: #3a2330;
+  --art-light: #fffafb;
+  --art-shade: #e3c9d0;
+  --art-stone: #efe3dc;
+  --art-water: #86b4d8;
+  --nougat: #f6e2c4;
+  --nougat-nut: #9c5a2a;
+  --wrapper: #c96a8a;
+  --tag-sun: #8a5418;
+  --tag-rose: #93305a;
+  --tag-lilac: #6a4a8a;
+  --tag-sea: #1a6e56;
+  --tag-sky: #2f5f8a;
+  --shadow-page: 0 1px 0 rgba(58, 35, 48, 0.06), 0 10px 30px rgba(58, 35, 48, 0.10);
+  --shadow-lift: 0 18px 40px rgba(58, 35, 48, 0.18);
+  --shadow-sticker: 0 2px 0 rgba(58, 35, 48, 0.12), 0 6px 14px rgba(58, 35, 48, 0.12);
+  --shadow-seal: inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -3px 6px rgba(0, 0, 0, 0.2), 0 3px 8px rgba(58, 35, 48, 0.25);
+  --shadow-ink: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 112px;
+  --space-10: 168px;
+  --radius-none: 0;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+  --z-art: 0;
+  --z-content: 10;
+  --z-stone: 20;
+  --z-sticky: 40;
+  --z-reader: 50;
+  --z-drawer: 60;
+  --z-overlay: 1000;
+  --z-drop: 2000;
+  --dur-tap: 120ms;
+  --dur-quick: 220ms;
+  --dur-base: 420ms;
+  --dur-turn: 700ms;
+  --dur-drop: 900ms;
+  --dur-bleed: 1600ms;
+  --ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --ease-paper: cubic-bezier(0.45, 0.05, 0.25, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --bp-medium: 640px;
+  --bp-expanded: 1024px;
+  --bp-wide: 1600px;
+  --bp-tv: 1800px;
+  --size-root: clamp(16px, 0.42vw + 10px, 28px);
+  --size-target: 48px;
+  --size-stone: 56px;
+  --size-cover: 260px;
+  --size-measure: 60ch;
+  --size-page: 680px;
+  --size-reader: 560px;
+  --size-jar: 72px;
+  --size-container: 1280px;
+  --op-grain: 0.2;
+  --op-wash: 0.85;
+  --op-disabled: 0.45;
+  --border-pencil: 1px;
+  --border-ink: 2px;
+  --border-comix: 3px;
+  --border-focus: 3px;
+  --border-focus-offset: 3px;
+  --shape-blob: 58% 42% 55% 45% / 46% 54% 46% 54%;
+  --shape-stone: 52% 48% 46% 54% / 60% 58% 42% 40%;
+  --shape-seal: 49% 51% 47% 53% / 52% 47% 53% 48%;
+  --shape-tag: 6px 6px 6px 6px;
+  --density-regular: 1;
+  --density-kid: 1.15;
+  --density-tv: 1.5;
+  --tex-grain-size: 160px;
+  --tex-deckle: 6;
+  --tex-bleed: 14;
+  --tex-halftone: 6px;
+  --font-display: "DynaPuff", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --font-story: "Alegreya", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-ui: "Andika", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-old: "IM Fell English", "Iowan Old Style", Georgia, serif;
+  --font-comic: "Bangers", "Impact", "Arial Black", sans-serif;
+  --font-comic-text: "Comic Neue", "Comic Sans MS", "Chalkboard SE", sans-serif;
+  --font-fold: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", sans-serif;
+  --font-hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+}
+.display-xl { font-family: var(--font-display); font-size: 112px; line-height: 0.92; font-weight: 600; letter-spacing: -0.02em; }
+.display-l { font-family: var(--font-display); font-size: 72px; line-height: 0.95; font-weight: 600; letter-spacing: -0.015em; }
+.display-m { font-family: var(--font-display); font-size: 44px; line-height: 1.05; font-weight: 500; letter-spacing: -0.01em; }
+.display-s { font-family: var(--font-display); font-size: 28px; line-height: 1.1; font-weight: 500; }
+.story-lede { font-family: var(--font-story); font-size: 26px; line-height: 1.45; font-weight: 400; }
+.story-body { font-family: var(--font-story); font-size: 20px; line-height: 1.6; font-weight: 400; }
+.story-italic { font-family: var(--font-story); font-size: 20px; line-height: 1.6; font-weight: 400; font-style: italic; }
+.dropcap { font-family: var(--font-story); font-size: 96px; line-height: 0.8; font-weight: 700; }
+.title { font-family: var(--font-ui); font-size: 22px; line-height: 1.3; font-weight: 700; }
+.button { font-family: var(--font-ui); font-size: 18px; line-height: 1.2; font-weight: 700; }
+.label { font-family: var(--font-ui); font-size: 16px; line-height: 1.4; font-weight: 400; }
+.small { font-family: var(--font-ui); font-size: 14px; line-height: 1.4; font-weight: 400; }
+.count { font-family: var(--font-ui); font-size: 20px; line-height: 1; font-weight: 700; }
+.note { font-family: var(--font-hand); font-size: 26px; line-height: 1.15; font-weight: 500; }
+.comic-shout { font-family: var(--font-comic); font-size: 64px; line-height: 0.95; font-weight: 400; letter-spacing: 0.01em; }
+.balloon { font-family: var(--font-comic-text); font-size: 19px; line-height: 1.35; font-weight: 700; }
+/* ===== KIT SNAPSHOT: components/bundle.css — look hooks, base, focus ===== */
+/* ---------- the look hooks ---------- */
+:root {
+  --sb-display: var(--font-display); --sb-story: var(--font-story); --sb-ui: var(--font-ui); --sb-hand: var(--font-hand);
+  --sb-display-wdth: 92; --sb-display-weight: 600;
+  --sb-grain-blend: multiply; --sb-grain-op: var(--op-grain); --sb-wash-blend: multiply;
+  --sb-target: var(--size-target); --sb-focus-w: var(--border-focus); --sb-focus-off: var(--border-focus-offset);
+  --sb-sheet-filter: url(#sb-deckle); --sb-wash-filter: url(#sb-bleed);
+  --sb-shadow-c: rgba(38, 50, 63, 0.16);
+  --sb-grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .22 0 0 0 0 .25 0 0 0 -1.4 1.1'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --sb-fibre-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .07' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .32 0 0 0 0 .35 0 0 0 -2.6 1.05'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+[data-theme="knight"] { --sb-display: var(--font-old); --sb-display-weight: 400; --sb-grain-blend: soft-light; --sb-grain-op: 0.5; --sb-wash-blend: screen; --sb-shadow-c: rgba(0, 0, 0, 0.5); }
+[data-theme="inkblot"] { --sb-display: var(--font-old); --sb-display-weight: 400; --sb-grain-op: 0; --sb-wash-blend: normal; --sb-wash-filter: none; --sb-sheet-filter: none; }
+[data-theme="comix"] { --sb-display: var(--font-comic); --sb-display-weight: 400; --sb-story: var(--font-comic-text); --sb-ui: var(--font-comic-text); --sb-grain-op: 0.18; --sb-sheet-filter: none; --sb-wash-filter: none; --sb-wash-blend: multiply; }
+[data-theme="origami"] { --sb-display: var(--font-fold); --sb-display-weight: 700; --sb-ui: var(--font-fold); --sb-grain-op: 0.22; --sb-sheet-filter: none; --sb-wash-filter: none; }
+[data-theme="skein"] { --sb-display: var(--font-hand); --sb-display-weight: 600; --sb-grain-op: 0.28; }
+
+/* the type styles from tokens.css follow the look */
+:root .display-xl, :root .display-l, :root .display-m, :root .display-s { font-family: var(--sb-display); font-variation-settings: "wdth" var(--sb-display-wdth); }
+:root .story-lede, :root .story-body, :root .story-italic, :root .dropcap { font-family: var(--sb-story); }
+:root .title, :root .button, :root .label, :root .small, :root .count { font-family: var(--sb-ui); }
+:root .note { font-family: var(--sb-hand); }
+[data-theme="comix"] .display-xl, [data-theme="comix"] .display-l, [data-theme="comix"] .display-m, [data-theme="comix"] .display-s { letter-spacing: 0.02em; }
+[data-theme="skein"] .display-xl, [data-theme="skein"] .display-l { line-height: 0.9; }
+
+/* ---------- the page ---------- */
+html.sb-root { font-size: var(--size-root); }
+.sb-body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); font-family: var(--sb-story); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.sb-body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: var(--sb-grain-img); background-size: var(--tex-grain-size); opacity: var(--sb-grain-op); mix-blend-mode: var(--sb-grain-blend); }
+[data-theme="origami"] .sb-body, .sb-body.sb-mat { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; background-position: -1px -1px; }
+[data-theme="origami"] .sb-body { background-color: var(--paper); }
+.sb-body > * { position: relative; z-index: 1; }
+.sb-grain { position: relative; isolation: isolate; }
+.sb-grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background-image: var(--sb-grain-img); background-size: var(--tex-grain-size); opacity: var(--sb-grain-op); mix-blend-mode: var(--sb-grain-blend); z-index: -1; }
+.sb-ink-link, .sb-prose a { color: var(--link); text-decoration-line: underline; text-decoration-style: wavy; text-decoration-thickness: 1px; text-underline-offset: 0.25em; text-decoration-color: color-mix(in srgb, var(--link) 55%, transparent); }
+.sb-ink-link:hover, .sb-prose a:hover { text-decoration-color: var(--link); }
+[data-theme="inkblot"] .sb-ink-link, [data-theme="inkblot"] .sb-prose a { text-decoration-style: solid; text-decoration-thickness: 2px; }
+.sb-prose { font-family: var(--sb-story); font-size: clamp(1.125rem, 1.2vw + 0.75rem, 1.375rem); line-height: 1.6; max-width: var(--size-measure); }
+.sb-prose p { margin: 0 0 1em; }
+.sb-lede { font-family: var(--sb-story); font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.45; max-width: 34em; margin: 0; }
+.sb-note { font-family: var(--sb-hand); font-size: 1.6rem; line-height: 1.1; color: var(--cue); }
+.sb-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[class^="sb-"][hidden], [class*=" sb-"][hidden] { display: none !important; }
+
+/* focus is always a ring you can see from across the room */
+.sb-body :focus-visible, .sb-focusable:focus-visible, [class^="sb-"]:focus-visible { outline: var(--sb-focus-w) solid var(--focus); outline-offset: var(--sb-focus-off); border-radius: 12px; }
+[data-density="tv"] { --sb-target: 64px; --sb-focus-w: 5px; --sb-focus-off: 5px; }
+[data-density="kid"] { --sb-target: 56px; }
+[data-density="kid"] .sb-prose, [data-density="kid"] .sb-lede { font-family: var(--sb-ui); font-size: clamp(1.3rem, 1.4vw + 0.9rem, 1.6rem); line-height: 1.55; }
+
+/* ===== KIT SNAPSHOT: components/bundle.css — washes + sun ===== */
+/* ---------- washes: watercolor that bleeds, mixes and granulates ---------- */
+.sb-washes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.sb-wash { --c: var(--wash-sky); position: absolute; width: var(--w, 40%); aspect-ratio: var(--ar, 1.35); border-radius: var(--shape-blob); pointer-events: none;
+  background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 88%, transparent) 55%, color-mix(in srgb, var(--c) 40%, transparent) 84%, transparent 100%);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 70%, rgba(0, 0, 0, 0.08));
+  opacity: var(--op-wash); mix-blend-mode: var(--sb-wash-blend); filter: var(--sb-wash-filter); }
+.sb-wash::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background-image: var(--sb-grain-img); background-size: 120px; opacity: 0.55; mix-blend-mode: multiply; }
+.sb-wash--sky { --c: var(--wash-sky); } .sb-wash--meadow { --c: var(--wash-meadow); } .sb-wash--rose { --c: var(--wash-rose); }
+.sb-wash--sun { --c: var(--wash-sun); } .sb-wash--brook { --c: var(--wash-brook); }
+.sb-wash--band { width: 120%; left: -10%; aspect-ratio: auto; height: var(--h, 38%); border-radius: 40% 60% 46% 54% / 64% 58% 42% 36%; }
+[data-theme="knight"] .sb-wash::after { mix-blend-mode: overlay; opacity: 0.35; }
+/* Ink Blot: watercolor becomes stipple, Comix: halftone, Origami: folded paper */
+[data-theme="inkblot"] .sb-wash { background: radial-gradient(circle, #000 0.9px, transparent 1.1px) 0 0 / 7px 7px; opacity: 0.32; box-shadow: none;
+  -webkit-mask: radial-gradient(closest-side, #000 55%, transparent 100%); mask: radial-gradient(closest-side, #000 55%, transparent 100%); }
+[data-theme="inkblot"] .sb-wash::after { display: none; }
+[data-theme="comix"] .sb-wash { background: radial-gradient(circle, var(--c) 38%, transparent 41%) 0 0 / var(--tex-halftone) var(--tex-halftone); opacity: 0.9; box-shadow: none;
+  -webkit-mask: radial-gradient(closest-side, #000 50%, transparent 100%); mask: radial-gradient(closest-side, #000 50%, transparent 100%); }
+[data-theme="comix"] .sb-wash::after { display: none; }
+[data-theme="origami"] .sb-wash { border-radius: 0; background: linear-gradient(135deg, var(--c) 0 50%, color-mix(in srgb, var(--c) 82%, #000) 50% 100%); opacity: 0.8; box-shadow: none; mix-blend-mode: multiply;
+  clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); }
+[data-theme="origami"] .sb-wash::after { display: none; }
+.sb-bloom { animation: sb-bloom var(--dur-bleed) var(--ease-out) both; }
+@keyframes sb-bloom { from { opacity: 0; transform: scale(0.82); } to { opacity: var(--op-wash); transform: none; } }
+
+/* the sun is paper left unpainted, with a gamboge ring around it */
+.sb-sun { position: absolute; width: var(--w, 14%); aspect-ratio: 1; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, var(--paper) 0 52%, color-mix(in srgb, var(--wash-sun) 90%, transparent) 60%, color-mix(in srgb, var(--wash-sun) 40%, transparent) 78%, transparent 100%); filter: var(--sb-wash-filter); }
+[data-theme="knight"] .sb-sun { background: radial-gradient(closest-side, #f4efe6 0 40%, color-mix(in srgb, var(--gamboge) 50%, transparent) 52%, transparent 100%); }
+[data-theme="inkblot"] .sb-sun { background: radial-gradient(closest-side, #fff 0 46%, #000 47% 49%, transparent 50%); filter: none; }
+[data-theme="comix"] .sb-sun { background: radial-gradient(closest-side, var(--gamboge) 0 56%, var(--line) 57% 61%, transparent 62%); filter: none; }
+
+/* ===== KIT SNAPSHOT: components/bundle.css — sheets ===== */
+/* ---------- sheets: deckled, taped, inked ---------- */
+.sb-sheet { position: relative; isolation: isolate; color: var(--ink); padding: clamp(1.25rem, 3vw, 2.5rem); }
+.sb-sheet::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--page); border-radius: 4px; box-shadow: var(--shadow-page); filter: var(--sb-sheet-filter); }
+.sb-sheet::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--sb-grain-img); background-size: var(--tex-grain-size); opacity: calc(var(--sb-grain-op) * 0.7); mix-blend-mode: var(--sb-grain-blend); border-radius: 4px; }
+[data-theme="comix"] .sb-sheet::before { border: var(--border-comix) solid var(--line); border-radius: 0; }
+[data-theme="origami"] .sb-sheet::before { border-radius: 2px; background: linear-gradient(135deg, var(--page) 0 72%, color-mix(in srgb, var(--page) 92%, #000) 72% 100%); }
+[data-theme="skein"] .sb-sheet::before { background: linear-gradient(160deg, var(--page) 0%, color-mix(in srgb, var(--page) 86%, var(--wash-rose)) 48%, var(--page) 62%, color-mix(in srgb, var(--page) 92%, var(--wash-sky)) 100%); outline: 2px dashed color-mix(in srgb, var(--copper) 45%, transparent); outline-offset: -10px; }
+.sb-tape { position: absolute; width: 96px; height: 28px; z-index: 2; pointer-events: none; opacity: 0.82;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--wash-sun) 92%, transparent) 0 8px, color-mix(in srgb, var(--wash-rose) 80%, transparent) 8px 16px);
+  -webkit-mask: linear-gradient(90deg, transparent 0, #000 4px, #000 calc(100% - 4px), transparent 100%); mask: linear-gradient(90deg, transparent 0, #000 4px, #000 calc(100% - 4px), transparent 100%); }
+.sb-tape--tl { top: -12px; left: -18px; transform: rotate(-32deg); } .sb-tape--tr { top: -12px; right: -18px; transform: rotate(30deg); }
+.sb-tape--bl { bottom: -12px; left: -18px; transform: rotate(28deg); } .sb-tape--br { bottom: -12px; right: -18px; transform: rotate(-30deg); }
+[data-theme="inkblot"] .sb-tape { background: repeating-linear-gradient(45deg, #000 0 1px, transparent 1px 6px); opacity: 0.6; }
+[data-theme="comix"] .sb-tape { background: var(--gamboge); border: 2px solid var(--line); -webkit-mask: none; mask: none; opacity: 1; }
+
+/* ===== KIT SNAPSHOT: components/bundle.css — buttons + the wax seal ===== */
+/* ---------- buttons ---------- */
+.sb-btn { --b-bg: transparent; --b-fg: var(--ink); --b-bd: transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: var(--sb-target); min-width: var(--sb-target); padding: 0 1.35em;
+  border: var(--border-ink) solid var(--b-bd); border-radius: var(--radius-pill); background: var(--b-bg); color: var(--b-fg);
+  font: 700 1.125rem/1.1 var(--sb-ui); letter-spacing: 0.005em; text-decoration: none; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-tap) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out), background-color var(--dur-quick); }
+.sb-btn svg { width: 1.25em; height: 1.25em; flex: none; }
+.sb-btn:hover { transform: translateY(-1px); }
+.sb-btn:active { transform: translateY(1px); }
+.sb-btn--primary { --b-bg: var(--accent); --b-fg: var(--on-accent); --b-bd: transparent; background-image: radial-gradient(120% 90% at 30% 20%, rgba(255, 255, 255, 0.28), transparent 55%); box-shadow: var(--shadow-seal); }
+.sb-btn--primary:active { box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.3); }
+.sb-btn--secondary { --b-bd: var(--ink); --b-fg: var(--ink); background: color-mix(in srgb, var(--page) 70%, transparent); }
+.sb-btn--secondary:hover { background: var(--cue-soft); }
+.sb-btn--quiet { --b-fg: var(--ink-muted); padding: 0 0.6em; }
+.sb-btn--quiet:hover { color: var(--ink); text-decoration: underline wavy color-mix(in srgb, var(--cue) 70%, transparent); text-underline-offset: 0.3em; transform: none; }
+.sb-btn--sticker { --b-bg: var(--page); --b-fg: var(--ink); border: 4px solid var(--page); box-shadow: var(--shadow-sticker); border-radius: var(--shape-blob); transform: rotate(-2deg); padding: 0 1.1em; }
+.sb-btn--sticker:hover { transform: rotate(0deg) translateY(-2px); }
+.sb-btn--lg { min-height: calc(var(--sb-target) + 16px); padding: 0 1.8em; font-size: 1.3rem; }
+.sb-btn--sm { min-height: 40px; padding: 0 1em; font-size: 1rem; }
+.sb-btn--icon { padding: 0; width: var(--sb-target); border-radius: 50%; }
+.sb-btn[disabled], .sb-btn[aria-disabled="true"] { opacity: var(--op-disabled); cursor: not-allowed; transform: none; box-shadow: none; }
+.sb-btn[aria-busy="true"]::after { content: ""; width: 0.9em; height: 0.9em; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: sb-spin 0.9s linear infinite; }
+@keyframes sb-spin { to { transform: rotate(1turn); } }
+[data-theme="comix"] .sb-btn { border: var(--border-comix) solid var(--line); box-shadow: 4px 4px 0 var(--line); border-radius: 14px; }
+[data-theme="comix"] .sb-btn--primary { background-image: radial-gradient(circle, rgba(255, 255, 255, 0.35) 22%, transparent 25%); background-size: 6px 6px; }
+[data-theme="comix"] .sb-btn--quiet { border-color: transparent; box-shadow: none; }
+[data-theme="comix"] .sb-btn:active { box-shadow: 1px 1px 0 var(--line); transform: translate(3px, 3px); }
+[data-theme="inkblot"] .sb-btn--primary { background-image: none; box-shadow: none; }
+[data-theme="origami"] .sb-btn--primary { border-radius: 4px; background-image: linear-gradient(135deg, transparent 0 62%, rgba(0, 0, 0, 0.14) 62% 100%); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18); }
+[data-theme="origami"] .sb-btn--secondary { border-radius: 4px; }
+[data-theme="skein"] .sb-btn--primary { outline: 2px dashed color-mix(in srgb, var(--on-accent) 60%, transparent); outline-offset: -6px; }
+
+/* the wax seal */
+.sb-seal { --s: 76px; position: relative; display: inline-grid; place-items: center; width: var(--s); height: var(--s); padding: 0; border: 0; cursor: pointer;
+  border-radius: var(--shape-seal); background: radial-gradient(70% 70% at 35% 30%, color-mix(in srgb, var(--accent) 70%, #fff) 0%, var(--accent) 45%, color-mix(in srgb, var(--accent) 78%, #000) 100%);
+  color: var(--on-accent); box-shadow: var(--shadow-seal); font: 700 calc(var(--s) * 0.36)/1 var(--sb-display); text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform var(--dur-quick) var(--ease-bounce); }
+.sb-seal::before { content: ""; position: absolute; inset: 9%; border-radius: inherit; border: 2px solid color-mix(in srgb, var(--on-accent) 30%, transparent); }
+.sb-seal::after { content: ""; position: absolute; width: 22%; height: 18%; right: -4%; bottom: 8%; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: inherit; box-shadow: var(--shadow-seal); }
+.sb-seal svg { width: 46%; height: 46%; }
+.sb-seal:hover { transform: rotate(-6deg) scale(1.04); }
+.sb-seal--sm { --s: 52px; } .sb-seal--lg { --s: 112px; }
+[data-theme="inkblot"] .sb-seal { background: #000; } [data-theme="inkblot"] .sb-seal::after { display: none; }
+[data-theme="comix"] .sb-seal { border: var(--border-comix) solid var(--line); }
+[data-theme="origami"] .sb-seal { border-radius: 6px; transform: rotate(45deg); } [data-theme="origami"] .sb-seal > * { transform: rotate(-45deg); } [data-theme="origami"] .sb-seal::after { display: none; }
+
+/* ===== KIT SNAPSHOT: components/bundle.css — chip ===== */
+.sb-chip { display: inline-flex; align-items: center; gap: 0.35em; min-height: 30px; padding: 0.15em 0.7em; border-radius: var(--radius-pill); background: var(--surface); color: var(--ink); font: 700 0.9rem/1.2 var(--sb-ui); white-space: nowrap; }
+.sb-chip::before { content: ""; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--dot, var(--line)); }
+.sb-chip--sun { --dot: var(--tag-sun); color: var(--tag-sun); background: color-mix(in srgb, var(--tag-sun) 12%, var(--page)); }
+.sb-chip--rose { --dot: var(--tag-rose); color: var(--tag-rose); background: color-mix(in srgb, var(--tag-rose) 12%, var(--page)); }
+.sb-chip--lilac { --dot: var(--tag-lilac); color: var(--tag-lilac); background: color-mix(in srgb, var(--tag-lilac) 12%, var(--page)); }
+.sb-chip--sea { --dot: var(--tag-sea); color: var(--tag-sea); background: color-mix(in srgb, var(--tag-sea) 12%, var(--page)); }
+.sb-chip--sky { --dot: var(--tag-sky); color: var(--tag-sky); background: color-mix(in srgb, var(--tag-sky) 12%, var(--page)); }
+[data-theme="inkblot"] .sb-chip { background: #fff; box-shadow: inset 0 0 0 1px #000; color: #000; }
+
+/* ===== KIT SNAPSHOT: components/bundle.css — reduced motion and e-ink ===== */
+/* ---------- reduced motion and e-ink ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sb-bloom, .sb-stone[data-state="current"], .sb-brook__glint, .sb-creature.is-idle svg, .sb-creature .sbc-patch, .sb-sticker.is-new .sb-sticker__art, dialog.sb-dialog[open], .sb-toast, .sb-jar.is-bump { animation: none !important; }
+  .sb-btn, .sb-stone, .sb-cover, .sb-seal, .sb-drawer, .sb-toggle__thumb { transition: none !important; }
+  .sb-btn:hover, .sb-btn:active, .sb-stone:hover, a.sb-cover:hover, .sb-seal:hover { transform: none; }
+}
+[data-theme="inkblot"] *, [data-theme="inkblot"] *::before, [data-theme="inkblot"] *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+@media (forced-colors: active) { .sb-btn, .sb-stone, .sb-cover, .sb-choice span { border: 2px solid ButtonText; } .sb-wash, .sb-brook__wash { display: none; } }
+@media print { .sb-reader, .sb-jar--fixed, .sb-drawer, .sb-toast { display: none !important; } .sb-body::before { display: none; } }
+
+/* ===== PAGE LAYER: Sixth Piggie hidden chapter — Mallow's Little While — willow-cream Daylight variant =====
+   One named value above the snapshot: the kit's Daylight page, tinted to
+   this chapter's own paper (#f7efe0). Everything else Daylight
+   stays the kit's. */
+[data-theme="daylight"] {
+  --page: #f7efe0;
+}
+
+  :root{
+    --cream:#f7efe0; --cream-deep:#eedfc2; --tlink:#46392c; --ink-soft:#8a7a64;
+    --blue:#5b7fa6; --blue-deep:#3f6288; --gold:#c9962e;
+    --sage:#7d9b76; --sage-deep:#5d7a57; --brook:#bcd6cf;
+    --willow:#6f8a64; --dusk:#8a6f9e; --mallow:#b6aea2; --mallow-deep:#94897a;
+    --firefly:#f2c14e;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:2rem 1rem 3rem; color:var(--tlink);
+    font-family:Georgia,Palatino,"Times New Roman",serif;
+    background:
+      radial-gradient(900px 420px at 50% -10%, #fdf8ec 0%, transparent 60%),
+      linear-gradient(180deg, #e3ddc9 0%, #b9c4ab 55%, #93a98d 100%);
+  }
+  .kicker{
+    position:absolute; top:1.1rem; left:0; right:0; text-align:center;
+    font-size:.72rem; letter-spacing:.28em; text-transform:uppercase; color:#5d564a;
+  }
+  .card{
+    width:min(580px, 100%); background:var(--cream); border-radius:10px;
+    box-shadow:0 2px 0 #d8c49a, 0 18px 44px rgba(80,60,40,.35);
+    overflow:hidden; position:relative;
+  }
+  .intro{ padding:1.6rem 1.6rem 0.4rem; text-align:center; }
+  .intro h1{ font-size:1.35rem; margin:.2rem 0 .4rem; font-weight:400; }
+  .intro p{ margin:0 auto; max-width:44ch; line-height:1.6; color:var(--ink-soft); font-size:.98rem; }
+  .returning{
+    display:none; margin:.9rem auto 0; max-width:42ch; padding:.55rem .9rem;
+    background:#fff8e2; border:1px solid var(--gold); border-radius:10px;
+    color:var(--tlink); font-size:.92rem; line-height:1.5;
+  }
+  .returning.show{ display:block; }
+  /* ---------- the willow room ---------- */
+  .scene{
+    margin:1.4rem 1.2rem 0; padding:1.1rem; position:relative;
+    background:linear-gradient(180deg, #fdf0c8 0%, #ecd9a8 45%, var(--cream-deep) 100%);
+    border:2px solid #e0cda4; border-radius:14px;
+    box-shadow:inset 0 0 0 6px rgba(255,255,255,.30); overflow:hidden;
+  }
+  .scene h2{
+    font-size:.8rem; letter-spacing:.22em; text-transform:uppercase;
+    color:#6d5a2e; margin:0 0 .4rem; font-weight:400; text-align:center;
+  }
+  .room{ position:relative; }
+  .room svg{ display:block; width:100%; height:auto; }
+  /* ---------- fireflies / thoughts ---------- */
+  .firefly{
+    position:absolute; width:46px; height:46px; border:0; cursor:pointer;
+    background:none; padding:0; -webkit-tap-highlight-color:transparent;
+    animation:drift 7s ease-in-out infinite;
+  }
+  .firefly .glow{
+    display:block; width:16px; height:16px; margin:15px auto; border-radius:50%;
+    background:radial-gradient(circle, #fff3c4 0%, var(--firefly) 55%, rgba(242,193,78,0) 78%);
+    box-shadow:0 0 14px 5px rgba(242,193,78,.55);
+    transition:opacity 1s ease, box-shadow 1s ease;
+  }
+  .firefly:hover .glow{ box-shadow:0 0 20px 8px rgba(242,193,78,.7); }
+  .firefly:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; border-radius:50%; }
+  .firefly.heard .glow{ opacity:.28; box-shadow:0 0 5px 2px rgba(242,193,78,.25); }
+  .firefly.heard{ animation:none; }
+  @keyframes drift{
+    0%,100%{ transform:translate(0,0); }
+    33%{ transform:translate(6px,-9px); }
+    66%{ transform:translate(-5px,-4px); }
+  }
+  .hidden{ display:none !important; }
+  /* ---------- words ---------- */
+  .speech{
+    margin:1rem auto 0; max-width:44ch; text-align:center; line-height:1.65;
+    font-size:1.02rem; min-height:1.6em;
+  }
+  .speech .who{ display:block; font-size:.78rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:.25rem; }
+  .thought{
+    margin:.7rem auto 0; max-width:42ch; text-align:center; font-style:italic;
+    line-height:1.6; font-size:.99rem; color:#5d564a; min-height:1.6em;
+    opacity:0; transition:opacity 1.1s ease;
+  }
+  .thought.show{ opacity:1; }
+  .thought-count{ text-align:center; font-size:.85rem; color:var(--ink-soft); margin:.45rem auto 0; min-height:1.4em; }
+  /* ---------- gentle buttons ---------- */
+  .gentle-row{ display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; margin-top:1rem; }
+  .gentle{
+    border:0; cursor:pointer; font-family:inherit; font-size:.95rem; color:#f2f6fa;
+    background:linear-gradient(180deg, var(--blue), var(--blue-deep));
+    border-radius:20px; padding:.65rem 1.15rem; min-height:48px;
+    box-shadow:0 3px 0 rgba(40,70,105,.4); -webkit-tap-highlight-color:transparent;
+    transition:transform .25s ease;
+  }
+  .gentle:hover{ transform:translateY(-2px); }
+  .gentle:focus-visible{ outline:3px solid var(--gold); outline-offset:3px; }
+  .gentle.tea{ background:linear-gradient(180deg, #a8835a, #86643d); box-shadow:0 3px 0 rgba(90,60,25,.4); }
+  /* ---------- payoff & ending ---------- */
+  .note{ text-align:center; padding:1rem 1.4rem 1.5rem; }
+  .note p{ margin:.3rem auto; max-width:44ch; line-height:1.6; color:var(--ink-soft); font-size:.95rem; }
+  .note p b{ color:var(--tlink); font-weight:400; }
+  .unlock{
+    display:none; margin:1rem auto 0; padding:.95rem 1.15rem; max-width:45ch;
+    background:#fff8e2; border:1px solid var(--gold); border-radius:10px;
+    color:var(--tlink); line-height:1.65; font-size:.98rem;
+  }
+  .unlock.show{ display:block; }
+  .ending{
+    display:none; margin:1.1rem auto 0; max-width:45ch; text-align:center;
+    line-height:1.7; font-size:1rem; color:var(--tlink);
+  }
+  .ending.show{ display:block; }
+  .ending .keepsake{
+    margin-top:.8rem; padding:.7rem .9rem; border:1px dashed var(--gold); border-radius:10px;
+    background:rgba(255,248,226,.6); font-style:italic; font-size:.95rem;
+  }
+  .reset{
+    margin:1rem auto 0; border:0; background:none; cursor:pointer; color:var(--ink-soft);
+    font-family:inherit; font-size:.85rem; text-decoration:underline; text-underline-offset:3px;
+    min-height:44px; padding:.4rem .8rem;
+  }
+  .reset:focus-visible{ outline:3px solid var(--gold); outline-offset:3px; border-radius:6px; }
+
+/* ===== PAGE LAYER: kit adoption overrides =====
+   The chapter's own CSS above is retained as its scene; these few rules
+   hand the shared layer to the kit: the Sheet carries the card's
+   surface (so the card's own background/shadow stand down), the kit's
+   scaffold layering yields to the chapter's absolute kicker and its
+   washes, the gentle actions take the kit Button (their hand-rolled
+   blue/brown gradients stand down; the kit's primary/secondary carry
+   them), and the colophon sits below the chapter. The kit's .sb-body
+   rule outranks the page's own body background (G1, the known case —
+   the hand-rolled dusk gradient never renders; the ground is Daylight
+   paper with true kit washes), and its story stack carries the body
+   copy. The fireflies stay hand-made: they are scene, not chrome. */
+body{ flex-direction:column; gap:1.1rem; }
+.sb-body{ color:var(--tlink); }
+body > .kicker{ position:absolute; top:1.1rem; left:0; right:0; z-index:3; margin:0; text-align:center; }
+body > .sb-washes{ position:absolute; inset:0; }
+.kicker .sb-chip{ letter-spacing:0; text-transform:none; font-size:.82rem; }
+@media (max-width:480px){
+  .kicker .sb-chip{ font-size:.78rem; white-space:normal; line-height:1.35; text-align:center; }
+}
+.chapter-card{ padding:0; overflow:hidden; border-radius:10px; color:var(--tlink);
+  background:transparent; box-shadow:none; }
+h1.display-s{ font-size:1.35rem; line-height:1.3; }
+.gentle.sb-btn{ background:var(--b-bg); color:var(--b-fg); box-shadow:none; font-size:1rem; }
+.gentle.sb-btn--primary{ background-image:radial-gradient(120% 90% at 30% 20%, rgba(255,255,255,.28), transparent 55%);
+  box-shadow:var(--shadow-seal); }
+.gentle.sb-btn--secondary{ background:color-mix(in srgb, var(--page) 70%, transparent); }
+.colophon{ max-width:580px; text-align:center; color:var(--ink-muted);
+  font-size:.85rem; line-height:1.6; margin:0; }
+.colophon b{ color:var(--ink); }
+</style>
+</head>
+<body class="sb-body sb-no-js">
+<svg id="sb-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="sb-deckle" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="sb-bleed" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.011 0.019" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" result="dd"/><feGaussianBlur in="dd" stdDeviation="0.9"/></filter><filter id="sb-ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="turbulence" baseFrequency="0.06" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+  <div class="sb-washes" aria-hidden="true">
+    <i class="sb-wash sb-wash--sun sb-wash--band" style="top:-14%;--h:34%"></i>
+    <i class="sb-wash sb-wash--meadow" style="--w:36%;right:-8%;top:16%"></i>
+  </div>
+<p class="kicker"><span class="sb-chip sb-chip--lilac">The Sixth Piggie · The hidden chapter</span></p>
+<main class="card sb-sheet chapter-card">
+  <div class="intro">
+    <h1 class="display-s">Mallow's Little While</h1>
+    <p>Through the brook's reflection, and under the willow: a low, round
+    room of roots, at dusk. Through its leafy ceiling you can still see the
+    stepping stones you came by. Nothing here is in a hurry.</p>
+    <p class="returning" id="returning">You have sat with Mallow before.
+    The door was never locked — and for you, it stays open.</p>
+  </div>
+
+  <div class="scene" aria-label="Mallow's willow room at dusk">
+    <h2>Beneath the willow, at dusk</h2>
+    <div class="room" id="room">
+      <svg viewBox="0 0 520 330" role="img" aria-label="A willow room of roots at dusk: a kettle on a flat pebble, six mismatched cups on a cloth, a small soft-grey piggie and a smaller pink one sitting together">
+        <!-- dusk sky through the leaves -->
+        <rect x="0" y="0" width="520" height="330" rx="10" fill="#f0d9a0"/>
+        <circle cx="438" cy="52" r="24" fill="#f7e3ae" opacity="0.85"/>
+        <!-- willow canopy: drooping strands -->
+        <g stroke="#6f8a64" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.9">
+          <path d="M40 0 C 55 70, 50 130, 38 185"/>
+          <path d="M95 0 C 105 80, 100 150, 88 215"/>
+          <path d="M150 0 C 158 70, 155 140, 146 195"/>
+          <path d="M370 0 C 365 75, 368 145, 376 205"/>
+          <path d="M425 0 C 418 85, 422 155, 432 218"/>
+          <path d="M478 0 C 470 70, 472 135, 482 190"/>
+        </g>
+        <g stroke="#7d9b76" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.75">
+          <path d="M68 0 C 78 60, 74 120, 64 168"/>
+          <path d="M122 0 C 130 62, 127 128, 118 178"/>
+          <path d="M398 0 C 394 62, 396 128, 404 180"/>
+          <path d="M452 0 C 446 60, 448 122, 456 172"/>
+          <path d="M205 0 C 210 55, 208 105, 200 150"/>
+          <path d="M315 0 C 311 55, 313 108, 320 152"/>
+        </g>
+        <!-- stepping stones, seen through the leafy ceiling -->
+        <g fill="#cfc8b4" stroke="#8f887a" stroke-width="2">
+          <ellipse cx="215" cy="38" rx="20" ry="8"/>
+          <ellipse cx="260" cy="30" rx="22" ry="9"/>
+          <ellipse cx="307" cy="38" rx="20" ry="8"/>
+        </g>
+        <!-- ground of the root room -->
+        <path d="M0 262 Q 130 238, 260 254 T 520 258 L520 330 L0 330 Z" fill="#cdbb96"/>
+        <path d="M0 288 Q 150 272, 300 284 T 520 286 L520 330 L0 330 Z" fill="#b7a37e" opacity="0.65"/>
+        <!-- roots making the round room -->
+        <g stroke="#8a6f4d" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.85">
+          <path d="M18 330 C 30 290, 52 268, 84 256"/>
+          <path d="M502 330 C 490 292, 468 270, 436 258"/>
+          <path d="M60 330 C 78 302, 104 288, 138 282"/>
+          <path d="M460 330 C 442 304, 416 290, 384 284"/>
+        </g>
+        <!-- the cloth with six mismatched cups -->
+        <rect x="176" y="288" width="168" height="18" rx="6" fill="#f3ead2" stroke="#d8c49a" stroke-width="2"/>
+        <g stroke-width="2">
+          <path d="M190 288 v-11 h15 v11 z" fill="#fdfaf0" stroke="#8a7a64"/>
+          <path d="M216 288 v-14 h13 v14 z" fill="#dcebf5" stroke="#5b7fa6"/>
+          <path d="M240 288 v-10 h16 v10 z" fill="#f7efe0" stroke="#c9962e"/>
+          <path d="M266 288 v-13 h13 v13 z" fill="#e6ddf0" stroke="#8a6f9e"/>
+          <path d="M289 288 v-11 h15 v11 z" fill="#e2efdc" stroke="#5d7a57"/>
+          <path d="M314 288 v-12 h14 v12 z" fill="#fbe3e0" stroke="#b06a5e"/>
+        </g>
+        <!-- cups placed beside the piggies (appear when poured/placed) -->
+        <g id="cupMallow" class="hidden">
+          <path d="M128 292 v-12 h17 v12 z" fill="#dcebf5" stroke="#5b7fa6" stroke-width="2"/>
+          <path d="M131 274 q6 -5, 12 0" stroke="#c9962e" stroke-width="2" fill="none"/>
+        </g>
+        <g id="cupPipkin" class="hidden">
+          <path d="M432 294 v-11 h15 v11 z" fill="#f7efe0" stroke="#c9962e" stroke-width="2"/>
+          <path d="M435 277 q5 -5, 11 0" stroke="#c9962e" stroke-width="2" fill="none"/>
+        </g>
+        <!-- kettle on a flat pebble -->
+        <ellipse cx="260" cy="306" rx="34" ry="7" fill="#a89f8d"/>
+        <path d="M240 306 q0 -26, 20 -26 t20 26 z" fill="#6d6257"/>
+        <path d="M243 284 q17 -12, 34 0" stroke="#57493c" stroke-width="3.5" fill="none"/>
+        <path d="M278 292 q13 3, 10 12" stroke="#6d6257" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="260" cy="278" r="4" fill="#46392c"/>
+        <!-- the moth, resting on the kettle (appears midway) -->
+        <g id="moth" class="hidden">
+          <ellipse cx="252" cy="270" rx="7" ry="4.5" fill="#efe6d2" transform="rotate(-24 252 270)"/>
+          <ellipse cx="264" cy="268" rx="7" ry="4.5" fill="#e6dbc2" transform="rotate(18 264 268)"/>
+          <circle cx="258" cy="271" r="2.2" fill="#8a7a64"/>
+        </g>
+        <!-- MALLOW: small, soft-grey, one ear folded forward -->
+        <g aria-label="Mallow, a small soft-grey piggie">
+          <path d="M96 296 q-14 -4, -10 -16" stroke="#94897a" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse cx="140" cy="272" rx="46" ry="30" fill="#b6aea2"/>
+          <circle cx="104" cy="256" r="23" fill="#c0b9ae"/>
+          <!-- standing ear -->
+          <path d="M92 238 q-4 -14, 6 -18 q7 9, 3 19 z" fill="#c0b9ae" stroke="#94897a" stroke-width="2"/>
+          <!-- the ear that folds forward when she listens -->
+          <path d="M112 236 q13 -6, 17 4 q-6 8, -16 5 q-4 -4, -1 -9 z" fill="#a89f92" stroke="#94897a" stroke-width="2"/>
+          <ellipse cx="88" cy="262" rx="10" ry="8" fill="#cfc7bb" stroke="#94897a" stroke-width="2"/>
+          <circle cx="85" cy="262" r="1.8" fill="#6d6257"/>
+          <circle cx="92" cy="262" r="1.8" fill="#6d6257"/>
+          <circle cx="112" cy="252" r="3" fill="#46392c"/>
+          <path d="M126 300 v10 M156 300 v10" stroke="#94897a" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <!-- PIPKIN: himself, canon-true (2026-12-17 scene pass) — the
+             round teal-green creature of critterSVG(), sitting beside her -->
+        <g aria-label="Pipkin, a small round teal-green creature with a leaf sprout">
+          <g transform="translate(344 224) scale(0.8)">
+          <path d="M50 16 Q46 4 56 2 Q64 8 56 16" fill="#7fb069"/>
+          <circle cx="50" cy="14" r="4.5" fill="#e5a1a8"/>
+          <ellipse cx="50" cy="58" rx="33" ry="30" fill="#79b8a6" stroke="#4f8a76" stroke-width="2.5"/>
+          <ellipse cx="50" cy="66" rx="19" ry="16" fill="#cfe8d8"/>
+          <path d="M20 44 Q6 38 10 28 Q22 28 24 38Z" fill="#79b8a6" stroke="#4f8a76" stroke-width="2"/>
+          <path d="M80 44 Q94 38 90 28 Q78 28 76 38Z" fill="#79b8a6" stroke="#4f8a76" stroke-width="2"/>
+          <circle cx="39" cy="54" r="4" fill="#23362e"/><circle cx="61" cy="54" r="4" fill="#23362e"/>
+          <circle cx="40.5" cy="52.5" r="1.4" fill="#fff"/><circle cx="62.5" cy="52.5" r="1.4" fill="#fff"/>
+          <path d="M44 66 Q50 71 56 66" fill="none" stroke="#3c6b58" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="30" cy="64" r="4.5" fill="#a8d5ba" opacity=".9"/><circle cx="70" cy="64" r="4.5" fill="#a8d5ba" opacity=".9"/>
+          <ellipse cx="36" cy="88" rx="8" ry="4.5" fill="#4f8a76"/><ellipse cx="64" cy="88" rx="8" ry="4.5" fill="#4f8a76"/>
+          </g>
+        </g>
+      </svg>
+
+      <!-- fireflies of thought (revealed once you sit down) -->
+      <button class="firefly hidden" type="button" data-thought="0" style="left:12%; top:16%;" aria-label="A thought arrives — tap to listen"><span class="glow"></span></button>
+      <button class="firefly hidden" type="button" data-thought="1" style="left:78%; top:12%;" aria-label="A thought arrives — tap to listen"><span class="glow"></span></button>
+      <button class="firefly hidden" type="button" data-thought="2" style="left:56%; top:34%;" aria-label="A thought arrives — tap to listen"><span class="glow"></span></button>
+      <button class="firefly hidden" type="button" data-thought="3" style="left:26%; top:44%;" aria-label="A thought arrives — tap to listen"><span class="glow"></span></button>
+      <button class="firefly hidden" type="button" data-thought="4" style="left:86%; top:48%;" aria-label="A thought arrives — tap to listen"><span class="glow"></span></button>
+      <button class="firefly hidden" type="button" data-thought="5" style="left:44%; top:8%;" aria-label="A thought arrives — tap to listen"><span class="glow"></span></button>
+    </div>
+
+    <p class="speech" id="speech" aria-live="polite">
+      <span class="who">Mallow</span>
+      “You can sit down while I think.”
+    </p>
+    <p class="thought" id="thought" aria-live="polite"></p>
+    <p class="thought-count" id="thoughtCount"></p>
+
+    <div class="gentle-row" id="sitRow">
+      <button class="gentle sb-btn sb-btn--primary" type="button" id="sitDown">Sit down, and stay a little while</button>
+    </div>
+    <div class="gentle-row hidden" id="cupRow">
+      <button class="gentle tea sb-btn sb-btn--secondary" type="button" id="cupForMallow">Place a cup beside Mallow</button>
+      <button class="gentle tea sb-btn sb-btn--secondary" type="button" id="cupForPipkin">Place a cup beside Pipkin</button>
+    </div>
+  </div>
+
+  <div class="note">
+    <p id="chapterNote">She has been out back, where it is quiet — not lost,
+    and never left out on purpose. The rhyme simply finished before her
+    thinking did. <b>There is no puzzle here. There is only a little while,
+    and it is yours too.</b></p>
+
+    <div class="unlock" id="roomKept" aria-live="polite">
+      🍐 Back at the feast — the long table, the bread basket, the pear cut
+      into thin moons — the sixth place is still set, and now you know whose
+      it is. It was never an empty chair. It was <i>room, left on purpose</i>:
+      the napkin's hem says <i>“Leave a little room,”</i> and the room is
+      left for whoever is still thinking, whenever they are ready to come
+      in. Mallow cuts the pears thin enough for everyone to have another
+      piece — including, now, you.
+    </div>
+
+    <div class="ending" id="ending" aria-live="polite">
+      <p>“I liked walking with you,” Mallow says at last, to the room in
+      general. And when the light goes, the narration finds you both:</p>
+      <p><i>And home they went, with room between them for the evening.</i></p>
+      <div class="keepsake">
+        On the keepsake's reverse: Mallow's willow room, and a seventh cup,
+        left for the reader.<br>“For whenever you have a little while.”
+      </div>
+    </div>
+
+    <button class="reset sb-btn sb-btn--quiet" type="button" id="reset">Sit with Mallow again</button>
+  </div>
+</main>
+
+  <footer class="colophon">
+    <p><b>Kit.</b> Built on the Storeybrook kit, version 1.1.0 — its tokens are inlined whole above, and its look hooks, washes, sheet, buttons and chip are inlined as a pinned snapshot from the kit repo (snapshot 2026-11-23), so this file stays one file. The chapter’s willow-cream paper is a named page-layer tint of the kit’s Daylight page; the willow room, the kettle, the six cups and the fireflies are this chapter’s own. The practice is written down in KIT-PRACTICE.md in the garden’s files.</p>
+  </footer>
+<script>
+  // The remembering book: finding Mallow is remembered on this device.
+  // Integration note (for the Everfallen build, if this chapter is folded
+  // in later): a reader who has ever found Mallow keeps the brook door
+  // open from the start — veteran unlocks apply to this door like any
+  // other. Prototype keeps it to one quiet flag; don't overbuild.
+  const FOUND_KEY = 'piggie-sixth-mallow-found';
+  try {
+    if (localStorage.getItem(FOUND_KEY)) {
+      document.getElementById('returning').classList.add('show');
+    }
+  } catch (e) { /* private mode / blocked storage: the visit still counts, just unremembered */ }
+
+  const thoughts = [
+    '“I was not lost. I was out back, where it is quiet enough to hear the pears ripening.”',
+    '“I count slowly. That is the whole reason the rhyme finished without me — and it is all right.”',
+    '“If a cushion is uncomfortable, I turn it over before I sit. Most things are a cushion.”',
+    '“I keep spare string in my pocket, in case something somebody loves comes undone.”',
+    '“Sometimes I want company before I know what to say. Thank you for waiting anyway.”',
+    '“I liked walking with you.”'
+  ];
+
+  const sitRow = document.getElementById('sitRow');
+  const cupRow = document.getElementById('cupRow');
+  const sitDown = document.getElementById('sitDown');
+  const cupForMallow = document.getElementById('cupForMallow');
+  const cupForPipkin = document.getElementById('cupForPipkin');
+  const cupMallow = document.getElementById('cupMallow');
+  const cupPipkin = document.getElementById('cupPipkin');
+  const moth = document.getElementById('moth');
+  const speech = document.getElementById('speech');
+  const thoughtEl = document.getElementById('thought');
+  const thoughtCount = document.getElementById('thoughtCount');
+  const roomKept = document.getElementById('roomKept');
+  const ending = document.getElementById('ending');
+  const note = document.getElementById('chapterNote');
+  const fireflies = Array.from(document.querySelectorAll('.firefly'));
+
+  let sat = false, placedMallow = false, placedPipkin = false;
+  const heard = new Set();
+
+  sitDown.addEventListener('click', () => {
+    if (sat) return;
+    sat = true;
+    sitRow.classList.add('hidden');
+    cupRow.classList.remove('hidden');
+    fireflies.forEach((f) => f.classList.remove('hidden'));
+    speech.innerHTML = '<span class="who">Mallow, thinking</span>“…”';
+    thoughtEl.textContent = 'You sit. The kettle ticks as it warms. After a little while, her thoughts begin to arrive — small and lit, like fireflies. Tap one, whenever you are ready. There is no order, and no hurry.';
+    thoughtEl.classList.add('show');
+    thoughtCount.textContent = 'Six thoughts, drifting. None of them is a test.';
+    try { localStorage.setItem(FOUND_KEY, '1'); } catch (e) { /* remembered or not, you were here */ }
+    document.getElementById('returning').classList.add('show');
+  });
+
+  function placeCup(which) {
+    if (which === 'mallow' && !placedMallow) {
+      placedMallow = true;
+      cupMallow.classList.remove('hidden');
+      cupForMallow.textContent = 'A cup beside Mallow ✓';
+      thoughtEl.textContent = 'You set the blue cup down beside her, where she can reach it when the thought is finished. She does not look up yet. That is fine.';
+    }
+    if (which === 'pipkin' && !placedPipkin) {
+      placedPipkin = true;
+      cupPipkin.classList.remove('hidden');
+      cupForPipkin.textContent = 'A cup beside Pipkin ✓';
+      thoughtEl.textContent = 'Pipkin holds his cup close, the way he holds everything he is pleased about.';
+    }
+    thoughtEl.classList.add('show');
+    if (placedMallow && placedPipkin) {
+      thoughtCount.textContent = 'Tea is placed. Nobody needed unlocking to receive it — Mallow tips the kettle herself.';
+    }
+  }
+  cupForMallow.addEventListener('click', () => placeCup('mallow'));
+  cupForPipkin.addEventListener('click', () => placeCup('pipkin'));
+
+  fireflies.forEach((f) => {
+    f.addEventListener('click', () => {
+      const i = Number(f.dataset.thought);
+      if (heard.has(i)) {
+        thoughtEl.textContent = thoughts[i];
+        thoughtEl.classList.add('show');
+        return;
+      }
+      heard.add(i);
+      f.classList.add('heard');
+      f.setAttribute('aria-label', 'A thought you have heard — tap to hear it again');
+      thoughtEl.textContent = thoughts[i];
+      thoughtEl.classList.add('show');
+      if (heard.size === 3) {
+        moth.classList.remove('hidden');
+        thoughtCount.textContent = 'A moth lands on the kettle. Mallow loses her sentence entirely, and you watch it together instead. Some of the while is for watching moths.';
+      } else if (heard.size < thoughts.length) {
+        thoughtCount.textContent = heard.size + ' of six thoughts heard. The rest are still drifting, unbothered.';
+      }
+      if (heard.size === thoughts.length) {
+        thoughtCount.textContent = 'That is all of them — for today. Thinking is never quite finished, but a little while can be complete.';
+        roomKept.classList.add('show');
+        ending.classList.add('show');
+        note.innerHTML = 'The while is complete, and nothing was won, because nothing was being contested. <b>You were given time, and you gave some back.</b> The brook door is behind you whenever you want the way home — it will be open.';
+      }
+    });
+  });
+
+  document.getElementById('reset').addEventListener('click', () => {
+    sat = false; placedMallow = false; placedPipkin = false;
+    heard.clear();
+    sitRow.classList.remove('hidden');
+    cupRow.classList.add('hidden');
+    cupMallow.classList.add('hidden');
+    cupPipkin.classList.add('hidden');
+    moth.classList.add('hidden');
+    cupForMallow.textContent = 'Place a cup beside Mallow';
+    cupForPipkin.textContent = 'Place a cup beside Pipkin';
+    fireflies.forEach((f) => { f.classList.add('hidden'); f.classList.remove('heard'); });
+    speech.innerHTML = '<span class="who">Mallow</span>“You can sit down while I think.”';
+    thoughtEl.textContent = '';
+    thoughtEl.classList.remove('show');
+    thoughtCount.textContent = '';
+    roomKept.classList.remove('show');
+    ending.classList.remove('show');
+    note.innerHTML = 'She has been out back, where it is quiet — not lost, and never left out on purpose. The rhyme simply finished before her thinking did. <b>There is no puzzle here. There is only a little while, and it is yours too.</b>';
+  });
+</script>
+</body>
+</html>
