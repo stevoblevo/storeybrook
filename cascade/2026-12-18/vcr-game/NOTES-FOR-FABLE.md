@@ -1,0 +1,2 @@
+# Notes for Fable — The Tape (VCR game)
+Sven, 2026-12-18: spec at ~/workspace/vcr-game/SPEC.md. Noir season-two energy (Bendis/Straczynski/Aronikova as inspiration only), Yana in Vegas, Dr J shot-clock beats, '87 beach scene (Ukrainian/Russian/Slovenian, Georgia, Sophia), football on telly, jazzercise ankle warmers. Sven wants you on the line soon — story/structure pass first: segment map, choice beats, what rewinding changes.

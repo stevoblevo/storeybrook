@@ -1,0 +1,222 @@
+<!doctype html>
+<!-- RAPP v0.2 · staged advance of saelion.co/RAPP (live v0.1, PR #107) · Sven: "Close it. Point it. Print it. All the way." -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff6e5">
+<title>RAPP · Saelion wraps</title>
+<meta name="description" content="Make a matching keyboard and mouse wrap with colors from a painted Arizona sunrise. Close the set, point the feather, print the sheet.">
+<style>
+*{box-sizing:border-box}
+:root{color:#163e39;background:#fff6e5;font:16px/1.5 system-ui,sans-serif;--brick:#9b3921;--ink:#163e39;--paper:#fff6e5;--line:#163e3940}
+body{margin:0 auto;width:min(93%,1540px)}
+a,button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;text-decoration:none}
+button,.go{min-height:48px;min-width:48px;border:1px solid #163e3960;border-radius:26px;background:none;padding:10px 19px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.go:hover{border-color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1b8580;outline-offset:3px}
+header,nav,.line,.options{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:72px;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:11px;font:600 .98rem Georgia,serif;text-transform:uppercase;letter-spacing:.15em;min-height:48px}
+.brand svg{color:var(--brick);width:34px;height:34px}
+nav{font-size:.93rem}
+h1,h2,p{margin:0;font-weight:normal}
+h1{font:400 clamp(4rem,10vw,9.75rem)/1 Georgia,serif;letter-spacing:-.075em}
+h2{font:italic 400 clamp(2.2rem,4vw,4.8rem)/1.04 Georgia,serif}
+.line{margin:clamp(25px,3.1vw,54px) 0}
+.line .sub{max-width:28em}
+.eyebrow{text-transform:uppercase;font-weight:650;letter-spacing:.15em;font-size:.79rem;color:var(--brick);margin-bottom:12px}
+.go,button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.go{border:0}
+figure{margin:0}
+.shot{position:relative;display:block;width:100%;overflow:hidden;border-radius:10px}
+.shot svg{display:block;width:100%;height:auto}
+figcaption,footer{margin:.9em 0 2.8em;color:#48605a;font-size:.9rem}
+#work{padding-top:28px;border-top:1px solid var(--line)}
+.options{flex-wrap:wrap;margin:20px 0;gap:10px;justify-content:flex-start}
+.group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.group .glabel{font-size:.79rem;text-transform:uppercase;letter-spacing:.14em;font-weight:650;color:var(--brick);margin-right:2px}
+#art{display:block;width:100%;overflow:hidden;border-radius:10px;box-shadow:0 1px 6px #50320e1c;cursor:crosshair;touch-action:none}
+#art svg{display:block;width:100%;height:auto}
+.hint{font-size:.88rem;color:#48605a;margin-top:8px}
+.sliders{display:flex;flex-wrap:wrap;gap:18px;margin:16px 0;align-items:center}
+.sliders label{display:flex;align-items:center;gap:10px;font-size:.9rem;min-height:48px}
+input[type=range]{width:150px;accent-color:var(--brick);height:48px}
+#colors{display:flex;gap:0;flex:1;min-width:220px;height:48px;border-radius:8px;overflow:hidden}
+#colors button{flex:1;border:0;border-radius:0;min-width:0;padding:0;position:relative}
+#colors button span{position:absolute;inset:auto 0 2px;font-size:.62rem;letter-spacing:.04em;opacity:0;transition:opacity .15s}
+#colors button:hover span,#colors button:focus-visible span{opacity:1}
+#setbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0;padding:16px;border:1px dashed #163e3960;border-radius:12px}
+#setbar .slots{display:flex;gap:8px;flex-wrap:wrap}
+.slot{min-height:48px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:26px;padding:6px 14px 6px 8px;font-size:.9rem;background:none}
+.slot i{width:34px;height:24px;border-radius:5px;display:block;border:1px solid #163e3930}
+.slot[data-done=true]{border-color:var(--ink)}
+#save,#printbtn{background:var(--brick);border-color:var(--brick);color:#fff}
+#closeset{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1em;margin-bottom:4em}
+#info{max-width:49em}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:26px;opacity:0;pointer-events:none;transition:.25s;font-size:.92rem;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#printsheet{display:none}
+@media(max-width:760px){header{height:62px}.line{align-items:start;flex-direction:column}.line .sub{max-width:none}nav{gap:.5em}nav>a:first-child{display:none}button,.go{font-size:.94rem;padding:.6rem .92rem}.group{gap:6px}#save,#printbtn,#closeset{flex:1}.brand{font-size:.87rem}figcaption{margin-bottom:1.75em}input[type=range]{width:110px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+ @page{margin:12mm}
+ body{width:100%;background:#fff}
+ header,main,footer,#toast{display:none!important}
+ #printsheet{display:block;color:#111}
+ #printsheet h1{font-size:28pt}
+ #printsheet .ps-sub{font:italic 13pt Georgia,serif;margin:2mm 0 6mm}
+ #printsheet .ps-art{border:.4mm dashed #888;padding:4mm;margin-bottom:6mm;break-inside:avoid}
+ #printsheet .ps-art svg{width:100%;height:auto;display:block}
+ #printsheet .ps-cap{font-size:9pt;color:#444;margin-top:2mm;display:flex;justify-content:space-between}
+ #printsheet .ps-sw{display:flex;gap:3mm;margin:4mm 0}
+ #printsheet .ps-sw div{flex:1;text-align:center;font-size:8pt}
+ #printsheet .ps-sw i{display:block;height:12mm;border:.3mm solid #999;margin-bottom:1mm}
+ #printsheet .ps-ruler{height:6mm;border-bottom:.4mm solid #111;background:repeating-linear-gradient(90deg,#111 0 .3mm,transparent .3mm 10mm);margin:3mm 0 1mm}
+ #printsheet .ps-note{font-size:9.5pt;max-width:150mm}
+}
+</style>
+</head>
+<body>
+<header><a href="/" class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 25h38M5 30h30M12 35h16M8 25a12 12 0 0 1 24 0M20 1v8M4 9l6 6M36 9l-6 6M11 4l3 6M29 4l-3 6"/></svg>Saelion</a><nav><a href="/SRS">Sonoma Ranch Style</a><a class="go" href="#work">Make a wrap</a></nav></header>
+<main>
+<div class="line"><h1>RAPP</h1><div class="sub"><p class="eyebrow">Sonoma Ranch Style</p><h2>Peacock at sunrise</h2></div></div>
+<figure><div class="shot" id="hero" role="img" aria-label="Stylised desk scene: a keyboard and sculpted mouse in fired brick and aquamarine with a peacock feather across them, sunrise behind."></div><figcaption>Keyboard and mouse concept · A brick patio, a steel peacock and the first light on aquamarine. Close it. Point it. Print it.</figcaption></figure>
+<section id="work">
+<h2>Make a wrap</h2>
+<div class="options">
+<div class="group" role="group" aria-label="Surface"><span class="glabel">Surface</span><button data-form="0" aria-pressed="true">Mouse</button><button data-form="1" aria-pressed="false">Keyboard</button><button data-form="2" aria-pressed="false">Space bar</button><button data-form="3" aria-pressed="false">Sleeve</button></div>
+<div class="group" role="group" aria-label="Color palette"><span class="glabel">Palette</span><button data-color="0" aria-pressed="true">Brick</button><button data-color="1" aria-pressed="false">Aquamarine</button><button data-color="2" aria-pressed="false">Dusk</button><button data-color="3" aria-pressed="false">Metallic</button></div>
+</div>
+<div id="art" title="Point it: tap or drag to place the feather's eye"></div>
+<p class="hint">Point it — tap or drag on the artwork to place the feather's eye. Keys: 1–4 surface · Q–R palette · S shuffle sunrise · P print.</p>
+<div class="sliders">
+<label>Feather size <input id="scale" type="range" min="55" max="160" value="100" aria-label="Feather size"></label>
+<label>Feather tilt <input id="tilt" type="range" min="-40" max="40" value="0" aria-label="Feather tilt"></label>
+<button id="shuffle">Shuffle sunrise</button>
+<button id="resetpoint">Centre feather</button>
+</div>
+<div class="options"><div id="colors" role="group" aria-label="Palette colours, tap to copy hex"></div></div>
+<div id="setbar" aria-label="Close the set">
+<strong>Close the set</strong>
+<div class="slots" id="slots"></div>
+<button id="addtoset">Add this surface</button>
+<button id="closeset">Close it · save full set SVG</button>
+</div>
+<div class="options">
+<button id="save">Save mouse artwork · SVG</button>
+<button id="savepng">Save PNG</button>
+<button id="printbtn">Print it · sheet with cut guides</button>
+</div>
+</section></main>
+<footer><p id="info">Flat artwork for a wrap maker. Fit it to a measured template for your exact model before cutting. Keep the wheels, buttons, seams and sensors clear. Sleeve artwork is a flat panel — allow for seams and stretch, polyurethane, LDPE or HDPE.</p><a href="/SRS">Visit Sonoma Ranch Style</a></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<section id="printsheet" aria-hidden="true"></section>
+<script>
+const names=['mouse','keyboard','space bar','sleeve'],inks=['brick','aquamarine','dusk','metallic'];
+const sets=[['#AC452B','#62B8AD','#F0B55D','#172F49','#FFE2AE','#802B20'],['#277573','#94D9C2','#FFAE6F','#103D4B','#FFEFCA','#A93F2D'],['#16264A','#427DB0','#EE8053','#0F1933','#BEECD8','#9E3939'],['#0E5E8C','#1FA8A0','#7FE7DC','#0A2E4F','#E6FFFA','#0B7C86']];
+const dims=[[930,620],[1340,410],[1350,215],[1000,720]];
+let form=0,color=0,seed=7,fx=.5,fy=.5,scale=1,tilt=0,svg='';
+const setSlots=[null,null,null,null];
+const $=id=>document.getElementById(id);
+function rnd(n){let x=Math.sin(seed*127.1+n*311.7)*43758.5453;return x-Math.floor(x)}
+function artSVG(f,c,forPrint){
+ const [clay,aqua,honey,ink,paper,red]=sets[c],[w,h]=dims[f];
+ const feather='<path fill="'+ink+'" d="M-24 664Q130 297 309 226T785 66Q724 358 484 417T-24 664Z"/>'+
+ '<path fill="'+aqua+'" d="M-24 664Q190 239 463 221Q662 203 785 66Q690 384 435 400Q200 435-24 664"/>'+
+ '<path fill="'+honey+'" d="M36 593Q246 251 485 238Q649 223 785 66Q622 371 446 360Q228 395 36 593"/>'+
+ '<path fill="'+red+'" d="M151 483Q315 273 448 258C603 239 611 320 449 344Q273 373 151 483"/>'+
+ '<ellipse cx="444" cy="302" rx="75" ry="44" transform="rotate(-22 444 302)" fill="'+ink+'"/>'+
+ '<path d="M-24 679Q167 351 429 310M-30 719Q178 451 427 423Q660 398 778 118" fill="none" stroke="'+paper+'" stroke-width="7"/>';
+ const tileOff=Math.round(rnd(3)*70);
+ const tiles='<pattern id="tile'+f+'" patternUnits="userSpaceOnUse" width="140" height="140" patternTransform="translate('+tileOff+' 0)"><rect width="140" height="140" fill="'+red+'"/><path fill="'+clay+'" d="M0 0H140V140H0Z"/><path fill="'+paper+'" fill-rule="evenodd" d="M4 4H136V136H4Z M13 13Q70 13 66 66Q13 70 13 13 M127 13Q70 13 74 66Q127 70 127 13 M13 127Q70 127 66 74Q13 70 13 127 M127 127Q70 127 74 74Q127 70 127 127"/></pattern>';
+ const corners='<rect width="280" height="140" fill="url(#tile'+f+')"/><path d="M280 0H525L280 140Z" fill="'+aqua+'"/><path d="M280 140L520 0H555L310 140Z" fill="'+honey+'"/>';
+ const steps='<path d="M0 0h88v-50h88v-50h88v-50h112" fill="none" stroke="'+paper+'" stroke-width="15"/>';
+ const sunX=Math.round(w*(.72+rnd(1)*.18)),sunY=Math.round(h*(.16+rnd(2)*.2));
+ const eyeX=fx*w,eyeY=fy*h;
+ const guides=forPrint?'<g stroke="#111" stroke-width="2" fill="none" stroke-dasharray="14 10"><rect x="14" y="14" width="'+(w-28)+'" height="'+(h-28)+'"/></g><g stroke="#111" stroke-width="3"><path d="M0 44h44M44 0v44M'+w+' 44h-44M'+(w-44)+' 0v44M0 '+(h-44)+'h44M44 '+h+'v-44M'+w+' '+(h-44)+'h-44M'+(w-44)+' '+h+'v-44"/></g>':'';
+ return '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peacock pattern in '+inks[c]+' for '+names[f]+'" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'"><defs>'+tiles+'</defs><rect width="100%" height="100%" fill="'+clay+'"/>'+
+ '<circle cx="'+sunX+'" cy="'+sunY+'" r="'+(f===2?43:74)+'" fill="'+honey+'"/>'+
+ '<path d="M0 '+h+'V'+(h*.34)+'Q'+w*.12+' '+h*.26+' '+w*.5+' '+h+'Z" fill="'+aqua+'"/>'+
+ '<g transform="translate(0 '+(f===2?35:0)+')">'+corners+'</g>'+
+ '<g transform="translate('+eyeX+' '+eyeY+') rotate('+tilt+') scale('+scale+') translate(-444 -302)">'+feather+'</g>'+
+ '<g transform="translate('+(w-370)+' '+(h-29)+')">'+steps+'</g>'+guides+'</svg>';
+}
+function heroSVG(){
+ const [clay,aqua,honey,ink,paper,red]=sets[color];
+ let keys='';for(let r=0;r<4;r++)for(let k=0;k<14;k++){keys+='<rect x="'+(150+k*62)+'" y="'+(300+r*56)+'" width="52" height="46" rx="7" fill="'+(k%5===0?aqua:paper)+'" opacity=".92"/>'}
+ return '<svg viewBox="0 0 1400 576" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="1400" height="576" fill="'+ink+'"/>'+
+ '<circle cx="1150" cy="140" r="86" fill="'+honey+'"/><path d="M0 576V300Q300 190 700 576Z" fill="'+aqua+'" opacity=".55"/>'+
+ '<rect y="470" width="1400" height="106" fill="#4a2f1d"/>'+
+ '<g><rect x="120" y="272" width="940" height="252" rx="26" fill="'+clay+'"/>'+keys+
+ '<rect x="330" y="528" width="520" height="0" fill="none"/><rect x="330" y="486" width="520" height="30" rx="12" fill="'+red+'"/></g>'+
+ '<g><path d="M1130 300q130-40 170 70q34 96-30 150q-90 62-180 6q-70-50-46-140q18-66 86-86Z" fill="'+aqua+'"/>'+
+ '<path d="M1150 330q60 60 56 150" stroke="'+ink+'" stroke-width="8" fill="none"/><circle cx="1210" cy="356" r="14" fill="'+honey+'"/></g>'+
+ '<path d="M180 520Q520 240 980 210" stroke="'+paper+'" stroke-width="10" fill="none" opacity=".8"/>'+
+ '<ellipse cx="700" cy="300" rx="120" ry="62" transform="rotate(-16 700 300)" fill="'+ink+'"/><ellipse cx="700" cy="300" rx="64" ry="32" transform="rotate(-16 700 300)" fill="'+honey+'"/></svg>';
+}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+function design(){
+ svg=artSVG(form,color,false);
+ $('art').innerHTML=svg;
+ $('hero').innerHTML=heroSVG();
+ $('colors').innerHTML=sets[color].map(v=>'<button style="background:'+v+'" data-hex="'+v+'" aria-label="Copy '+v+'"><span style="color:#fff;text-shadow:0 1px 2px #0009">'+v+'</span></button>').join('');
+ for(const b of document.querySelectorAll('#colors button'))b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.hex);toast(b.dataset.hex+' copied')};
+ $('save').textContent='Save '+names[form]+' artwork · SVG';
+ for(const p of document.querySelectorAll('[data-form]'))p.setAttribute('aria-pressed',+p.dataset.form===form);
+ for(const p of document.querySelectorAll('[data-color]'))p.setAttribute('aria-pressed',+p.dataset.color===color);
+ renderSlots();
+ history.replaceState(null,'','#'+[form,color,seed,Math.round(fx*100),Math.round(fy*100),Math.round(scale*100),tilt].join('.'));
+}
+function renderSlots(){
+ $('slots').innerHTML=names.map((n,i)=>'<button class="slot" data-slot="'+i+'" data-done="'+!!setSlots[i]+'" aria-label="'+n+(setSlots[i]?' in set, tap to view':' not in set yet')+'"><i style="background:'+(setSlots[i]?sets[setSlots[i].color][0]:'transparent')+'"></i>'+n+(setSlots[i]?' ✓':'')+'</button>').join('');
+ for(const s of document.querySelectorAll('.slot'))s.onclick=()=>{form=+s.dataset.slot;if(setSlots[form]){color=setSlots[form].color;seed=setSlots[form].seed;fx=setSlots[form].fx;fy=setSlots[form].fy;scale=setSlots[form].scale;tilt=setSlots[form].tilt;$('scale').value=scale*100;$('tilt').value=tilt}design()};
+}
+function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.download=name;a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+for(const p of document.querySelectorAll('[data-form]'))p.onclick=()=>{form=+p.dataset.form;design()};
+for(const p of document.querySelectorAll('[data-color]'))p.onclick=()=>{color=+p.dataset.color;design()};
+$('scale').oninput=e=>{scale=e.target.value/100;design()};
+$('tilt').oninput=e=>{tilt=+e.target.value;design()};
+$('shuffle').onclick=()=>{seed=(seed*9301+49297)%233280;design();toast('Sunrise shuffled · seed '+seed)};
+$('resetpoint').onclick=()=>{fx=.5;fy=.5;scale=1;tilt=0;$('scale').value=100;$('tilt').value=0;design()};
+let pointing=false;
+function point(e){const r=$('art').getBoundingClientRect();fx=Math.min(.95,Math.max(.05,(e.clientX-r.left)/r.width));fy=Math.min(.95,Math.max(.05,(e.clientY-r.top)/r.height));design()}
+$('art').addEventListener('pointerdown',e=>{pointing=true;$('art').setPointerCapture(e.pointerId);point(e)});
+$('art').addEventListener('pointermove',e=>{if(pointing)point(e)});
+$('art').addEventListener('pointerup',()=>pointing=false);
+$('addtoset').onclick=()=>{setSlots[form]={color,seed,fx,fy,scale,tilt};design();const left=setSlots.filter(s=>!s).length;toast(names[form]+' in the set'+(left?' · '+left+' to go':' · set closed, all four'))};
+$('closeset').onclick=()=>{
+ const keep={form,color,seed,fx,fy,scale,tilt};let parts=[],y=0,maxW=0;
+ for(let f=0;f<4;f++){const s=setSlots[f]||{color,seed,fx,fy,scale,tilt};color=s.color;seed=s.seed;fx=s.fx;fy=s.fy;scale=s.scale;tilt=s.tilt;
+  parts.push('<g transform="translate(0 '+y+')">'+artSVG(f,s.color,true).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')+'</g>');y+=dims[f][1]+40;maxW=Math.max(maxW,dims[f][0])}
+ Object.assign({},{});
+ form=keep.form;color=keep.color;seed=keep.seed;fx=keep.fx;fy=keep.fy;scale=keep.scale;tilt=keep.tilt;
+ const sheet='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+maxW+' '+(y-40)+'" width="'+maxW+'" height="'+(y-40)+'">'+parts.join('')+'</svg>';
+ download(new Blob([sheet],{type:'image/svg+xml'}),'RAPP-full-set-'+inks[color]+'.svg');design();toast('Set closed · full sheet saved')};
+$('save').onclick=()=>download(new Blob([svg],{type:'image/svg+xml'}),'RAPP-'+names[form].replace(' ','-')+'-'+inks[color]+'.svg');
+$('savepng').onclick=()=>{const img=new Image(),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+ img.onload=()=>{const c=document.createElement('canvas');c.width=dims[form][0]*2;c.height=dims[form][1]*2;const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(b=>download(b,'RAPP-'+names[form].replace(' ','-')+'-'+inks[color]+'.png'))};img.src=url};
+function buildPrint(){
+ const keep={form,color,seed,fx,fy,scale,tilt};let blocks='';
+ for(let f=0;f<4;f++){const s=setSlots[f]||{color,seed,fx,fy,scale,tilt};color=s.color;seed=s.seed;fx=s.fx;fy=s.fy;scale=s.scale;tilt=s.tilt;
+  blocks+='<div class="ps-art">'+artSVG(f,s.color,true)+'<div class="ps-cap"><span>RAPP · '+names[f]+' · '+inks[s.color]+'</span><span>dashed = cut guide · corners = registration</span></div></div>'}
+ form=keep.form;color=keep.color;seed=keep.seed;fx=keep.fx;fy=keep.fy;scale=keep.scale;tilt=keep.tilt;
+ $('printsheet').innerHTML='<h1>RAPP</h1><p class="ps-sub">Peacock at sunrise · Sonoma Ranch Style · print sheet</p>'+
+ '<div class="ps-ruler"></div><p class="ps-note">Ruler ticks are 10&nbsp;mm apart at 100% — check against a real ruler before cutting; if it is off, fix printer scaling, not the artwork.</p>'+
+ '<div class="ps-sw">'+sets[color].map(v=>'<div><i style="background:'+v+'"></i>'+v+'</div>').join('')+'</div>'+blocks+
+ '<p class="ps-note">Fit each piece to a measured template for your exact model before cutting. Keep wheels, buttons, seams and sensors clear. Sleeve panel: allow for seams and stretch.</p>';
+}
+$('printbtn').onclick=()=>{buildPrint();window.print()};
+document.addEventListener('keydown',e=>{
+ if(e.target.matches&&e.target.matches('input,textarea'))return;
+ const k=e.key.toLowerCase();
+ if(k>='1'&&k<='4'){form=+k-1;design()}
+ else if('qwer'.includes(k)){color='qwer'.indexOf(k);design()}
+ else if(k==='s')$('shuffle').click();
+ else if(k==='p'){e.preventDefault();$('printbtn').click()}
+});
+(function(){const m=location.hash.match(/^#(\d)\.(\d)\.(\d+)\.(\d+)\.(\d+)\.(\d+)\.(-?\d+)$/);
+ if(m){form=Math.min(3,+m[1]);color=Math.min(3,+m[2]);seed=+m[3];fx=+m[4]/100;fy=+m[5]/100;scale=+m[6]/100;tilt=+m[7];$('scale').value=scale*100;$('tilt').value=tilt}})();
+design();
+</script></body></html>

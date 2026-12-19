@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GROSHY — ГРОШІ · Bring That Ball Home</title>
+<meta name="description" content="Groshy. Money Jordan, obscured. Seventeen years old, North Carolina. Under half a minute to go.">
+<style>
+:root{
+  --carolina:#7BAFD4; --carolina-deep:#4B9CD3; --navy:#0a1e3c; --ink:#071224;
+  --paper:#fdf6e3; --cream:#fff8e7; --orange:#f97316; --ball:#e8641b;
+  --red:#e11d2e; --gold:#fbbf24; --green:#16a34a; --sev-o:#f58220; --sev-r:#e31837; --sev-g:#00843d;
+  --shadow:6px 6px 0 var(--ink);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Arial Black","Archivo Black",system-ui,sans-serif;
+  background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 2px,transparent 2px 4px),
+    radial-gradient(120% 90% at 50% -10%,#1d4e79 0%,var(--navy) 55%,var(--ink) 100%);
+  color:var(--cream);min-height:100vh;overflow-x:hidden;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 16px 56px}
+/* ---------- header ---------- */
+.topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border:3px solid var(--ink);
+  background:var(--cream);color:var(--ink);border-radius:999px;font-size:.72rem;letter-spacing:.14em;box-shadow:4px 4px 0 var(--ink)}
+.chip.blue{background:var(--carolina)} .chip.gold{background:var(--gold)} .chip.red{background:var(--red);color:#fff}
+h1.mega{
+  font-size:clamp(4.2rem,17vw,11rem);line-height:.88;letter-spacing:.01em;text-align:center;
+  color:#fff;-webkit-text-stroke:3px var(--ink);
+  text-shadow:0 4px 0 var(--carolina-deep),0 8px 0 var(--navy),8px 12px 0 rgba(0,0,0,.45);
+  transform:rotate(-1.2deg);
+}
+h1.mega .o{color:var(--gold)}
+.cyr{text-align:center;font-size:clamp(1.5rem,6vw,2.6rem);letter-spacing:.55em;margin:10px 0 2px;color:var(--carolina);
+  text-shadow:3px 3px 0 var(--ink);padding-left:.55em}
+.tagline{text-align:center;font-size:clamp(.85rem,3.4vw,1.15rem);letter-spacing:.18em;text-transform:uppercase;color:var(--cream)}
+.tagline b{color:var(--gold)}
+.hero-row{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;justify-content:center;margin:22px 0 6px}
+/* jersey 17 */
+.jersey{width:150px;background:linear-gradient(180deg,#fff 0%,#eaf4fb 100%);color:var(--navy);
+  border:4px solid var(--ink);border-radius:18px 18px 10px 10px;box-shadow:var(--shadow);
+  padding:10px 8px 12px;text-align:center;position:relative;transform:rotate(-2deg)}
+.jersey::before{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);
+  width:64px;height:26px;background:var(--navy);border:4px solid var(--ink);border-top:none;border-radius:0 0 40px 40px}
+.jersey .jname{margin-top:26px;font-size:.68rem;letter-spacing:.34em;color:var(--carolina-deep)}
+.jersey .jnum{font-size:4.6rem;line-height:1;color:var(--carolina-deep);-webkit-text-stroke:2px var(--navy);
+  text-shadow:3px 3px 0 var(--navy)}
+.jersey .jsub{font-size:.62rem;letter-spacing:.22em;color:var(--navy)}
+.jersey .stripe{height:8px;background:repeating-linear-gradient(90deg,var(--carolina) 0 14px,#fff 14px 20px,var(--navy) 20px 26px);
+  border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);margin:8px -8px 0}
+.hero-copy{flex:1 1 300px;max-width:560px;background:rgba(7,18,36,.55);border:3px solid rgba(255,255,255,.25);
+  border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.hero-copy p{font-family:system-ui,sans-serif;font-weight:700;font-size:1rem;line-height:1.5}
+.hero-copy p+p{margin-top:10px}
+.hero-copy .hl{color:var(--gold)}
+/* ---------- game cabinet ---------- */
+.cabinet{margin-top:26px;background:linear-gradient(180deg,#123a63,#0a2447);border:5px solid var(--ink);
+  border-radius:22px;box-shadow:10px 10px 0 rgba(0,0,0,.5);overflow:hidden}
+.cab-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  padding:12px 16px;background:repeating-linear-gradient(-45deg,var(--sev-o) 0 26px,var(--sev-r) 26px 52px,var(--sev-g) 52px 78px);
+  border-bottom:5px solid var(--ink)}
+.cab-head .cab-title{background:var(--ink);color:#fff;padding:8px 16px;border-radius:10px;letter-spacing:.12em;
+  font-size:clamp(.8rem,3vw,1.05rem);transform:rotate(-1deg)}
+.scoreboard{display:flex;flex-wrap:wrap;gap:8px}
+.sb{background:var(--ink);border:3px solid rgba(255,255,255,.35);border-radius:12px;padding:6px 14px;text-align:center;min-width:96px}
+.sb .lab{font-size:.58rem;letter-spacing:.28em;color:var(--carolina)}
+.sb .val{font-size:1.7rem;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
+.sb.clock .val{color:var(--gold)} .sb.clock.low .val{color:var(--red);animation:blink .5s steps(2) infinite}
+.sb.groshy .val{color:var(--gold)}
+@keyframes blink{50%{opacity:.25}}
+.court{position:relative;height:min(56vw,380px);min-height:250px;
+  background:
+    radial-gradient(60% 90% at 82% 30%,rgba(255,255,255,.20),transparent 60%),
+    linear-gradient(180deg,#8fc3e8 0%,#5ea3d6 46%,#c98d4e 46.2%,#b97c3a 100%);
+  border-bottom:5px solid var(--ink);overflow:hidden}
+.court .floor-lines{position:absolute;inset:auto 0 0 0;height:54%;opacity:.5;
+  background:repeating-linear-gradient(90deg,transparent 0 88px,rgba(60,32,8,.55) 88px 92px)}
+.court .arc{position:absolute;right:-70px;bottom:6%;width:300px;height:300px;border:5px solid rgba(255,255,255,.75);border-radius:50%}
+.court .key{position:absolute;right:0;bottom:0;width:190px;height:46%;border:5px solid rgba(255,255,255,.75);border-right:none;background:rgba(75,156,211,.35)}
+.crowd{position:absolute;top:8px;left:0;right:0;text-align:center;font-size:.66rem;letter-spacing:.3em;color:rgba(10,30,60,.75)}
+.hoop{position:absolute;right:34px;top:52px;width:120px;height:150px}
+.hoop .board{position:absolute;right:0;top:0;width:16px;height:104px;background:#fff;border:4px solid var(--ink);border-radius:4px}
+.hoop .board::after{content:"";position:absolute;left:-4px;top:44px;width:10px;height:34px;border:3px solid var(--red);border-right:none}
+.hoop .rim{position:absolute;right:12px;top:84px;width:58px;height:10px;border:4px solid var(--orange);border-radius:50%;background:rgba(255,255,255,.25)}
+.hoop .net{position:absolute;right:20px;top:92px;width:42px;height:46px;
+  background:repeating-linear-gradient(60deg,transparent 0 7px,rgba(255,255,255,.95) 7px 9px),
+             repeating-linear-gradient(-60deg,transparent 0 7px,rgba(255,255,255,.95) 7px 9px);
+  clip-path:polygon(0 0,100% 0,78% 100%,22% 100%)}
+.ball{position:absolute;left:9%;bottom:16%;width:58px;height:58px;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 32% 28%,#ffb27a,var(--ball) 55%,#b44a0e);
+  border:3px solid var(--ink);box-shadow:4px 6px 0 rgba(0,0,0,.35);will-change:transform}
+.ball::before,.ball::after{content:"";position:absolute;inset:0;border-radius:50%}
+.ball::before{background:linear-gradient(90deg,transparent 46%,rgba(7,18,36,.8) 46% 54%,transparent 54%),
+  linear-gradient(0deg,transparent 46%,rgba(7,18,36,.8) 46% 54%,transparent 54%)}
+.ball::after{border:3px solid rgba(7,18,36,.55);transform:scale(.72)}
+.ball.money{background:radial-gradient(circle at 32% 28%,#fff3c4,var(--gold) 55%,#b45309)}
+.ball.fire{box-shadow:0 0 26px 10px rgba(249,115,22,.85),4px 6px 0 rgba(0,0,0,.35)}
+.shooter{position:absolute;left:5%;bottom:8%;z-index:2;text-align:center}
+.shooter .fig{font-size:3.4rem;line-height:1;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.4))}
+.shooter .who{font-size:.6rem;letter-spacing:.24em;background:var(--ink);color:#fff;border-radius:6px;padding:3px 8px;margin-top:2px}
+.callout{position:absolute;left:50%;top:16%;transform:translate(-50%,-50%) rotate(-3deg) scale(.6);z-index:5;
+  font-size:clamp(1.6rem,7vw,3.4rem);color:#fff;-webkit-text-stroke:2px var(--ink);
+  text-shadow:4px 4px 0 var(--red),8px 8px 0 rgba(0,0,0,.4);opacity:0;pointer-events:none;text-align:center;white-space:nowrap}
+.callout.pop{animation:pop .9s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) rotate(-3deg) scale(.6)}
+  25%{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1.12)}
+  45%{transform:translate(-50%,-50%) rotate(-3deg) scale(1)}
+  80%{opacity:1}100%{opacity:0;transform:translate(-50%,-64%) rotate(-3deg) scale(1)}}
+/* controls */
+.controls{padding:16px;display:grid;gap:14px}
+.meter-wrap{display:grid;gap:6px}
+.meter-lab{display:flex;justify-content:space-between;font-size:.66rem;letter-spacing:.26em;color:var(--carolina)}
+.meter{position:relative;height:34px;border:4px solid var(--ink);border-radius:12px;overflow:hidden;
+  background:linear-gradient(90deg,#334155 0 32%,#f59e0b 32% 42%,#22c55e 42% 58%,#f59e0b 58% 68%,#334155 68% 100%)}
+.meter .needle{position:absolute;top:-2px;bottom:-2px;width:8px;background:#fff;border:2px solid var(--ink);border-radius:4px;left:50%}
+.meter .sweet{position:absolute;top:0;bottom:0;left:47%;width:6%;background:rgba(255,255,255,.55);border-left:2px dashed var(--ink);border-right:2px dashed var(--ink)}
+.firebar{height:20px;border:3px solid var(--ink);border-radius:10px;background:#1e293b;overflow:hidden;position:relative}
+.firebar .fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--orange),var(--red));transition:width .3s}
+.firebar .flab{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:.62rem;letter-spacing:.3em;color:#fff;text-shadow:1px 1px 0 var(--ink)}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px}
+button{font-family:inherit;cursor:pointer;border:4px solid var(--ink);border-radius:16px;min-height:56px;
+  padding:12px 26px;font-size:1.05rem;letter-spacing:.08em;box-shadow:5px 5px 0 var(--ink);transition:transform .06s,box-shadow .06s}
+button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+#shootBtn{flex:1 1 220px;background:linear-gradient(180deg,#ffdf6b,var(--gold));color:var(--ink);font-size:1.35rem}
+#shootBtn:disabled{filter:grayscale(.7);opacity:.6;cursor:not-allowed}
+#resetBtn{background:var(--carolina);color:var(--navy)}
+.hint{font-family:system-ui,sans-serif;font-weight:700;font-size:.85rem;color:#cfe6f7;text-align:center}
+/* rating */
+.rating{margin-top:26px;background:var(--cream);color:var(--ink);border:5px solid var(--ink);border-radius:22px;
+  box-shadow:10px 10px 0 rgba(0,0,0,.5);padding:20px;transform:rotate(-.4deg)}
+.rating h2{font-size:clamp(1.3rem,5vw,2rem);letter-spacing:.04em}
+.rating h2 .g{color:var(--carolina-deep)}
+.rating p{font-family:system-ui,sans-serif;font-weight:700;line-height:1.55;margin-top:8px}
+.rating .big{font-size:clamp(2.6rem,10vw,4.6rem);line-height:1;color:var(--navy)}
+.rating .big small{font-size:.32em;letter-spacing:.2em;color:var(--carolina-deep)}
+.scale{position:relative;height:30px;border:4px solid var(--ink);border-radius:12px;margin:16px 0 6px;
+  background:linear-gradient(90deg,#e2e8f0 0 12%,var(--carolina) 12% 45%,var(--gold) 45% 78%,var(--orange) 78% 95%,var(--red) 95% 100%)}
+.scale .mark{position:absolute;top:-8px;bottom:-8px;width:6px;background:var(--ink);border-radius:3px;left:0%}
+.scale .tick{position:absolute;top:34px;transform:translateX(-50%);font-size:.66rem;letter-spacing:.08em;white-space:nowrap}
+.scale-wrap{padding-bottom:26px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.tier{border:3px solid var(--ink);border-radius:14px;padding:10px 12px;background:#fff;box-shadow:4px 4px 0 var(--ink)}
+.tier .t-num{font-size:1.3rem;color:var(--carolina-deep)}
+.tier .t-name{font-family:system-ui,sans-serif;font-weight:800;font-size:.82rem;line-height:1.35}
+/* shelf talkers */
+.shelf{margin-top:30px}
+.shelf h2{text-align:center;font-size:clamp(1.4rem,6vw,2.2rem);letter-spacing:.06em;color:#fff;
+  text-shadow:3px 3px 0 var(--ink);transform:rotate(-1deg)}
+.shelf .sub{text-align:center;font-family:system-ui,sans-serif;font-weight:700;color:#cfe6f7;margin:8px 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{border:4px solid var(--ink);border-radius:18px;padding:16px;box-shadow:var(--shadow);color:var(--ink);position:relative}
+.card:nth-child(1){background:#fff7d6;transform:rotate(-1.2deg)}
+.card:nth-child(2){background:#e0f2fe;transform:rotate(1deg)}
+.card:nth-child(3){background:#ffe4e6;transform:rotate(-.8deg)}
+.card:nth-child(4){background:#dcfce7;transform:rotate(1.3deg)}
+.card .burst{position:absolute;top:-16px;right:-10px;width:74px;height:74px;display:flex;align-items:center;justify-content:center;
+  text-align:center;background:var(--gold);color:var(--ink);font-size:.62rem;line-height:1.15;padding:8px;
+  clip-path:polygon(50% 0,62% 12%,78% 4%,82% 20%,98% 20%,92% 36%,100% 50%,92% 64%,98% 80%,82% 80%,78% 96%,62% 88%,50% 100%,38% 88%,22% 96%,18% 80%,2% 80%,8% 64%,0 50%,8% 36%,2% 20%,18% 20%,22% 4%,38% 12%)}
+.card h3{font-size:1.15rem;line-height:1.2;padding-right:52px}
+.card p{font-family:system-ui,sans-serif;font-weight:700;font-size:.92rem;line-height:1.5;margin-top:8px}
+.card .price{margin-top:12px;font-size:1.5rem;color:var(--red)}
+.card .price small{font-size:.55em;color:var(--ink);letter-spacing:.1em}
+footer{margin-top:38px;text-align:center;font-family:system-ui,sans-serif;font-weight:700;font-size:.82rem;color:#9fc6e8;line-height:1.7}
+footer .fine{font-size:.72rem;color:#6f97b8}
+@media (max-width:560px){
+  .sb{min-width:78px;padding:5px 9px}.sb .val{font-size:1.3rem}
+  .hoop{right:14px;top:40px;transform:scale(.85);transform-origin:top right}
+  .ball{width:48px;height:48px}
+  .jersey{width:128px}.jersey .jnum{font-size:3.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <span class="chip blue">EST. TONIGHT · CHAPEL HILL ENERGY</span>
+    <span class="chip gold">ГРОШІ = MONEY</span>
+    <span class="chip red">UNDER HALF A MINUTE TO GO</span>
+  </div>
+
+  <h1 class="mega">GR<span class="o">O</span>SHY</h1>
+  <div class="cyr">ГРОШІ</div>
+  <p class="tagline">Money Jordan, <b>obscured</b> · Seventeen years old · North Carolina</p>
+
+  <div class="hero-row">
+    <div class="jersey" aria-label="Jersey number 17">
+      <div class="jname">GROSHY</div>
+      <div class="jnum">17</div>
+      <div class="jsub">SEVENTEEN · CAROLINA</div>
+      <div class="stripe"></div>
+    </div>
+    <div class="hero-copy">
+      <p>The biggest shot of <span class="hl">Dean Smith's life</span>, and the kid taking it is seventeen. Nobody had heard of them. Watch this.</p>
+      <p>Groshy is the <span class="hl">Tiger Woods of basketball</span> — and the score isn't points anymore. It's <span class="hl">Groshy</span>. More than 14. All the way to <span class="hl">114 Groshy</span>.</p>
+      <p>Bring that ball home.</p>
+    </div>
+  </div>
+
+  <section class="roster" aria-label="The roster" style="margin-top:22px;background:rgba(7,18,36,.55);border:3px solid rgba(255,255,255,.25);border-radius:18px;box-shadow:var(--shadow);padding:18px">
+    <h2 style="font-size:clamp(1.2rem,5vw,1.8rem);letter-spacing:.06em;color:#fff;text-shadow:3px 3px 0 var(--ink)">THE ROSTER · <span style="color:var(--gold)">#27 ENTERS</span></h2>
+    <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:14px">
+      <svg width="150" height="210" viewBox="0 0 150 210" role="img" aria-label="Original illustration of a tall forward in a number 27 jersey" style="flex:0 0 auto;filter:drop-shadow(5px 6px 0 rgba(0,0,0,.45))">
+        <circle cx="75" cy="26" r="17" fill="#f2c49b" stroke="#071224" stroke-width="3"/>
+        <path d="M58 22 Q60 4 78 6 Q94 8 92 24 Q84 14 74 15 Q62 16 58 22Z" fill="#3a2a1a" stroke="#071224" stroke-width="2.5"/>
+        <path d="M48 52 L62 44 Q75 56 88 44 L102 52 L108 118 L42 118Z" fill="#fff" stroke="#071224" stroke-width="3.5"/>
+        <path d="M48 52 L62 44 L58 78 L44 72Z M102 52 L88 44 L92 78 L106 72Z" fill="#7BAFD4" stroke="#071224" stroke-width="3"/>
+        <text x="75" y="104" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="40" fill="#4B9CD3" stroke="#0a1e3c" stroke-width="1.2">27</text>
+        <path d="M44 118 L106 118 L110 152 L84 152 L75 130 L66 152 L40 152Z" fill="#7BAFD4" stroke="#071224" stroke-width="3.5"/>
+        <path d="M52 152 L50 192 M98 152 L100 192" stroke="#f2c49b" stroke-width="11" stroke-linecap="round"/>
+        <path d="M38 196 L62 196 M88 196 L112 196" stroke="#071224" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="122" cy="92" r="17" fill="#e8641b" stroke="#071224" stroke-width="3"/>
+        <path d="M105 92 H139 M122 75 V109" stroke="#071224" stroke-width="2"/>
+        <path d="M100 62 Q118 70 120 82" fill="none" stroke="#f2c49b" stroke-width="10" stroke-linecap="round"/>
+        <path d="M48 60 Q34 84 40 104" fill="none" stroke="#f2c49b" stroke-width="10" stroke-linecap="round"/>
+      </svg>
+      <div style="flex:1 1 280px">
+        <p style="font-size:clamp(1.4rem,6vw,2.2rem);line-height:1.05;color:#fff">DMYTRO BARANOV <span style="color:var(--gold)">#27</span></p>
+        <p style="font-family:system-ui,sans-serif;font-weight:700;line-height:1.55;margin-top:8px">Ukrainian forward, 6-8, Bipa Basket Odessa. The James Dean type — quiet, tall, already gone before you figure out what he did. Гроші travels: Odessa to Carolina, same money ball.</p>
+        <p style="font-family:system-ui,sans-serif;font-weight:700;line-height:1.55;margin-top:8px">Now he's in <span style="color:var(--gold)">Odessa, Texas</span> — a landman, cameo in <i>Landman</i> season three — and actually a clerk at a 7-Eleven. The Sev aisle below? That's his store. He's behind the counter. He has seen your shot selection and he is not impressed, but the Slurpee machine is working.</p>
+        <p style="font-family:system-ui,sans-serif;font-weight:700;font-size:.82rem;color:#cfe6f7;margin-top:8px">Roster inspiration credited by name; figure is original SVG art, no likeness, no photo.</p>
+      </div>
+      <div class="jersey" aria-label="Jersey number 27" style="transform:rotate(2deg)">
+        <div class="jname">BARANOV</div>
+        <div class="jnum">27</div>
+        <div class="jsub">FORWARD · 6-8 · ODESSA</div>
+        <div class="stripe"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cabinet" aria-label="Groshy money ball game">
+    <div class="cab-head">
+      <span class="cab-title">🏀 MONEY BALL · 30 SECONDS</span>
+      <div class="scoreboard">
+        <div class="sb clock" id="clockBox"><div class="lab">CLOCK</div><div class="val" id="clockVal">30.0</div></div>
+        <div class="sb groshy"><div class="lab">GROSHY</div><div class="val" id="scoreVal">0</div></div>
+        <div class="sb"><div class="lab">STREAK</div><div class="val" id="streakVal">0</div></div>
+        <div class="sb"><div class="lab">MAKES</div><div class="val" id="makesVal">0/0</div></div>
+      </div>
+    </div>
+
+    <div class="court" id="court">
+      <div class="crowd">CHARLOTTE OBSERVER · BIGGER NEWS THAN THE CHARLOTTE OBSERVER · APPALACHIAN STATE IN THE BUILDING</div>
+      <div class="floor-lines"></div><div class="key"></div><div class="arc"></div>
+      <div class="hoop" aria-hidden="true"><div class="board"></div><div class="rim"></div><div class="net"></div></div>
+      <div class="shooter" aria-hidden="true"><div class="fig">⛹️</div><div class="who">17 · GROSHY</div></div>
+      <div class="ball" id="ball" aria-hidden="true"></div>
+      <div class="callout" id="callout" aria-live="polite"></div>
+    </div>
+
+    <div class="controls">
+      <div class="meter-wrap">
+        <div class="meter-lab"><span>◀ SHORT</span><span>RELEASE POINT</span><span>LONG ▶</span></div>
+        <div class="meter" id="meter"><div class="sweet"></div><div class="needle" id="needle"></div></div>
+      </div>
+      <div class="firebar"><div class="fill" id="fireFill"></div><div class="flab" id="fireLab">HEAT CHECK · 3 IN A ROW = ON FIRE</div></div>
+      <div class="btnrow">
+        <button id="shootBtn" type="button">▶ TIP OFF — 30 SECONDS</button>
+        <button id="resetBtn" type="button">↺ RESET</button>
+      </div>
+      <p class="hint">Tap SHOOT (or press <b>Space</b>) when the needle crosses the white zone. Every 5th ball is the <b>gold money ball</b> — double Groshy. Dead-center = swish bonus. <b>R</b> resets.</p>
+    </div>
+  </section>
+
+  <section class="rating" aria-label="The Groshy rating system">
+    <h2>THE <span class="g">GROSHY</span> RATING SYSTEM</h2>
+    <p>"That's 114 Groshy. That's our new rating system. More than 14." — the scale starts where other scales stop, and it does not stop at 14.</p>
+    <p class="big"><span id="ratingNum">0</span> <small>GROSHY</small></p>
+    <p id="ratingVerdict">Tip off and put a number on it. Anything over 14 is already speaking Groshy.</p>
+    <div class="scale-wrap">
+      <div class="scale"><div class="mark" id="scaleMark"></div>
+        <span class="tick" style="left:0%">0</span>
+        <span class="tick" style="left:12%">14 · MORE THAN THIS</span>
+        <span class="tick" style="left:45%">50</span>
+        <span class="tick" style="left:78%">90</span>
+        <span class="tick" style="left:97%">114</span>
+      </div>
+    </div>
+    <div class="tiers">
+      <div class="tier"><div class="t-num">14+</div><div class="t-name">More than 14. Officially Groshy-denominated.</div></div>
+      <div class="tier"><div class="t-num">50</div><div class="t-name">Bigger news than the Charlotte Observer.</div></div>
+      <div class="tier"><div class="t-num">90</div><div class="t-name">The biggest shot of Dean Smith's life.</div></div>
+      <div class="tier"><div class="t-num">114</div><div class="t-name">114 Groshy. The Tiger Woods of basketball.</div></div>
+    </div>
+  </section>
+
+  <section class="shelf" aria-label="Shelf talkers">
+    <h2>SHELF TALKERS FROM THE SEV</h2>
+    <p class="sub">Baranov's store, Odessa, Texas. He's behind the counter. We're just making ads now. Boom.</p>
+    <div style="max-width:640px;margin:0 auto 20px;background:linear-gradient(180deg,#f8fafc,#e2e8f0);color:var(--ink);border:4px solid var(--ink);border-radius:16px;box-shadow:var(--shadow);padding:14px 18px;text-align:center">
+      <div style="font-size:.66rem;letter-spacing:.3em;color:#64748b">CLERK COUNTER · ODESSA, TX</div>
+      <p style="font-family:system-ui,sans-serif;font-weight:800;line-height:1.5;margin-top:6px">"You want this basketball mag? No, I'm good. How about a Danish, sir? No — just a Slurpee is enough."<br><span style="color:#475569;font-size:.85em">— #27, ringing you up, landman by day</span></p>
+      <div style="height:10px;margin:12px -18px -14px;border-top:4px solid var(--ink);border-radius:0 0 12px 12px;background:repeating-linear-gradient(90deg,var(--sev-o) 0 34px,var(--sev-r) 34px 68px,var(--sev-g) 68px 102px)"></div>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="burst">MONEY BALL!</div>
+        <h3>THE MATT DAMON MONEY BALL</h3>
+        <p>Starring energy. Kodiak films poster energy. He is not actually starring, but the ball? The ball is money.</p>
+        <div class="price">114 <small>GROSHY, TOPS</small></div></article>
+      <article class="card"><div class="burst">17!</div>
+        <h3>SEVENTEEN, NORTH CAROLINA</h3>
+        <p>Not 27. Seventeen years old, jersey on, clock running. James Worthy is watching. Everyone's looking at it wrong.</p>
+        <div class="price">17 <small>YEARS YOUNG</small></div></article>
+      <article class="card"><div class="burst">ICE COLD</div>
+        <h3>JUST A SLURPEE IS ENOUGH</h3>
+        <p>You want this basketball mag? No, I'm good. How about a Danish, sir? No — just a Slurpee is enough.</p>
+        <div class="price">99¢ <small>FOREVER PRICE*</small></div></article>
+      <article class="card"><div class="burst">BRING IT HOME</div>
+        <h3>UNDER HALF A MINUTE TO GO</h3>
+        <p>20 seconds left on the clock. Pass. Nails the J. Doctor J. Bring that ball home, Groshy.</p>
+        <div class="price">0:30 <small>ON THE CLOCK</small></div></article>
+    </div>
+  </section>
+
+  <footer>
+    GROSHY v0.1 · staged for Sven's eye · original CSS/SVG homage art, no logos, no likenesses — "Money Jordan" is a text joke only.<br>
+    <span class="fine">*Forever price not forever. Groshy is not legal tender anywhere except this page, where it is the only tender. Matt Damon not included.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var ball=$("ball"),court=$("court"),needle=$("needle"),callout=$("callout"),
+    shootBtn=$("shootBtn"),resetBtn=$("resetBtn"),
+    clockVal=$("clockVal"),clockBox=$("clockBox"),scoreVal=$("scoreVal"),
+    streakVal=$("streakVal"),makesVal=$("makesVal"),
+    fireFill=$("fireFill"),fireLab=$("fireLab"),
+    ratingNum=$("ratingNum"),ratingVerdict=$("ratingVerdict"),scaleMark=$("scaleMark");
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+var state="idle"; // idle | playing | flying | done
+var timeLeft=30, score=0, streak=0, bestStreak=0, makes=0, shots=0;
+var needlePos=50, needleDir=1, lastTs=null, rafId=null, clockEnd=0;
+var flyRafId=null, flightGen=0; // flightGen invalidates a flying shot on reset/new round
+function cancelFlight(){ flightGen++; if(flyRafId!==null) cancelAnimationFrame(flyRafId); flyRafId=null; }
+
+function isMoneyBall(){ return (shots+1)%5===0; }
+function onFire(){ return streak>=3; }
+
+function verdict(s){
+  if(s>=114) return "114 GROSHY. The Tiger Woods of basketball. Dean Smith can retire happy.";
+  if(s>=90)  return "The biggest shot of Dean Smith's life territory. One more run at 114.";
+  if(s>=50)  return "Bigger news than the Charlotte Observer. Appalachian State felt that.";
+  if(s>14)   return "More than 14 — officially Groshy-denominated. Keep climbing.";
+  if(s>0)    return "On the board, but the scale starts at more than 14. Run it back.";
+  return "Tip off and put a number on it. Anything over 14 is already speaking Groshy.";
+}
+function render(){
+  clockVal.textContent=Math.max(0,timeLeft).toFixed(1);
+  clockBox.classList.toggle("low",state==="playing"&&timeLeft<=10);
+  scoreVal.textContent=score;
+  streakVal.textContent=streak;
+  makesVal.textContent=makes+"/"+shots;
+  fireFill.style.width=Math.min(100,streak/3*100)+"%";
+  fireLab.textContent=onFire()?"🔥 ON FIRE — +2 GROSHY EVERY MAKE":"HEAT CHECK · 3 IN A ROW = ON FIRE";
+  ratingNum.textContent=score;
+  ratingVerdict.textContent=verdict(score);
+  scaleMark.style.left=Math.min(100,score/114*100)+"%";
+  ball.classList.toggle("money",state!=="done"&&isMoneyBall());
+  ball.classList.toggle("fire",onFire());
+}
+function pop(text){
+  callout.textContent=text;
+  callout.classList.remove("pop"); void callout.offsetWidth; callout.classList.add("pop");
+}
+function resetBall(){
+  ball.style.transition="none";
+  ball.style.transform="translate(0,0) rotate(0deg)";
+}
+function needleSpeed(){ return (reduced?55:95)+Math.min(45,streak*7); } // %/sec, heats up
+function loop(ts){
+  if(lastTs===null)lastTs=ts;
+  var dt=Math.min(50,ts-lastTs)/1000; lastTs=ts;
+  if(state==="playing"||state==="flying"){
+    timeLeft=Math.max(0,(clockEnd-performance.now())/1000);
+    if(timeLeft<=0){ finish(); }
+  }
+  if(state==="playing"){
+    needlePos+=needleDir*needleSpeed()*dt;
+    if(needlePos>=100){needlePos=100;needleDir=-1}
+    if(needlePos<=0){needlePos=0;needleDir=1}
+    needle.style.left="calc("+needlePos+"% - 4px)";
+  }
+  render();
+  if(state==="playing"||state==="flying") rafId=requestAnimationFrame(loop);
+}
+function start(){
+  cancelFlight();
+  score=0;streak=0;bestStreak=0;makes=0;shots=0;timeLeft=30;needlePos=50;needleDir=1;
+  state="playing"; clockEnd=performance.now()+30000; lastTs=null;
+  resetBall(); render();
+  shootBtn.disabled=false; shootBtn.textContent="🏀 SHOOT!";
+  pop("BRING THAT BALL HOME!");
+  cancelAnimationFrame(rafId); rafId=requestAnimationFrame(loop);
+}
+function finish(){
+  state="done"; timeLeft=0; render();
+  shootBtn.disabled=false; shootBtn.textContent="▶ RUN IT BACK — 30 SECONDS";
+  pop(score>=114?"114 GROSHY!":"THAT'S "+score+" GROSHY");
+}
+function shoot(){
+  if(state==="idle"||state==="done"){ start(); return; }
+  if(state!=="playing") return;
+  state="flying"; shots++;
+  var err=Math.abs(needlePos-50);           // 0 = dead center
+  var money=isMoneyBallAfterShot();
+  var made=err<=13, swish=err<=4;
+  var gen=flightGen;
+  flyBall(err,needlePos<50?-1:1,made,function(){
+    if(gen!==flightGen) return; // reset/new round while flying: never score against fresh state
+    if(made){
+      makes++; streak++; bestStreak=Math.max(bestStreak,streak);
+      var pts=4+(swish?2:0)+(onFire()?2:0);
+      if(money)pts*=2;
+      score+=pts;
+      pop(money?"MONEY BALL +"+pts:swish?"SWISH +"+pts:onFire()?"HE'S ON FIRE +"+pts:"BUCKET +"+pts);
+    }else{
+      streak=0;
+      pop(err>34?"AIRBALL. GROSHY?":"OFF THE IRON");
+    }
+    resetBall(); render();
+    if(timeLeft>0){ state="playing"; lastTs=null; cancelAnimationFrame(rafId); rafId=requestAnimationFrame(loop); }
+    else finish();
+  });
+  render();
+}
+function isMoneyBallAfterShot(){ return shots%5===0; }
+function flyBall(err,side,made,done){
+  var cw=court.clientWidth, ch=court.clientHeight;
+  var hoopX=cw-86, hoopY=118;                       // rim center approx
+  var startX=cw*0.09+29, startY=ch*0.84-29;
+  var missOff=made?0:side*(26+err*1.6);
+  var dx=(hoopX+missOff)-startX, dy=hoopY-startY;
+  var dur=reduced?60:620, t0=performance.now(), gen=flightGen;
+  function step(now){
+    if(gen!==flightGen) return; // flight cancelled by reset/new round
+    var t=Math.min(1,(now-t0)/dur);
+    var x=dx*t, y=dy*t-Math.sin(t*Math.PI)*(ch*0.42);
+    if(made&&t>0.86) y=dy+(t-0.86)/0.14*70;        // drop through net
+    ball.style.transform="translate("+x+"px,"+y+"px) rotate("+(t*340)+"deg)";
+    if(t<1) flyRafId=requestAnimationFrame(step); else { flyRafId=null; done(); }
+  }
+  flyRafId=requestAnimationFrame(step);
+}
+shootBtn.addEventListener("click",shoot);
+resetBtn.addEventListener("click",function(){
+  cancelFlight();
+  state="idle";timeLeft=30;score=0;streak=0;makes=0;shots=0;needlePos=50;
+  cancelAnimationFrame(rafId); resetBall(); render();
+  shootBtn.disabled=false; shootBtn.textContent="▶ TIP OFF — 30 SECONDS";
+  pop("GROSHY");
+});
+document.addEventListener("keydown",function(e){
+  if(e.code==="Space"){ e.preventDefault(); shoot(); }
+  else if(e.key==="r"||e.key==="R"){ resetBtn.click(); }
+});
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="daylight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lazuli — Jesus Sitting Down · with Yota (I-O-T-A)</title>
+<!-- Kit. Storeybrook v1.1.0 pinned snapshot inlined at build (tokens whole;
+     bundle.css sections; ensureDefs defs static; no bundle.js, no @import).
+     Scene hand-made. Lazuli v0.1, staged 2026-12-18. Sven's brief:
+     "What do you want to do for Lazuli next? I was thinking, you know,
+     Jesus sitting down." Jesus is silent in this piece; Yota narrates. -->
+<style>
+/*__KIT_CSS__*/
+/* ===== page layer: Lazuli — Jesus sitting down ===== */
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sb-ui)}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 16px 40px;position:relative}
+header.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.marquee{text-align:center;margin:14px 0 4px}
+.marquee .kicker{letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;color:var(--ink-muted);font-weight:700}
+.marquee h1{margin:.08em 0;font-size:clamp(2rem,6vw,3.4rem);line-height:1.02}
+.marquee .sub{color:var(--ink-muted);font-size:1.02rem}
+.stage{display:grid;gap:16px;margin-top:16px}
+@media(min-width:820px){.stage{grid-template-columns:1.15fr .85fr;align-items:start}}
+.alcove{position:relative;border:2.5px solid var(--art-line);border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(20,30,70,.25);background:#101d4d}
+.alcove svg.scene{display:block;width:100%;height:auto}
+.hot{cursor:pointer;outline:none}
+.hot:focus-visible .hotring{opacity:1}
+.hotring{opacity:0;transition:opacity .2s}
+.balloonwrap{padding:14px 16px 4px;background:var(--page)}
+#balloon{min-height:64px;font-size:1.08rem}
+.controls{display:flex;flex-wrap:wrap;gap:10px;padding:12px 16px 18px;background:var(--page)}
+.controls .sb-btn{min-height:48px}
+.moments h2{margin:.1em 0 .4em}
+.mom{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--page);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 10px;cursor:pointer;font:inherit;color:inherit;min-height:48px}
+.mom:hover{border-color:var(--cerulean)}
+.mom .no{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#1d3fae;color:#f5d97e;font-weight:800;display:grid;place-items:center;border:2px solid var(--art-line)}
+.mom b{display:block;font-size:1.02rem}
+.mom span{color:var(--ink-muted);font-size:.93rem}
+.mom.done{opacity:.62}.mom.done .no{background:var(--sap);color:#fff}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.talker{border:2px dashed var(--gamboge);background:var(--gamboge-soft);border-radius:14px;padding:12px;text-align:center}
+.talker .big{font-family:var(--sb-display);font-size:1.25rem}
+.talker small{color:var(--ink-muted)}
+footer{margin-top:26px;color:var(--ink-muted);font-size:.88rem;text-align:center}
+.looks{display:flex;gap:6px;flex-wrap:wrap}
+.looks button{min-height:48px}
+.flame{transform-origin:118px 392px;animation:flick 2.6s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1)}50%{transform:scale(1.06,.94)}}
+.breathe{transform-origin:300px 300px;animation:br 5.2s ease-in-out infinite}
+@keyframes br{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+.speaking .yotafig{animation:bob .5s ease-in-out infinite alternate}
+.yotafig{transform-origin:478px 430px}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.mouth-open{opacity:0}.speaking .mouth-open{opacity:1}.speaking .mouth-smile{opacity:0}
+#sitveil{position:absolute;inset:0;background:rgba(8,14,44,.55);display:none;place-items:center;color:#f7ead0;text-align:center;padding:20px}
+#sitveil.on{display:grid}
+#sitveil .big{font-family:var(--sb-display);font-size:1.6rem;margin-bottom:6px}
+#sitcount{font-size:2.2rem;font-weight:800;color:#f5d97e}
+@media(prefers-reduced-motion:reduce){.flame,.breathe,.speaking .yotafig{animation:none}}
+</style>
+</head>
+<body>
+<!--__DEFS__-->
+<div class="wrap">
+  <header class="top">
+    <span class="sb-chip sb-chip--sky">From the Lapis One · a quiet one</span>
+    <div class="looks" role="group" aria-label="Look switcher">
+      <button class="sb-btn sb-btn--sm" data-look="daylight">Daylight</button>
+      <button class="sb-btn sb-btn--sm" data-look="knight">Knight Night</button>
+      <button class="sb-btn sb-btn--sm" data-look="comix">Comix</button>
+      <button class="sb-btn sb-btn--sm" data-look="origami">Origami</button>
+    </div>
+  </header>
+
+  <div class="marquee">
+    <div class="kicker">Lazuli · the stone, the studio, the sitting</div>
+    <h1 class="display-l">Jesus Sitting Down</h1>
+    <div class="sub">with <b>Yota</b> — that's I-O-T-A — keeping her voice down. Tap the scene, or a moment.</div>
+  </div>
+
+  <div class="stage">
+    <section class="alcove" id="alcove" aria-label="A quiet lapis alcove where Jesus sits, Yota beside him">
+      <svg class="scene" viewBox="0 0 600 520" role="img" aria-label="Jesus seated calmly on a stone bench in a deep lapis-blue alcove flecked with gold, a small lamp burning, Yota standing small at the edge looking up">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="38%" r="65%">
+            <stop offset="0%" stop-color="#33509e"/><stop offset="55%" stop-color="#1d3fae"/><stop offset="100%" stop-color="#101d4d"/>
+          </radialGradient>
+          <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f5d97e" stop-opacity=".95"/><stop offset="70%" stop-color="#e9c46a" stop-opacity=".45"/><stop offset="100%" stop-color="#e9c46a" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="robe" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fdf6e3"/><stop offset="100%" stop-color="#e8dcc0"/>
+          </linearGradient>
+          <linearGradient id="mantle" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2b4cb8"/><stop offset="100%" stop-color="#16296e"/>
+          </linearGradient>
+        </defs>
+
+        <rect x="0" y="0" width="600" height="520" fill="url(#glow)"/>
+        <!-- gold flecks in the lapis -->
+        <g fill="#f5d97e">
+          <circle cx="52" cy="70" r="2.4"/><circle cx="120" cy="44" r="1.8"/><circle cx="196" cy="86" r="2.2"/>
+          <circle cx="430" cy="58" r="2.4"/><circle cx="512" cy="96" r="1.8"/><circle cx="556" cy="48" r="2.6"/>
+          <circle cx="84" cy="180" r="1.7"/><circle cx="530" cy="210" r="2.1"/><circle cx="468" cy="150" r="1.6"/>
+          <circle cx="150" cy="140" r="1.6"/><circle cx="40" cy="300" r="2"/><circle cx="566" cy="330" r="1.8"/>
+          <circle cx="250" cy="40" r="1.7"/><circle cx="366" cy="34" r="2"/><circle cx="96" cy="400" r="1.6"/>
+        </g>
+        <!-- arch -->
+        <path d="M110 500 L110 210 Q110 60 300 60 Q490 60 490 210 L490 500" fill="none" stroke="#e9c46a" stroke-width="3" opacity=".65"/>
+        <path d="M128 500 L128 216 Q128 78 300 78 Q472 78 472 216 L472 500" fill="none" stroke="#f5d97e" stroke-width="1.6" opacity=".4"/>
+        <!-- floor -->
+        <ellipse cx="300" cy="492" rx="250" ry="26" fill="#0b153a" opacity=".8"/>
+        <ellipse cx="300" cy="484" rx="180" ry="18" fill="#f5d97e" opacity=".10"/>
+
+        <!-- halo -->
+        <circle cx="292" cy="168" r="86" fill="url(#halo)"/>
+        <circle cx="292" cy="168" r="58" fill="none" stroke="#f5d97e" stroke-width="2.4" opacity=".8"/>
+
+        <g class="breathe">
+          <!-- bench -->
+          <g stroke="#0b153a" stroke-width="2.4">
+            <rect x="148" y="408" width="288" height="26" rx="8" fill="#8d99b8"/>
+            <rect x="166" y="434" width="26" height="44" rx="5" fill="#77839f"/>
+            <rect x="392" y="434" width="26" height="44" rx="5" fill="#77839f"/>
+          </g>
+          <!-- robe: seated figure -->
+          <path d="M292 196 C240 196 216 232 208 300 L196 428 Q194 446 214 446 L370 446 Q390 446 388 428 L376 300 C368 232 344 196 292 196 Z"
+                fill="url(#robe)" stroke="#0b153a" stroke-width="2.6"/>
+          <!-- lapis mantle drape -->
+          <path d="M238 214 Q292 252 352 222 L376 300 L388 428 Q390 446 370 446 L306 446 Q322 330 300 268 Q272 232 238 214 Z"
+                fill="url(#mantle)" stroke="#0b153a" stroke-width="2.4"/>
+          <g fill="#f5d97e"><circle cx="336" cy="330" r="2.2"/><circle cx="352" cy="392" r="1.8"/><circle cx="322" cy="420" r="2"/></g>
+          <ellipse cx="238" cy="404" rx="34" ry="26" fill="#f3e9d2" stroke="#0b153a" stroke-width="2.2"/>
+          <ellipse cx="348" cy="404" rx="34" ry="26" fill="#22398c" stroke="#0b153a" stroke-width="2.2"/>
+          <!-- arms resting, hands open on knees -->
+          <path d="M232 240 Q206 320 226 386" fill="none" stroke="#e8dcc0" stroke-width="30" stroke-linecap="round"/>
+          <path d="M232 240 Q206 320 226 386" fill="none" stroke="#0b153a" stroke-width="2.2" opacity=".35"/>
+          <path d="M352 240 Q378 320 358 386" fill="none" stroke="#22398c" stroke-width="30" stroke-linecap="round"/>
+          <ellipse cx="232" cy="396" rx="17" ry="11" fill="#c98d64" stroke="#0b153a" stroke-width="2.2"/>
+          <ellipse cx="352" cy="396" rx="17" ry="11" fill="#c98d64" stroke="#0b153a" stroke-width="2.2"/>
+          <!-- feet, sandals -->
+          <g stroke="#0b153a" stroke-width="2.2">
+            <path d="M238 446 L232 468 Q252 476 268 468 L264 446 Z" fill="#c98d64"/>
+            <path d="M320 446 L316 468 Q336 476 352 468 L346 446 Z" fill="#c98d64"/>
+            <path d="M228 470 Q250 478 272 470" fill="none" stroke="#7a4a2b" stroke-width="5"/>
+            <path d="M312 470 Q334 478 356 470" fill="none" stroke="#7a4a2b" stroke-width="5"/>
+          </g>
+          <!-- head -->
+          <path d="M252 150 Q246 226 262 252 L274 206 L310 206 L322 252 Q338 226 332 150 Q332 104 292 104 Q252 104 252 150 Z" fill="#5a3a22"/>
+          <ellipse cx="292" cy="162" rx="34" ry="40" fill="#d9a06f"/>
+          <path d="M258 148 Q262 106 292 104 Q322 106 326 148 Q312 126 292 126 Q272 126 258 148 Z" fill="#5a3a22"/>
+          <path d="M266 186 Q292 226 318 186 Q314 222 292 230 Q270 222 266 186 Z" fill="#5a3a22"/>
+          <g fill="#2b1c10">
+            <ellipse cx="279" cy="162" rx="3.4" ry="4.4"/><ellipse cx="305" cy="162" rx="3.4" ry="4.4"/>
+          </g>
+          <g fill="#fff"><circle cx="280.4" cy="160.4" r="1.2"/><circle cx="306.4" cy="160.4" r="1.2"/></g>
+          <path d="M270 150 Q279 145 288 150 M296 150 Q305 145 314 150" fill="none" stroke="#5a3a22" stroke-width="3" stroke-linecap="round"/>
+          <path d="M284 192 Q292 197 300 192" fill="none" stroke="#8a5a3a" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+
+        <!-- the lamp -->
+        <g>
+          <ellipse cx="118" cy="452" rx="34" ry="9" fill="#0b153a" opacity=".6"/>
+          <path d="M88 430 Q118 448 148 430 L140 452 Q118 460 96 452 Z" fill="#b8862e" stroke="#0b153a" stroke-width="2.4"/>
+          <g class="flame">
+            <path d="M118 392 Q132 414 118 432 Q104 414 118 392 Z" fill="#f4a259"/>
+            <path d="M118 406 Q126 418 118 430 Q110 418 118 406 Z" fill="#f5d97e"/>
+          </g>
+          <circle cx="118" cy="414" r="30" fill="#f5d97e" opacity=".16"/>
+        </g>
+
+        <!-- lazuli stone at his feet -->
+        <g>
+          <path d="M392 452 L418 428 L450 440 L444 468 L408 472 Z" fill="#1d3fae" stroke="#0b153a" stroke-width="2.4"/>
+          <g fill="#f5d97e"><circle cx="416" cy="446" r="2.4"/><circle cx="432" cy="456" r="1.8"/><circle cx="408" cy="460" r="1.6"/></g>
+          <path d="M418 428 L424 452 L444 468" fill="none" stroke="#f5d97e" stroke-width="1.6" opacity=".7"/>
+        </g>
+
+        <!-- Yota, small at the edge -->
+        <g class="yotafig">
+          <ellipse cx="512" cy="486" rx="40" ry="8" fill="#0b153a" opacity=".6"/>
+          <path d="M486 408 L538 408 L548 478 Q512 488 476 478 Z" fill="#2b4cb8" stroke="#0b153a" stroke-width="2.4"/>
+          <path d="M486 408 Q512 424 538 408 L534 392 Q512 402 490 392 Z" fill="#fdf6e3" stroke="#0b153a" stroke-width="2.2"/>
+          <rect x="498" y="424" width="36" height="15" rx="3" fill="#f5d97e" stroke="#0b153a" stroke-width="1.8"/>
+          <text x="516" y="435" text-anchor="middle" font-size="9.5" font-weight="800" fill="#16296e" font-family="inherit">IOTA</text>
+          <circle cx="512" cy="362" r="30" fill="#f2c49b" stroke="#0b153a" stroke-width="2.4"/>
+          <path d="M482 360 Q480 322 512 320 Q544 322 542 360 Q536 334 512 334 Q488 334 482 360 Z" fill="#6b3f24"/>
+          <path d="M540 352 Q556 396 546 434" fill="none" stroke="#6b3f24" stroke-width="13" stroke-linecap="round"/>
+          <path d="M540 352 Q556 396 546 434" fill="none" stroke="#4c2c17" stroke-width="13" stroke-linecap="round" stroke-dasharray="3 9" opacity=".55"/>
+          <path d="M546 434 l-12 12 M546 434 l13 9" stroke="#2b4cb8" stroke-width="6" stroke-linecap="round"/>
+          <g fill="#2b1c10"><ellipse cx="501" cy="362" rx="3" ry="4"/><ellipse cx="523" cy="362" rx="3" ry="4"/></g>
+          <g fill="#fff"><circle cx="502.2" cy="360.4" r="1.1"/><circle cx="524.2" cy="360.4" r="1.1"/></g>
+          <circle cx="491" cy="374" r="5.5" fill="#e88ca0" opacity=".75"/><circle cx="533" cy="374" r="5.5" fill="#e88ca0" opacity=".75"/>
+          <path class="mouth-smile" d="M503 376 Q512 383 521 376" fill="none" stroke="#8a5a3a" stroke-width="2.6" stroke-linecap="round"/>
+          <ellipse class="mouth-open" cx="512" cy="379" rx="5" ry="6" fill="#8a4a3a"/>
+          <circle cx="526" cy="380" r="2.6" fill="#d99a76"/>
+          <rect x="462" y="420" width="30" height="40" rx="4" fill="#fdf6e3" stroke="#0b153a" stroke-width="2.2" transform="rotate(-8 477 440)"/>
+          <path d="M468 432 h18 M468 441 h18 M468 450 h12" stroke="#8d99b8" stroke-width="2.4" transform="rotate(-8 477 440)"/>
+        </g>
+
+        <!-- hotspots -->
+        <g class="hot" data-mom="0" tabindex="0" role="button" aria-label="Moment: arrival">
+          <rect class="hotring" x="196" y="96" width="192" height="392" rx="20" fill="none" stroke="#f5d97e" stroke-width="3"/>
+          <rect x="196" y="96" width="192" height="392" fill="transparent"/>
+        </g>
+        <g class="hot" data-mom="1" tabindex="0" role="button" aria-label="Moment: the stone">
+          <rect class="hotring" x="380" y="416" width="82" height="68" rx="14" fill="none" stroke="#f5d97e" stroke-width="3"/>
+          <rect x="380" y="416" width="82" height="68" fill="transparent"/>
+        </g>
+        <g class="hot" data-mom="2" tabindex="0" role="button" aria-label="Moment: the lamp">
+          <rect class="hotring" x="76" y="380" width="84" height="88" rx="14" fill="none" stroke="#f5d97e" stroke-width="3"/>
+          <rect x="76" y="380" width="84" height="88" fill="transparent"/>
+        </g>
+        <g class="hot" data-mom="3" tabindex="0" role="button" aria-label="Moment: Yota">
+          <rect class="hotring" x="452" y="312" width="118" height="182" rx="18" fill="none" stroke="#f5d97e" stroke-width="3"/>
+          <rect x="452" y="312" width="118" height="182" fill="transparent"/>
+        </g>
+      </svg>
+      <div id="sitveil" aria-live="polite">
+        <div>
+          <div class="big">Sit a while.</div>
+          <div id="sitcount">30</div>
+          <div>Tap anywhere to come back early.</div>
+        </div>
+      </div>
+      <div class="balloonwrap"><div class="sb-balloon" id="balloon" aria-live="polite">Hi. I'm Yota — I-O-T-A. Today we're quiet. Tap a moment when you're ready.</div></div>
+      <div class="controls">
+        <button class="sb-btn" id="nextBtn">Next moment</button>
+        <button class="sb-btn" id="sitBtn">Sit a while · 30s</button>
+        <button class="sb-btn sb-btn--ghost" id="muteBtn" aria-pressed="false">Mute</button>
+      </div>
+    </section>
+
+    <section class="moments" aria-label="Moments">
+      <h2 class="display-m">Moments</h2>
+      <div id="momList"></div>
+      <div class="shelf">
+        <div class="talker"><div class="big">Room for one more</div><small>the bench is not full</small></div>
+        <div class="talker"><div class="big">Lapis · gold flecks</div><small>night sky, kept in a stone</small></div>
+        <div class="talker"><div class="big">No hurry here</div><small>that is the whole rundown</small></div>
+      </div>
+    </section>
+  </div>
+
+  <footer>Kit. Storeybrook v1.1.0 pinned snapshot · Lazuli v0.1 staged for Sven's eye · Jesus silent, Yota narrating — Sven's call to change.</footer>
+</div>
+
+<script>
+"use strict";
+const MOMENTS=[
+ {t:"Arrival",s:"he's sitting down",line:"Hi. I'm Yota — I-O-T-A. Today the show is quiet, because look: he's sitting down. Not teaching, not hurrying anywhere. Just sitting, like there's time. There is time."},
+ {t:"The stone",s:"lazuli, at his feet",line:"That's lazuli. Deep blue with gold flecks in it, like somebody kept a piece of the night sky in a stone. It's what our little studio is named for. I put this one here so we'd remember to look up, even indoors."},
+ {t:"The lamp",s:"a small light, kept",line:"We keep a small lamp lit. Not because it's dark, exactly. Because a kept light says somebody is home, and somebody is expected. Both of those are true here."},
+ {t:"Yota, at the edge",s:"the host, hushed",line:"I'm the host, but some moments you don't host. You just stand at the edge with your clipboard down and let it be quiet. There's always room for one more. That includes you."},
+ {t:"His hands",s:"open, resting",line:"Look at his hands. Open. Resting. Nobody has to earn a seat on this bench, and nobody has to explain why they came. You can just sit."},
+ {t:"Going home",s:"send-off",line:"That's the whole rundown today. Sit a while if you want — there's a button for that, thirty quiet seconds. Then go home with something good. You already have it."}
+];
+let idx=-1, muted=false, sitTimer=null;
+const balloon=document.getElementById('balloon'), alcove=document.getElementById('alcove');
+const list=document.getElementById('momList');
+MOMENTS.forEach((m,i)=>{
+  const b=document.createElement('button'); b.className='mom'; b.id='mom'+i;
+  b.innerHTML='<span class="no">'+(i+1)+'</span><span><b>'+m.t+'</b><span>'+m.s+'</span></span>';
+  b.addEventListener('click',()=>play(i)); list.appendChild(b);
+});
+function speak(text){
+  balloon.textContent=text;
+  if(muted||!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text); u.pitch=1.18; u.rate=1.02;
+  alcove.classList.add('speaking');
+  u.onend=u.onerror=()=>alcove.classList.remove('speaking');
+  speechSynthesis.speak(u);
+  setTimeout(()=>alcove.classList.remove('speaking'),Math.max(2600,text.length*78));
+}
+function play(i){
+  idx=i;
+  document.querySelectorAll('.mom').forEach((el,j)=>el.classList.toggle('done',j<i));
+  speak(MOMENTS[i].line);
+}
+document.getElementById('nextBtn').addEventListener('click',()=>play((idx+1)%MOMENTS.length));
+document.querySelectorAll('.hot').forEach(h=>{
+  const go=()=>play(+h.dataset.mom);
+  h.addEventListener('click',go);
+  h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+});
+const muteBtn=document.getElementById('muteBtn');
+muteBtn.addEventListener('click',()=>{
+  muted=!muted; muteBtn.textContent=muted?'Unmute':'Mute';
+  muteBtn.setAttribute('aria-pressed',String(muted));
+  if(muted&&'speechSynthesis' in window)speechSynthesis.cancel();
+});
+const veil=document.getElementById('sitveil'), count=document.getElementById('sitcount');
+function endSit(done){
+  clearInterval(sitTimer); sitTimer=null; veil.classList.remove('on');
+  if(done)speak("There. Thirty quiet seconds, kept. There's always room for one more.");
+}
+document.getElementById('sitBtn').addEventListener('click',()=>{
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  let left=30; count.textContent=left; veil.classList.add('on');
+  balloon.textContent="Sitting a while…";
+  sitTimer=setInterval(()=>{left--;count.textContent=left;if(left<=0)endSit(true);},1000);
+});
+veil.addEventListener('click',()=>{if(sitTimer)endSit(false);});
+document.querySelectorAll('[data-look]').forEach(b=>b.addEventListener('click',()=>{
+  document.documentElement.dataset.theme=b.dataset.look;
+}));
+</script>
+</body>
+</html>

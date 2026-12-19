@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="daylight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Eon Dimple Show — with Yota (I-O-T-A)</title>
+<!-- Kit. Storeybrook v1.1.0 pinned snapshot inlined at build (tokens whole;
+     bundle.css sections; ensureDefs defs static; no bundle.js, no @import).
+     Scene hand-made. Yota first appearance, staged v0.1, 2026-12-18. -->
+<style>
+/*__KIT_CSS__*/
+/* ===== page layer: the Eon Dimple show ===== */
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sb-ui)}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 16px 40px;position:relative}
+header.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.marquee{text-align:center;margin:14px 0 4px}
+.marquee .kicker{letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;color:var(--ink-muted);font-weight:700}
+.marquee h1{margin:.08em 0;font-size:clamp(2rem,6vw,3.4rem);line-height:1.02}
+.marquee .sub{color:var(--ink-muted);font-size:1.02rem}
+.stage{display:grid;gap:16px;margin-top:16px}
+@media(min-width:820px){.stage{grid-template-columns:1.15fr .85fr;align-items:start}}
+.studio{position:relative;border:2.5px solid var(--art-line);border-radius:22px;background:linear-gradient(180deg,var(--wash-sky),var(--page) 62%);overflow:hidden;box-shadow:0 10px 28px rgba(38,50,63,.14)}
+.studio .awning{height:34px;background:repeating-linear-gradient(90deg,var(--cerulean) 0 44px,#fff 44px 88px);border-bottom:2.5px solid var(--art-line)}
+.studio svg.scene{display:block;width:100%;height:auto}
+.onair{position:absolute;top:44px;right:12px;background:var(--rose);color:#fff;font-weight:800;letter-spacing:.14em;padding:7px 12px;border-radius:999px;border:2px solid var(--art-line);font-size:.8rem}
+.onair .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;margin-right:6px;animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+#yotaBtn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;min-height:48px}
+#yotaBtn:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.critter{transform-origin:300px 300px}
+.speaking .critter{animation:bob .5s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+.mouth-open{opacity:0}.speaking .mouth-open{opacity:1}.speaking .mouth-smile{opacity:0}
+.hearts text{opacity:0;font-size:20px}
+.speaking .hearts text{animation:float 1.4s ease-out infinite}
+.hearts text:nth-child(2){animation-delay:.45s}.hearts text:nth-child(3){animation-delay:.9s}
+@keyframes float{0%{opacity:0;transform:translateY(0)}25%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+.balloonwrap{padding:0 16px 16px}
+#balloon{min-height:64px;font-size:1.08rem}
+.controls{display:flex;flex-wrap:wrap;gap:10px;padding:0 16px 18px}
+.controls .sb-btn{min-height:48px}
+.rundown h2{margin:.1em 0 .4em}
+.seg{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--page);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 10px;cursor:pointer;font:inherit;color:inherit;min-height:48px}
+.seg:hover{border-color:var(--cerulean)}
+.seg .no{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--gamboge);color:var(--on-gamboge);font-weight:800;display:grid;place-items:center;border:2px solid var(--art-line)}
+.seg b{display:block;font-size:1.02rem}
+.seg span{color:var(--ink-muted);font-size:.93rem}
+.seg.done{opacity:.62}.seg.done .no{background:var(--sap);color:#fff}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.talker{border:2px dashed var(--gamboge);background:var(--gamboge-soft);border-radius:14px;padding:12px;text-align:center}
+.talker .big{font-family:var(--sb-display);font-size:1.25rem}
+.talker small{color:var(--ink-muted)}
+footer{margin-top:26px;color:var(--ink-muted);font-size:.88rem;text-align:center}
+.looks{display:flex;gap:6px;flex-wrap:wrap}
+.looks button{min-height:48px}
+@media(prefers-reduced-motion:reduce){.speaking .critter,.onair .dot,.speaking .hearts text{animation:none}}
+</style>
+</head>
+<body>
+<!--__DEFS__-->
+<div class="wrap">
+  <header class="top">
+    <span class="sb-chip sb-chip--sky">Live from the Lapis One</span>
+    <div class="looks" role="group" aria-label="Look switcher">
+      <button class="sb-btn sb-btn--sm" data-look="daylight">Daylight</button>
+      <button class="sb-btn sb-btn--sm" data-look="knight">Knight Night</button>
+      <button class="sb-btn sb-btn--sm" data-look="comix">Comix</button>
+      <button class="sb-btn sb-btn--sm" data-look="origami">Origami</button>
+    </div>
+  </header>
+
+  <div class="marquee">
+    <div class="kicker">Now showing · Studio Lapis</div>
+    <h1 class="display-l">The Eon Dimple Show</h1>
+    <div class="sub">with your host <b>Yota</b> — that's I-O-T-A. Tap Yota to say hello.</div>
+  </div>
+
+  <div class="stage">
+    <section class="studio" id="studio" aria-label="Yota's studio inside the Lapis One">
+      <div class="awning" aria-hidden="true"></div>
+      <div class="onair"><span class="dot"></span>ON AIR</div>
+      <button id="yotaBtn" aria-label="Tap Yota to hear her next line">
+      <svg class="scene" viewBox="0 0 600 430" role="img" aria-label="Yota, a cheerful girl with a chestnut braid and lapis-blue ribbon, waving from her little studio">
+        <!-- studio set: shelves, guest book, plant -->
+        <g stroke="var(--art-line)" stroke-width="2.4">
+          <rect x="36" y="120" width="120" height="10" rx="4" fill="var(--copper)"/>
+          <rect x="48" y="88" width="18" height="32" rx="3" fill="var(--rose)"/>
+          <rect x="70" y="82" width="18" height="38" rx="3" fill="var(--cerulean)"/>
+          <rect x="92" y="90" width="18" height="30" rx="3" fill="var(--gamboge)"/>
+          <rect x="114" y="86" width="18" height="34" rx="3" fill="var(--sap)"/>
+          <rect x="36" y="196" width="120" height="10" rx="4" fill="var(--copper)"/>
+          <path d="M70 196 v-22 h34 v22z" fill="var(--page)"/>
+          <path d="M87 174 q-14-18-26-16 M87 174 q2-22 14-28 M87 174 q16-14 28-10" fill="none" stroke="var(--sap)" stroke-width="3"/>
+          <ellipse cx="58" cy="156" rx="9" ry="5" fill="var(--sap)" transform="rotate(-30 58 156)"/>
+          <ellipse cx="102" cy="144" rx="9" ry="5" fill="var(--sap)" transform="rotate(24 102 144)"/>
+          <ellipse cx="117" cy="162" rx="9" ry="5" fill="var(--sap)" transform="rotate(-14 117 162)"/>
+          <!-- now-showing card -->
+          <rect x="448" y="86" width="116" height="150" rx="10" fill="var(--page)"/>
+          <rect x="448" y="86" width="116" height="34" rx="10" fill="var(--rose)"/>
+        </g>
+        <text x="506" y="109" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" letter-spacing="2">NOW</text>
+        <text x="506" y="148" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">EON</text>
+        <text x="506" y="170" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">DIMPLE</text>
+        <text x="506" y="196" text-anchor="middle" font-size="13" fill="var(--ink-muted)">starring</text>
+        <text x="506" y="218" text-anchor="middle" font-size="16" font-weight="800" fill="var(--cerulean)">YOTA</text>
+        <!-- starburst -->
+        <g transform="translate(478 268)">
+          <path d="M0-34 L8-12 L30-20 L16-2 L36 4 L16 12 L26 30 L6 18 L0 38 L-8 18 L-28 30 L-17 11 L-37 3 L-16-3 L-29-21 L-8-12Z" fill="var(--gamboge)" stroke="var(--art-line)" stroke-width="2.2"/>
+          <text text-anchor="middle" y="-2" font-size="12" font-weight="800" fill="var(--on-gamboge)">NEW</text>
+          <text text-anchor="middle" y="12" font-size="12" font-weight="800" fill="var(--on-gamboge)">HOST!</text>
+        </g>
+        <!-- floor -->
+        <ellipse cx="300" cy="398" rx="190" ry="20" fill="var(--wash-meadow)" opacity=".7"/>
+        <g class="critter">
+          <!-- braid behind -->
+          <g stroke="var(--art-line)" stroke-width="2.4">
+            <path d="M368 150 q44 60 30 150 q-4 26-26 30 q-20-4-18-30 q8-84-6-128z" fill="#7a4a2b"/>
+            <path d="M362 196 q22 8 34 2 M360 238 q22 8 34 2 M358 280 q20 8 32 2" fill="none" stroke="#5d3820" stroke-width="3"/>
+          </g>
+          <!-- body: lapis jumper dress, cream blouse -->
+          <g stroke="var(--art-line)" stroke-width="2.6">
+            <path d="M238 392 q6-96 30-128 l64 0 q24 32 30 128z" fill="#2a4a8c"/>
+            <path d="M252 392 q4-70 16-104 l64 0 q12 34 16 104z" fill="#33579f" opacity=".55" stroke="none"/>
+            <circle cx="272" cy="330" r="3" fill="#f7dc97" stroke="none"/><circle cx="322" cy="356" r="3" fill="#f7dc97" stroke="none"/>
+            <circle cx="298" cy="306" r="2.4" fill="#f7dc97" stroke="none"/><circle cx="338" cy="318" r="2.4" fill="#f7dc97" stroke="none"/>
+            <!-- arms: one waving, one holding show card -->
+            <path d="M252 282 q-44-26-52-72" fill="none" stroke="#f6cfae" stroke-width="17" stroke-linecap="round"/>
+            <path d="M252 282 q-44-26-52-72" fill="none" stroke-width="2.6"/>
+            <circle cx="198" cy="204" r="12" fill="#f6cfae"/>
+            <path d="M190 192 l-8-14 M200 190 l-2-16 M210 194 l6-14" stroke="#f6cfae" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M348 282 q40 14 52 44" fill="none" stroke="#f6cfae" stroke-width="17" stroke-linecap="round"/>
+            <path d="M348 282 q40 14 52 44" fill="none" stroke-width="2.6"/>
+            <g transform="rotate(8 420 340)">
+              <rect x="384" y="312" width="76" height="58" rx="6" fill="var(--page)"/>
+              <path d="M394 328 h56 M394 342 h56 M394 356 h36" stroke="var(--line)" stroke-width="4"/>
+            </g>
+            <circle cx="402" cy="330" r="11" fill="#f6cfae"/>
+            <!-- collar + name badge -->
+            <path d="M268 262 q32 20 64 0 l-10 22 q-22 12-44 0z" fill="#fff"/>
+            <g transform="rotate(-4 330 300)">
+              <rect x="304" y="288" width="54" height="24" rx="4" fill="#fff"/>
+              <rect x="304" y="288" width="54" height="8" rx="4" fill="#2a4a8c" stroke="none"/>
+            </g>
+          </g>
+          <text x="331" y="308" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--ink)" transform="rotate(-4 331 300)">IOTA</text>
+          <!-- head -->
+          <g stroke="var(--art-line)" stroke-width="2.6">
+            <circle cx="300" cy="186" r="72" fill="#f6cfae"/>
+            <path d="M228 186 q-4-78 72-80 q76 2 72 80 q-2-44-30-56 q-42-18-84 0 q-28 12-30 56z" fill="#7a4a2b"/>
+            <!-- lapis ribbon -->
+            <g transform="translate(362 128)">
+              <path d="M0 0 l-30-16 q-6 20 6 28z M0 0 l30-16 q6 20-6 28z" fill="#2a4a8c"/>
+              <circle r="8" fill="#33579f"/><circle cx="-2" cy="-2" r="1.8" fill="#f7dc97" stroke="none"/>
+            </g>
+            <ellipse cx="252" cy="216" rx="12" ry="7" fill="#f2a7bb" opacity=".85" stroke="none"/>
+            <ellipse cx="348" cy="216" rx="12" ry="7" fill="#f2a7bb" opacity=".85" stroke="none"/>
+            <circle cx="272" cy="192" r="6" fill="var(--art-line)" stroke="none"/>
+            <circle cx="328" cy="192" r="6" fill="var(--art-line)" stroke="none"/>
+            <circle cx="274" cy="190" r="2" fill="#fff" stroke="none"/>
+            <circle cx="330" cy="190" r="2" fill="#fff" stroke="none"/>
+            <path d="M258 174 q14-8 28-2 M314 172 q14-6 28 2" fill="none" stroke="#5d3820" stroke-width="3.4" stroke-linecap="round"/>
+            <path class="mouth-smile" d="M282 222 q18 14 36 0" fill="none" stroke-width="3.4" stroke-linecap="round"/>
+            <ellipse class="mouth-open" cx="300" cy="228" rx="11" ry="9" fill="#8c3a4a"/>
+            <!-- the Eon Dimple -->
+            <path d="M344 228 q7 3 6 10" fill="none" stroke="#c98a5e" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g class="hearts" fill="var(--rose)"><text x="196" y="150">♥</text><text x="392" y="120">♥</text><text x="222" y="96">♥</text></g>
+        </g>
+      </svg>
+      </button>
+      <div class="balloonwrap"><div class="sb-balloon" id="balloon" aria-live="polite">Hi! I'm Yota — I-O-T-A. Tap me, or pick a segment from the rundown!</div></div>
+      <div class="controls">
+        <button class="sb-btn sb-btn--primary" id="helloBtn">Say hello</button>
+        <button class="sb-btn sb-btn--secondary" id="showBtn">▶ Run the whole show</button>
+        <button class="sb-btn sb-btn--quiet" id="muteBtn" aria-pressed="false">Voice: on</button>
+      </div>
+    </section>
+
+    <section class="rundown" aria-label="Show rundown">
+      <span class="sb-chip sb-chip--sun">Today's rundown</span>
+      <h2 class="display-s">We have a rundown, and the rundown is <em>wonderful</em>.</h2>
+      <div id="segs"></div>
+      <div class="shelf">
+        <div class="talker"><div class="big">Studio Lapis</div><small>small, white, hers —<br>guest book by the door</small></div>
+        <div class="talker"><div class="big">One more seat</div><small>there's always room<br>for one more</small></div>
+        <div class="talker"><div class="big">Just a Slurpee</div><small>is enough. But have<br>you eaten?</small></div>
+      </div>
+    </section>
+  </div>
+
+  <footer>Kit. Storeybrook v1.1.0 · The Eon Dimple Show v0.1 — Yota's first appearance, staged for Sven's eye · voice pitch 1.18 / rate 1.02</footer>
+</div>
+
+<script>
+"use strict";
+var VOICE = { pitch: 1.18, rate: 1.02 };
+var LINES = [
+  "Hi! I'm Yota — I-O-T-A. Welcome to the Eon Dimple show!",
+  "I live in the Lapis One now. It's small, it's white, and I keep it tidy.",
+  "We have a rundown, and the rundown is wonderful.",
+  "There's always room for one more. I wrote your name in the guest book.",
+  "Let me write that down so I remember it right.",
+  "Just a Slurpee is enough. But have you eaten? I can make something.",
+  "It's not a Pipkin no more — it's a Yota. And I'm so glad you're here."
+];
+var SEGS = [
+  { t: "Cold open: the dimple", d: "Yota introduces herself and the studio.",
+    line: "Welcome, welcome! I'm Yota, I-O-T-A, and this is the Eon Dimple show, live from the Lapis One!" },
+  { t: "Guest book", d: "Everyone who visits gets written down, kindly.",
+    line: "First segment: the guest book. If you came by, your name goes in. That's how we remember people right." },
+  { t: "Shelf talkers", d: "What's good today, announced properly.",
+    line: "Shelf talkers! Today we recommend: one more seat at the table, a warm hello, and showing up early." },
+  { t: "Family history minute", d: "Names, dates, and where we came from.",
+    line: "Family history minute. Write down one name you love and one thing they taught you. I'll wait." },
+  { t: "Snack check", d: "Have you eaten? Yota can make something.",
+    line: "Snack check! Just a Slurpee is enough, truly. But have you eaten? I can make something." },
+  { t: "Closing: room for one more", d: "The show ends the way it begins — welcoming.",
+    line: "That's our show. There's always room for one more, so bring somebody next time. Love you, bye!" }
+];
+var studio = document.getElementById("studio");
+var balloon = document.getElementById("balloon");
+var lineIdx = 0, muted = false, showTimer = null;
+
+function speak(text) {
+  balloon.textContent = text;
+  studio.classList.add("speaking");
+  var t0 = Date.now();
+  var done = function () {
+    var wait = Math.max(0, 1100 - (Date.now() - t0)); /* min dwell: voiceless engines error instantly */
+    setTimeout(function () { studio.classList.remove("speaking"); }, wait);
+  };
+  if (muted || !("speechSynthesis" in window)) { setTimeout(done, 1400); return; }
+  try {
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.pitch = VOICE.pitch; u.rate = VOICE.rate;
+    u.onend = done; u.onerror = done;
+    speechSynthesis.speak(u);
+    setTimeout(done, Math.max(1600, text.length * 95)); /* dwell guard */
+  } catch (e) { setTimeout(done, 1400); }
+}
+function nextLine() { speak(LINES[lineIdx % LINES.length]); lineIdx++; }
+document.getElementById("yotaBtn").addEventListener("click", nextLine);
+document.getElementById("helloBtn").addEventListener("click", function () { lineIdx = 1; speak(LINES[0]); });
+
+var segsEl = document.getElementById("segs");
+SEGS.forEach(function (s, i) {
+  var b = document.createElement("button");
+  b.className = "seg"; b.dataset.i = i;
+  b.innerHTML = '<span class="no">' + (i + 1) + '</span><span><b></b><span></span></span>';
+  b.querySelector("b").textContent = s.t;
+  b.querySelectorAll("span")[2].textContent = s.d;
+  b.addEventListener("click", function () { stopShow(); b.classList.add("done"); speak(s.line); });
+  segsEl.appendChild(b);
+});
+
+var showBtn = document.getElementById("showBtn");
+function stopShow() {
+  if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+  showBtn.textContent = "▶ Run the whole show";
+}
+showBtn.addEventListener("click", function () {
+  if (showTimer) { stopShow(); if ("speechSynthesis" in window) speechSynthesis.cancel(); studio.classList.remove("speaking"); return; }
+  var i = 0; showBtn.textContent = "■ Stop the show";
+  var step = function () {
+    if (i >= SEGS.length) { stopShow(); return; }
+    var btn = segsEl.children[i]; btn.classList.add("done");
+    speak(SEGS[i].line); i++;
+    showTimer = setTimeout(step, Math.max(2600, SEGS[i - 1].line.length * 88));
+  };
+  step();
+});
+/* any touch on Yota pauses the auto show (autoplay yields) */
+document.getElementById("yotaBtn").addEventListener("pointerdown", function () { if (showTimer) stopShow(); });
+
+var muteBtn = document.getElementById("muteBtn");
+muteBtn.addEventListener("click", function () {
+  muted = !muted;
+  muteBtn.textContent = muted ? "Voice: off" : "Voice: on";
+  muteBtn.setAttribute("aria-pressed", String(muted));
+  if (muted && "speechSynthesis" in window) speechSynthesis.cancel();
+});
+document.querySelectorAll("[data-look]").forEach(function (b) {
+  b.addEventListener("click", function () { document.documentElement.dataset.theme = b.dataset.look; });
+});
+</script>
+</body>
+</html>
