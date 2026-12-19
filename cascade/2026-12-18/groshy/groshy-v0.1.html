@@ -343,6 +343,8 @@ var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var state="idle"; // idle | playing | flying | done
 var timeLeft=30, score=0, streak=0, bestStreak=0, makes=0, shots=0;
 var needlePos=50, needleDir=1, lastTs=null, rafId=null, clockEnd=0;
+var flyRafId=null, flightGen=0; // flightGen invalidates a flying shot on reset/new round
+function cancelFlight(){ flightGen++; if(flyRafId!==null) cancelAnimationFrame(flyRafId); flyRafId=null; }
 
 function isMoneyBall(){ return (shots+1)%5===0; }
 function onFire(){ return streak>=3; }
@@ -395,6 +397,7 @@ function loop(ts){
   if(state==="playing"||state==="flying") rafId=requestAnimationFrame(loop);
 }
 function start(){
+  cancelFlight();
   score=0;streak=0;bestStreak=0;makes=0;shots=0;timeLeft=30;needlePos=50;needleDir=1;
   state="playing"; clockEnd=performance.now()+30000; lastTs=null;
   resetBall(); render();
@@ -414,7 +417,9 @@ function shoot(){
   var err=Math.abs(needlePos-50);           // 0 = dead center
   var money=isMoneyBallAfterShot();
   var made=err<=13, swish=err<=4;
+  var gen=flightGen;
   flyBall(err,needlePos<50?-1:1,made,function(){
+    if(gen!==flightGen) return; // reset/new round while flying: never score against fresh state
     if(made){
       makes++; streak++; bestStreak=Math.max(bestStreak,streak);
       var pts=4+(swish?2:0)+(onFire()?2:0);
@@ -438,18 +443,20 @@ function flyBall(err,side,made,done){
   var startX=cw*0.09+29, startY=ch*0.84-29;
   var missOff=made?0:side*(26+err*1.6);
   var dx=(hoopX+missOff)-startX, dy=hoopY-startY;
-  var dur=reduced?60:620, t0=performance.now();
+  var dur=reduced?60:620, t0=performance.now(), gen=flightGen;
   function step(now){
+    if(gen!==flightGen) return; // flight cancelled by reset/new round
     var t=Math.min(1,(now-t0)/dur);
     var x=dx*t, y=dy*t-Math.sin(t*Math.PI)*(ch*0.42);
     if(made&&t>0.86) y=dy+(t-0.86)/0.14*70;        // drop through net
     ball.style.transform="translate("+x+"px,"+y+"px) rotate("+(t*340)+"deg)";
-    if(t<1) requestAnimationFrame(step); else done();
+    if(t<1) flyRafId=requestAnimationFrame(step); else { flyRafId=null; done(); }
   }
-  requestAnimationFrame(step);
+  flyRafId=requestAnimationFrame(step);
 }
 shootBtn.addEventListener("click",shoot);
 resetBtn.addEventListener("click",function(){
+  cancelFlight();
   state="idle";timeLeft=30;score=0;streak=0;makes=0;shots=0;needlePos=50;
   cancelAnimationFrame(rafId); resetBall(); render();
   shootBtn.disabled=false; shootBtn.textContent="▶ TIP OFF — 30 SECONDS";

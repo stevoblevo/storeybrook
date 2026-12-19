@@ -4,10 +4,38 @@ Kit-true per KIT-PRACTICE: pinned Storeybrook v1.1.0 snapshot inlined
 (tokens whole; bundle.css sections by anchored slice; ensureDefs SVG defs
 static; no bundle.js, no @import). Scene hand-made in eon-dimple-template.html.
 Re-running reproduces the file byte-for-byte."""
-import re, pathlib
+import os, re, pathlib
 
-HERE = pathlib.Path.home() / "workspace/yota-lapis"
-KIT = pathlib.Path.home() / "workspace/storeybrook"
+HERE = pathlib.Path(__file__).resolve().parent
+
+def _is_kit(path):
+    return (path / "project/tokens.css").is_file() and \
+        (path / "project/components/bundle.css").is_file()
+
+def _find_kit():
+    """Locate the Storeybrook kit without hardcoding ~/workspace.
+
+    Order: $STOREYBROOK_KIT override; then walking up from this file,
+    each ancestor itself (repo checkout: cascade/2026-12-18/yota-lapis/
+    -> repo root, which holds project/) and each ancestor's storeybrook/
+    child (local layout: ~/workspace/yota-lapis/ -> ~/workspace/storeybrook/);
+    finally the historical ~/workspace/storeybrook as a last resort."""
+    env = os.environ.get("STOREYBROOK_KIT")
+    if env:
+        kit = pathlib.Path(env).expanduser().resolve()
+        if _is_kit(kit):
+            return kit
+        raise SystemExit(f"STOREYBROOK_KIT={env!r} has no project/tokens.css + project/components/bundle.css")
+    for ancestor in HERE.parents:
+        for cand in (ancestor, ancestor / "storeybrook"):
+            if _is_kit(cand):
+                return cand
+    fallback = pathlib.Path.home() / "workspace/storeybrook"
+    if _is_kit(fallback):
+        return fallback
+    raise SystemExit("Storeybrook kit not found: set STOREYBROOK_KIT to the kit root (the dir holding project/)")
+
+KIT = _find_kit()
 
 tokens = (KIT / "project/tokens.css").read_text()
 bundle = (KIT / "project/components/bundle.css").read_text()

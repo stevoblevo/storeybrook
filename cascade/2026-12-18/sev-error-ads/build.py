@@ -189,3 +189,49 @@ with open(os.path.join(ROOT, "index.html"), "w") as f:
     f.write(index)
 print("wrote", len(written), "pages + index")
 for w in written: print(w)
+
+# --- single-file go-live bundle (sev-443-go-live-v0.1.html) ---
+# Each page is embedded as an iframe srcdoc. The standalone pages link
+# "../index.html" (the magazine rack); inside the bundle that path does not
+# exist, so bundle copies only swap the rack link for a postMessage to the
+# parent shell, which shows the flagship 404 and scrolls back to the rack nav.
+import json
+RACK_STANDALONE = '<a class="cta" href="../index.html">← Back to the magazine rack</a>'
+RACK_BUNDLE = ('<a class="cta" href="#" '
+               'onclick="parent.postMessage(\'sev-rack\',\'*\');return false;">'
+               '← Back to the magazine rack</a>')
+labels, titles, frames = [], [], []
+for i, ((fname, code, title), ad) in enumerate(zip(written, ADS)):
+    with open(os.path.join(PAGES, fname)) as f:
+        doc = f.read()
+    assert doc.count(RACK_STANDALONE) == 1, fname
+    doc = doc.replace(RACK_STANDALONE, RACK_BUNDLE)
+    assert "../index.html" not in doc, fname
+    labels.append(code.replace("-", "·"))
+    titles.append(f"{code.split('-')[0]} — {title} · THE SEV")
+    hidden = "" if i == 1 else " hidden"  # default view: 443·1
+    frames.append(f'<iframe title="{html.escape(titles[-1], quote=True)}" data-i="{i}"{hidden} '
+                  f'srcdoc="{html.escape(doc, quote=True)}"></iframe>')
+nav = "".join(f'<button data-i="{i}" aria-pressed="{"true" if i == 1 else "false"}">{lab}</button>'
+              for i, lab in enumerate(labels))
+bundle = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE SEV — 443 Go-Live Edition</title><style>
+*{{box-sizing:border-box}}body{{margin:0;background:#20242b;color:#fff6e3;font-family:Arial,Helvetica,sans-serif}}
+.stripes{{height:26px;background:linear-gradient(180deg,#f26522 0 33%,#e1251b 33% 66%,#007a3d 66%)}}
+header{{padding:14px 16px 8px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end}}
+h1{{font-family:"Arial Black",Arial,sans-serif;margin:0;font-size:clamp(26px,6vw,44px)}}h1 b{{color:#e1251b}}h1 i{{color:#39d98a;font-style:normal}}
+p{{margin:4px 0 0;color:#ffc72c;font-weight:bold}}nav{{display:flex;gap:8px;flex-wrap:wrap;padding:8px 16px 14px}}
+button{{min-height:48px;min-width:56px;border:3px solid #fff6e3;background:#fff6e3;color:#20242b;font-weight:900;border-radius:999px;padding:10px 14px;cursor:pointer}}
+button[aria-pressed="true"]{{background:#ffc72c;border-color:#ffc72c;box-shadow:4px 4px 0 #e1251b}}
+iframe{{display:block;width:100%;height:calc(100dvh - 190px);min-height:560px;border:0;background:#fff6e3}}iframe[hidden]{{display:none}}
+footer{{padding:10px 16px 18px;font-size:13px;color:#ddd}}@media(max-width:640px){{iframe{{height:calc(100dvh - 250px)}}}}
+</style></head><body><div class="stripes"></div><header><div><h1>THE <b>SEV</b> <i>443</i></h1><p>We're just making ads now. Boom.</p></div><strong id="now"></strong></header>
+<nav aria-label="Error aisle">{nav}</nav>{''.join(frames)}<footer>Single-file go-live edition · flagship 404, eight 443s, 505 and 507 · staged, not yet published · homage colours/layout only, no logos.</footer>
+<script>const T={json.dumps(titles)};const b=[...document.querySelectorAll('button')],f=[...document.querySelectorAll('iframe')],n=document.getElementById('now');
+function show(i){{b.forEach((x,j)=>x.setAttribute('aria-pressed',j===i));f.forEach((x,j)=>x.hidden=j!==i);n.textContent=T[i];history.replaceState(null,'','#'+b[i].textContent.replace('·','-'));}}
+addEventListener('message',e=>{{if(e.data==='sev-rack'){{show(0);scrollTo({{top:0,behavior:'smooth'}});}}}});
+b.forEach((x,i)=>x.onclick=()=>show(i));const h=location.hash.slice(1);const k=b.findIndex(x=>x.textContent.replace('·','-')===h);show(k>=0?k:1);</script></body></html>"""
+assert "../index.html" not in bundle
+with open(os.path.join(ROOT, "sev-443-go-live-v0.1.html"), "w") as f:
+    f.write(bundle)
+print("wrote bundle", len(bundle.encode()), "bytes")
