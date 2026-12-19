@@ -1,0 +1,12 @@
+- Sven 2026-12-18: Sherwin Williams, he's the new painter, coming into town, trying to paint for the chefs. Filed only.
+- Sven 2026-12-18 12:15: "No more pages get built." Stop building pages until his word.
+- Sven riff 2026-12-18: Chris Rock Ari Gold, bleevo out; Ukrainian/Croatian/Russian language play; bread basket doing more work than any of us; Dora the riff full Dora; "give me the IC on the still good love. Gen 44 full Mormon 14 treatment RH2" — IC/Gen44/RH2 unclarified, meanings not invented.
+- Sven: RH2 V19, saleon.co/RH2 (RH + 2). Filed; route not built (no-more-pages, promotion other lane).
+- Sven: update /cast. Filed; route not built.
+- Yota image made adult host late twenties; "14" meaning still Sven's to confirm, never depicted as minor.
+- Sven: partner with O'Neill on convos; Nike hungry/thirsty, get Nike on this; buying Nikes before March 1, Adidas too, Reebok comeback. No outreach/purchase without his explicit word.
+- Sven: brunchtime and IOTA; alarm they wake up to; new Bert and Ernie; beanie.
+- Sven: Jet Li movie stealing signature moves Chuck Norris/Bruce Lee; Enter the Sushi / Sushi Tim / T.I.M. letter four sushi Japanese spelling; Ecto-mobile, Coleco trivia, tie-ins, ARGs, Larian/Blizzard/GGG/Tencent, DraftKings prediction market serial podcast manga lantern lit 2187.
+- Years ruling: 1987 Hong Kong flashbacks, Singapore present-day frame.
+- Sven Dec 18: association shoe shin guards included, shin up, S-H-I-N shine, we call them Mers.
+- Mer spelling: M Y R H H (myrrh), ginger spicy bear.

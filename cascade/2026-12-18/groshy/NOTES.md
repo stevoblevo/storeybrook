@@ -1,0 +1,13 @@
+# Groshy — Sven canon, 2026-12-18 ~12:03 MST
+- Name: Groshy (from Ukrainian Гроші = money; "Money Jordan" obscured into Ukrainian, Sven: "We're just going to call it Groshy.")
+- Aesthetic: basketball, NBA Jam full-on; Jordan at North Carolina (Sven said 27; also "6251 North Carolina style", James Worthy, Charlotte Observer, Appalachian State, Linwood Robertson [as heard]).
+- Money ball with Matt Damon; "bring that ball home", under half a minute to go.
+- Sibling briefs same call: Sev error ads (~/workspace/sev-error-ads/), Yota/Lapis/Eon Dimple (~/workspace/yota-lapis/), The Tape VCR game (~/workspace/vcr-game/).
+- CORRECTION (Sven, same call): Jordan at 17 — age seventeen, North Carolina. Not 27.
+- Biggest shot of Dean Smith's life; Groshy is "the Tiger Woods of basketball", the Tiger Woods show told to Groshy.
+- RATING SYSTEM (Sven): "That's 114 Groshy. That's our new rating system. More than 14." — things are rated in Groshy, scale past 14, 114 is a score.
+- James Dean type character, race-swapped: Ukrainian basketball player, number 27 (Sven). Roster search 2026-12-18: Dmytro Baranov, #27, F 6-8, Bipa Basket Odessa (RealGM 2023-24). Also Svi Mykhailiuk, 27-year-old Ukrainian SF, Utah Jazz. Sven picks.
+- APPROVED (Sven): Dmytro Baranov is our #27 — James Dean type, Ukrainian. "Okay I'm fine with him. Let's do it."
+- Setting (Sven): Odessa, Texas. He's a landman; pops in as a cameo in season three of Landman.
+- Also he's a clerk — actually a clerk, at a grocery store / 7-Eleven. Clerk at 7-Eleven, Groshy. (Sev aisle is his store.)
+- Coach at 17: real record silent. Sven said "McEweny" (as heard) right after — candidate coach name, unconfirmed spelling/meaning.

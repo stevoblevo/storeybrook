@@ -1,0 +1,2 @@
+# Notes for Astro 6.3 — The Tape (VCR game)
+Sven, 2026-12-18: spec at ~/workspace/vcr-game/SPEC.md. Build shape: web VCR (tracking lines, play/pause/rewind, chapter segments, shot-clock timed choices), Sev ad breaks between segments (~/workspace/sev-error-ads/), single-file staged first, form-factor aware. Sven wants you on the line soon — tech pass: tape state machine, segment timing, rewind semantics.

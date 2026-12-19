@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Glove Is the Bracelet, Unfolded — Webbing Gloves</title>
+<style>
+:root{--lapis:#1d4e89;--teal:#0e7c7b;--aqua:#37c8c3;--cream:#fdf6e3;--ink:#14202e;--copper:#b87333;--pink:#e85d8a}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream)}
+.hero{background:linear-gradient(135deg,var(--lapis),var(--teal) 55%,var(--aqua));color:#fff;padding:64px 24px 48px;text-align:center}
+.hero .kicker{letter-spacing:.35em;text-transform:uppercase;font-family:Helvetica,Arial,sans-serif;font-size:12px;opacity:.85}
+.hero h1{font-size:clamp(34px,7vw,72px);margin:14px auto;max-width:900px;line-height:1.05}
+.hero p{font-size:clamp(16px,2.4vw,22px);max-width:700px;margin:0 auto}
+.strip{height:14px;background:repeating-linear-gradient(45deg,var(--copper) 0 26px,var(--cream) 26px 52px,var(--lapis) 52px 78px)}
+main{max-width:820px;margin:0 auto;padding:24px}
+article{font-size:19px;line-height:1.65}
+article h2{font-family:Helvetica,Arial,sans-serif;color:var(--lapis);margin-top:44px;font-size:28px}
+.drop::first-letter{font-size:64px;float:left;line-height:.85;padding:6px 12px 0 0;color:var(--copper);font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:28px 0}
+.card{background:#fff;border:2px solid var(--lapis);border-radius:16px;padding:20px;box-shadow:6px 6px 0 var(--aqua)}
+.card h3{margin:0 0 8px;font-family:Helvetica,Arial,sans-serif;color:var(--teal)}
+.card button{min-height:48px;width:100%;border:0;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--aqua));color:#fff;font-size:16px;cursor:pointer}
+.pull{font-size:26px;font-style:italic;border-left:6px solid var(--pink);padding-left:18px;margin:36px 0;color:var(--lapis)}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #cbd8e4;padding:10px;text-align:left}th{background:var(--lapis);color:#fff;font-family:Helvetica,Arial,sans-serif}
+.modes{display:flex;gap:10px;flex-wrap:wrap}.modes button{min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid var(--lapis);background:#fff;font-size:16px;cursor:pointer}.modes button[aria-pressed=true]{background:var(--lapis);color:#fff}
+#modeOut{background:#fff;border-radius:16px;padding:20px;margin-top:14px;border:2px dashed var(--copper);min-height:72px}
+footer{text-align:center;padding:40px 20px;font-family:Helvetica,Arial,sans-serif;font-size:13px;opacity:.75}
+@media(prefers-color-scheme:dark){body{background:#0d1622;color:#eef4fa}.card,#modeOut,table{background:#16263a;color:#eef4fa}article h2{color:var(--aqua)}}
+</style></head><body>
+<header class="hero"><div class="kicker">Saelion · Full Treatment · Article Concept v0.1</div>
+<h1>The Glove Is the Bracelet, Unfolded</h1>
+<p>Wrist webbing gloves, Mers shin guards, and the association shoe that whooshes itself from low-top to high-top. Shin up. Shin shine.</p></header>
+<div class="strip"></div>
+<main><article>
+<p class="drop">It started as a bracelet. Yota's wrist webbing — lapis and cream, woosh shine bar along its length — drawn in every appearance, part of the signature look. Then the same webbing became the straps on the shoe, the pull tabs on the shin guards. One material family across the cast and the product. Today the bracelet grows fingers.</p>
+<h2>Three modes, one cuff</h2>
+<div class="modes" role="group" aria-label="Glove modes">
+<button aria-pressed="true" onclick="mode(0,this)">0 · Bracelet</button>
+<button aria-pressed="false" onclick="mode(1,this)">1 · Glove</button>
+<button aria-pressed="false" onclick="mode(2,this)">2 · Gauntlet</button></div>
+<div id="modeOut"><strong>Mode 0 — Bracelet.</strong> The wrist webbing alone. The kept place on your wrist; the glove docks here when you want it.</div>
+<p class="pull">"The glove is the bracelet, unfolded. The shoe is the glove, for feet. Whoosh."</p>
+<h2>The system: shoe, Mers, gloves</h2>
+<div class="cards">
+<div class="card"><h3>Association Shoe</h3><p>Slip-on, high-top or low-top. One whoosh strip press converts the collar. Shin guards included. Back to the Future treatment: the shoe that dresses itself.</p><button onclick="whoosh(this)">Whoosh: low → high</button></div>
+<div class="card"><h3>Mers</h3><p>The shin guards have their name. S-H-I-N shine. E-ink and solar panels, breakaway straps, cloth to carbon tiers. Shin up.</p><button onclick="whoosh(this)">Shin up</button></div>
+<div class="card"><h3>Webbing Gloves</h3><p>Bracelet → glove → gauntlet. Mirror-woven pair, replaceable straps priced like socks, optional e-ink patch on the back of the hand.</p><button onclick="whoosh(this)">Deploy</button></div>
+</div>
+<h2>Materials, each with a job</h2>
+<table><tr><th>Material</th><th>Job</th></tr>
+<tr><td>Woven webbing</td><td>Cuff, straps, pull tabs — the identity material</td></tr>
+<tr><td>Wicker-sock liner</td><td>Skin interface, washable, quiet</td></tr>
+<tr><td>Polyurethane skin</td><td>Palm grip, metallic woosh colourways</td></tr>
+<tr><td>HDPE / carbon fiber</td><td>Gauntlet plate cores, base to performance</td></tr>
+<tr><td>Cloth</td><td>Entry tier — cloth works</td></tr></table>
+<h2>Safety, non-negotiable</h2>
+<p>Breakaway always: straps release before they torque a wrist. Cuff tension is indexed, never free-cranked, with the two-finger rule printed inside. The gauntlet spreads knocks — it is not a boxing glove and is never sold as one. Shadow-box mirror training for kids: no contact, adult present. No ads on a player's hand without the player's say.</p>
+<h2>Licensed to everybody</h2>
+<p>The ingredient-brand shape: their shoe, our layer, small tag. Nike, Reebok, Adidas and Puma — all the way, non-exclusive at the core, certification is the product. The tag means it rises, it locks, it protects, it folds away.</p>
+<h2>The commercial (dream casting)</h2>
+<p>Steve Nash runs Canada — big in Canada, sells them like hot cakes, French and English cuts. Jason Bateman sells the treatment, deadpan, whoosh button, sceptical kid. Filed as a wish list: no outreach, no likeness claims. Until real deals exist, the septet crew shoots it.</p>
+<p class="pull">KEPT. — on the cuff, on the shin, on the collar. More than 14.</p>
+</article></main>
+<footer>Webbing Gloves article concept v0.1 · staged 2026-12-18 · doc only, nothing published · companion: WEBBING-GLOVES-WHITEPAPER.md + PDF brochure</footer>
+<script>
+var M=["<strong>Mode 0 — Bracelet.</strong> The wrist webbing alone. The kept place on your wrist; the glove docks here when you want it.",
+"<strong>Mode 1 — Glove.</strong> Strap architecture over a wicker liner, palm thin and grippy. Training, grip, cold. Straps tension, never tourniquet.",
+"<strong>Mode 2 — Gauntlet.</strong> Forearm guard tier rises from the cuff. Goalkeeper and shadow-box mirror work. Breakaway always."];
+function mode(i,b){document.getElementById('modeOut').innerHTML=M[i];var bs=b.parentNode.querySelectorAll('button');for(var j=0;j<bs.length;j++)bs[j].setAttribute('aria-pressed',j===i?'true':'false');}
+function whoosh(b){var t=b.textContent;b.textContent='Whoosh! ✓';setTimeout(function(){b.textContent=t;},1400);}
+</script></body></html>

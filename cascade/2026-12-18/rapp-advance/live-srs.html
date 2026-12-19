@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonoma Ranch Style · Saelion</title>
+<meta name="description" content="A painted sunrise in Gilbert, Arizona. Explore the light on red brick and aquamarine, or collect a color from your own morning.">
+<meta name="theme-color" content="#fff6e5">
+<link rel="canonical" href="https://saelion.co/SRS">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saelion.co/SRS">
+<meta property="og:title" content="Sonoma Ranch Style · Saelion">
+<meta property="og:description" content="Angels walk beside us across the stepping stones of life. An original illustration of Gilbert, Arizona.">
+<meta property="og:image" content="https://saelion.co/SRS/sunrise.webp">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:alt" content="Three owls and an aquamarine peacock beside a red brick patio in the light of sunrise.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--brick:#9b3921;--ink:#163e39;--paper:#fff6e5;--hue:#b4482b;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.5 system-ui,sans-serif}
+[hidden]{display:none!important}
+a,button{color:inherit;font:inherit;touch-action:manipulation;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:.33em}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid #00796c;outline-offset:4px}
+main{width:min(94%,1590px);margin:auto}
+header,nav,.brand,.tools,.palette,.sample,footer{display:flex;align-items:center;gap:1rem}
+header,footer,.tools{justify-content:space-between}
+header{min-height:68px;border-bottom:1px solid #163e3945}
+.brand{font:1.5rem var(--serif);gap:.52rem}
+.brand svg{width:37px;color:var(--brick)}
+nav{font-size:.9rem;gap:clamp(1rem,2.7vw,3rem)}
+#choose{display:inline-flex;align-items:center;gap:.55em;min-height:42px;padding:.65em 1.3em;background:var(--ink);border-radius:30px;color:#fff7e8;font-weight:550}
+#choose:hover{background:#21695e}
+#choose svg{width:19px}
+h1{font:400 clamp(3rem,6vw,6.8rem)/.99 var(--serif);letter-spacing:-.055em;color:var(--brick);margin:.32em auto .39em;text-align:center;text-wrap:balance}
+h1 em{color:var(--ink);font-weight:400}
+figure{margin:auto}
+#frame{position:relative;margin:auto;width:100%;isolation:isolate;background:#f2b998;overflow:hidden}
+#art{width:100%;height:auto;display:block}
+#frame.user-photo{width:fit-content;max-width:100%;cursor:crosshair}
+#frame.user-photo #art{width:auto;max-width:100%;max-height:66svh;object-fit:contain}
+#wind{pointer-events:none;position:absolute;inset:0}
+#wind b{position:absolute;background:#fffce9;box-shadow:1px 1px 2px #9a5c35;border-radius:60% 32% 50% 34%;animation:drift linear infinite;opacity:0}
+@keyframes drift{0%{transform:translate(0,0)}12%{opacity:.78}48%{transform:translate(8vw,-4vw) rotate(140deg)}81%{opacity:.53}100%{opacity:0;transform:translate(20vw,1vw) rotate(420deg)}}
+@media(prefers-reduced-motion:reduce){#wind{display:none}}
+.secret{position:absolute}
+.secret:focus-visible{outline-color:#fff}
+#owls{left:3%;top:16%;width:22%;height:23%}
+#fries{left:62%;top:44%;width:7%;height:10%;min-width:36px;min-height:30px}
+#pin{pointer-events:none;position:absolute;border:3px solid white;width:22px;height:22px;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 1px black}
+#note{text-align:center;background:var(--ink);color:var(--paper);padding:12px;font:italic 1.22rem/1.4 var(--serif)}
+figcaption{font-size:.88rem;display:flex;align-items:center;justify-content:space-between;gap:1em;padding:12px 0}
+#restore{text-decoration:underline;text-underline-offset:4px;font-weight:600;flex:none;min-height:40px}
+.tools{padding:14px 0;border-block:1px solid #163e3945;flex-wrap:wrap}
+.palette{gap:8px}
+.palette button{width:clamp(38px,6vw,90px);height:44px;border:1px solid #163e3915;border-radius:100px;background:var(--c)}
+.palette button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--paper),0 0 0 1.5px var(--ink)}
+.sample{gap:.65rem;font-size:.95rem}
+.sample::before{content:"";border-radius:50%;width:30px;height:30px;background:var(--hue);border:1px solid #163e3940}
+#hex{font: .95rem monospace}
+blockquote{font:italic clamp(1.65rem,3vw,3rem)/1.2 var(--serif);text-wrap:balance;text-align:center;max-width:23em;margin:1.5em auto;letter-spacing:-.025em}
+blockquote:before{content:"";display:block;width:.55em;height:.55em;background:var(--hue);transform:rotate(45deg);margin:auto auto .85em}
+footer{border-top:1px solid #163e3945;padding:20px 0 28px;flex-wrap:wrap;font-size:.88rem}
+footer a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:680px){
+ main{width:92%}header{min-height:64px;gap:6px}.brand{font-size:1.15rem;gap:.25rem}.brand svg{width:26px}
+ nav{gap:.8em;font-size:.875rem}#choose{padding:.6em .82em}h1{font-size:clamp(2rem,9.4vw,4rem);margin:.85em 0}
+ #frame:not(.user-photo){width:100vw;margin-left:calc(50% - 50vw)}
+ figcaption{font-size:.82rem;line-height:1.4}
+ .tools{justify-content:center;gap:14px}.palette{width:100%}.palette button{flex:1;min-width:0}
+ blockquote{margin:1.4em auto}
+}
+@media(max-width:360px){nav>a{display:none}}
+</style>
+
+<!-- Saelion public card: missing fields only. -->
+<meta property="og:site_name" content="Saelion">
+<meta property="og:image:secure_url" content="https://saelion.co/SRS/sunrise.webp">
+<meta name="twitter:site" content="@Stevoblevo">
+<meta name="twitter:title" content="Sonoma Ranch Style · Saelion">
+<meta name="twitter:description" content="Angels walk beside us across the stepping stones of life. An original illustration of Gilbert, Arizona.">
+<meta name="twitter:image" content="https://saelion.co/SRS/sunrise.webp">
+<meta name="twitter:image:alt" content="Three owls and an aquamarine peacock beside a red brick patio in the light of sunrise.">
+</head>
+<body>
+<main>
+<header>
+<a href="/" class="brand"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 25h38M5 30h30M12 35h16M8 25a12 12 0 0 1 24 0M20 1v8M4 9l6 6M36 9l-6 6M11 4l3 6M29 4l-3 6"/></svg>Saelion</a>
+<nav><a href="/RAPP">Wraps</a><input type="file" accept="image/*" id="picker" hidden><button id="choose" aria-describedby="privacy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>Your sunrise</button></nav>
+</header>
+<h1>Sonoma Ranch <em>Style</em></h1>
+<figure>
+<div id="frame">
+<img id="art" src="/SRS/sunrise.webp" width="1672" height="941" fetchpriority="high" alt="Three small owls perch on a red brick wall. The sun rises over a path of stepping stones beside a mint chair and a sculpted aquamarine peacock.">
+<div id="wind" aria-hidden="true"></div>
+<button class="secret" id="owls" aria-label="A secret from the owls"></button>
+<button class="secret" id="fries" aria-label="A secret in the fries"></button>
+<span id="pin" hidden></span>
+</div>
+<div id="note" role="status" hidden></div>
+<figcaption><span id="caption">Original illustration of Gilbert, Arizona</span><button id="restore" hidden>Restore artwork</button></figcaption>
+</figure>
+<div class="tools">
+<div class="palette" aria-label="Select a color" role="group"></div>
+<div class="sample" role="status"><span id="colorName">Red brick</span><span id="hex">#B4482B</span></div>
+</div>
+<blockquote>Angels walk beside us across the stepping stones of life.</blockquote>
+<footer><span id="privacy">Your sunrise stays on this device. No photo is uploaded.</span><a href="/RAPP">Explore wraps</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),frame=$('frame'),art=$('art'),palette=document.querySelector('.palette'),caption=$('caption');
+const original=[art.src,art.alt,caption.textContent],colors=[['Red brick','#B4482B'],['Desert peach','#FFA878'],['Morning gold','#FFD084'],['Patio mint','#AAD8BD'],['Aquamarine','#429E9B'],['Agave','#204F49']];
+let source='',loadId=0;
+function show(name,hex,stop){
+ $('colorName').textContent=name;$('hex').textContent=hex;
+ document.documentElement.style.setProperty('--hue',hex);
+ for(const b of palette.children)b.setAttribute('aria-pressed',String(b===stop));
+ $('pin').hidden=true;
+}
+for(const [name,hex] of colors){
+ const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);b.style.setProperty('--c',hex);
+ b.onclick=()=>show(name,hex,b);palette.append(b);
+}
+palette.firstChild.click();
+for(let n=0;n<18;n++){
+ const g=document.createElement('b'),size=1+Math.random()*3;
+ Object.assign(g.style,{width:size+'px',height:size*.88+'px',left:(9+Math.random()*10)+'%',top:(65+Math.random()*10)+'%',animationDelay:-Math.random()*14+'s',animationDuration:(7+Math.random()*8)+'s'});
+ $('wind').append(g);
+}
+function tell(text){$('note').textContent=text;$('note').hidden=!text}
+$('owls').onclick=$('fries').onclick=()=>tell($('note').hidden?'Three owls. One fry missing. Strawberry dragon lemonade.':'');
+function setMode(url){
+ if(source)URL.revokeObjectURL(source);
+ source=url;frame.classList.toggle('user-photo',!!url);
+ for(const id of ['owls','fries','wind'])$(id).hidden=!!url;
+ $('restore').hidden=!url;art.src=url||original[0];art.alt=url?'Your sunrise photograph':original[1];
+ caption.textContent=url?'Tap your photo to sample a color.':original[2];
+ tell('');palette.firstChild.click();
+}
+$('restore').onclick=()=>{loadId++;setMode('')};
+$('choose').onclick=()=>$('picker').click();
+$('picker').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ e.target.value='';const id=++loadId;
+ if(!/^image\/(jpeg|png|webp|avif|heic|heif|gif|bmp)$/i.test(file.type)){tell('Choose a photo in JPEG, PNG or WebP format.');return}
+ const url=URL.createObjectURL(file),img=new Image();img.src=url;
+ try{await img.decode();if(id===loadId)setMode(url);else URL.revokeObjectURL(url)}
+ catch{URL.revokeObjectURL(url);if(id===loadId)tell('This photo could not open. Try a JPEG or PNG.')}
+};
+const c=document.createElement('canvas');c.width=c.height=1;
+const ctx=c.getContext('2d',{willReadFrequently:true});
+art.onclick=e=>{
+ if(!source||!art.naturalWidth)return;
+ const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+ ctx.clearRect(0,0,1,1);ctx.drawImage(art,Math.floor(x*art.naturalWidth),Math.floor(y*art.naturalHeight),1,1,0,0,1,1);
+ const rgb=ctx.getImageData(0,0,1,1).data;
+ show('Your sunrise','#'+Array.from(rgb.slice(0,3),v=>v.toString(16).padStart(2,'0')).join('').toUpperCase());
+ $('pin').hidden=false;$('pin').style.left=x*100+'%';$('pin').style.top=y*100+'%';
+};
+</script>
+</body>
+</html>
